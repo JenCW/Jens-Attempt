@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "ranAt": "2026-05-18T22:02:35.280Z",
+      "signalsConsidered": 31,
+      "skipped": false,
+      "reason": null,
+      "angle": {
+        "headline": "Construction materials up 6.2% since January — and your brand still can't explain why clients should trust you anyway",
+        "thesis": "When input costs spike 6% in four months, custom home builders who have no client communication system are the ones fielding panic calls, while builders with the right infrastructure are sending proactive updates before anyone picks up the phone.",
+        "why_now": "Construction materials prices just hit a 6.2% increase since January (up 7% year-over-year per Construction Executive today) — this is live cost pressure affecting every $5M+ builder in Southern California right now. Clients who don't hear from their builder first are going to assume the worst. This is exactly the gap branded+Flow closes: brand credibility plus automated client communication, so the builder controls the narrative instead of reacting to it.",
+        "source_signals": [
+          "https://constructionexec.com/article/construction-materials-prices-soar-in-april-up-6-2-since-january/",
+          "https://www.builderonline.com/design/technology/catch-margin-drift-before-the-house-is-finished"
+        ]
+      }
+    },
+    {
+      "ranAt": "2026-05-18T20:43:47.960Z",
+      "signalsConsidered": 12,
+      "skipped": false,
+      "reason": null,
+      "angle": {
+        "headline": "Emotional resonance is now a purchase driver — and most custom builder brands have none of it",
+        "thesis": "When buyers are paying $5M+ for a home, they need to feel something from your brand before they ever walk a lot — and most custom builders have a logo, a project gallery, and nothing else.",
+        "why_now": "Builder Online just published research showing emotional resonance is emerging as a key purchase driver heading into 2026, especially for homes that feel 'intuitive and easy to imagine living in.' Custom builders at the $5M+ level are selling to buyers who don't have to move — they're choosing to build. That decision is entirely emotional, and right now builder brands are almost universally failing to meet that moment.",
+        "source_signals": [
+          "https://www.builderonline.com/design/consumer-trends/why-emotional-resonance-is-becoming-an-important-purchase-driver-in-2026",
+          "https://www.latimes.com/california/story/2026-04-15/iran-war-chilled-la-housing-market-will-ceasefire-bring-more-sales"
+        ]
+      }
+    },
+    {
+      "ranAt": "2026-04-20T11:36:41.768Z",
+      "signalsConsidered": 12,
+      "skipped": false,
+      "reason": null,
+      "angle": {
+        "headline": "Emotional resonance is the new spec — and most custom builders have no system to sell it",
+        "thesis": "The research showing emotional resonance as a rising purchase driver in 2026 is exactly what custom builders should be built to win — but only if they have a brand that communicates feeling, not just finishes.",
+        "why_now": "Builder Online just published survey data showing emotional resonance is becoming a key purchase driver, especially for homes that feel intuitive and easy to imagine yourself in. Custom home builders at the $5M+ level are positioned to own this completely — but most of them are still leading with square footage and spec sheets. Jennifer can connect this macro trend directly to the brand-and-automation gap she exists to solve.",
+        "source_signals": [
+          "https://www.builderonline.com/design/consumer-trends/why-emotional-resonance-is-becoming-an-important-purchase-driver-in-2026",
+          "https://www.builderonline.com/data-analysis/builder-confidence-slides-as-economic-uncertainty-intensifies"
+        ]
+      }
+    }
+  ]
+}

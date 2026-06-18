@@ -1,0 +1,19 @@
+{
+  "recommendations": [
+    {
+      "title": "Narrow initial outreach to Orange County",
+      "rationale": "OC custom-home market has the densest concentration of $5M+ builds per capita. Starting narrow builds reference cases before widening to SD / LA / Riverside.",
+      "priority": "high"
+    },
+    {
+      "title": "Lead with a single operational pain, not the full system",
+      "rationale": "Short-attention prospects open when the subject line names one specific problem (lost leads, scattered follow-up). Full-platform framing reads like an ad.",
+      "priority": "high"
+    },
+    {
+      "title": "Skip builders without a live project signal in 30 days",
+      "rationale": "No permit, land, or jobsite activity in the last 30 days correlates with low reply rate. Filter these out of the daily pipeline-pulse scan before drafting.",
+      "priority": "medium"
+    }
+  ]
+}

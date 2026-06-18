@@ -1,0 +1,13 @@
+{
+  "name": "bf-broker",
+  "version": "1.0.0",
+  "description": "branded+Flow credential broker — holds vendor secrets encrypted, issues them per-automation, per-tenant, logged (ADR-001 Phase 2)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.3"
+  }
+}

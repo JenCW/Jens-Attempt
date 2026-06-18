@@ -1,0 +1,55 @@
+# Render blueprint for Sales OS — both the web API and the daily cron pulse.
+#
+# To apply:
+#   1. Commit this file.
+#   2. Push to the branch Render is watching (branch with the repo connected).
+#   3. In Render dashboard → New → Blueprint → pick this repo → it reads this file.
+#   4. Both services will be created. Each service then needs the env group
+#      `BrandedFlow_Environment_Group` linked from the dashboard
+#      (Settings → Environment → Link Env Group).
+#
+# Why two services from one blueprint:
+#   - sales-agent-api: the always-on Express server that backs the Hub queue.
+#   - business-os-sales-cron: the daily pulse that scrapes, drafts, queues.
+#     Runs once per day on a schedule, stops billing while idle.
+
+services:
+  - type: web
+    name: sales-agent-api
+    runtime: node
+    rootDir: business-os/sales/sales-agent-api
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APIFY_API_TOKEN
+        sync: false
+      - key: JEN_PHONE
+        sync: false
+      - key: INSTANTLY_API_KEY
+        sync: false
+      - key: INSTANTLY_CAMPAIGN_ID
+        sync: false
+
+  - type: cron
+    name: business-os-sales-cron
+    runtime: node
+    rootDir: business-os/sales/sales-agent-api
+    # 15:00 UTC = 7am PDT / 8am PST — morning Pacific Time, before Jen sits down.
+    schedule: "0 15 * * *"
+    buildCommand: npm install
+    # run.js lives one folder up from rootDir; node module resolution still
+    # finds deps installed in rootDir/node_modules via dynamic imports of
+    # ../sales-agent-api/lib/*.js helpers used by the daily script.
+    startCommand: node ../run.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Pull every credential from the existing Render env group instead of
+      # listing each key here. This keeps Jen's "never enter env vars manually"
+      # rule intact — the group is already populated, the cron service just
+      # links to it.
+      - fromGroup: BrandedFlow_Environment_Group

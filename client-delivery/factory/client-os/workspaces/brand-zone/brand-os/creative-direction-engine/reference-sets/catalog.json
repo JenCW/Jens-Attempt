@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "description": "Reference set catalog. Each direction in a batch must pull from a distinct reference set. Draft defaults — edit to taste.",
+  "notes": "Reference sets are editorial/design-forward corpora that anchor a direction's visual + tonal vocabulary. Avoid builder-tier references (houzz, pinterest home tags, trade magazines) — those pull the output toward category-default.",
+  "reference_sets": [
+    {
+      "id": "kinfolk",
+      "name": "Kinfolk",
+      "vocabulary": "restrained, slow, Scandinavian-minimal, quiet domesticity, natural light as subject",
+      "page_rhythm": "generous white space, single-image full-bleed, long-form essay cadence",
+      "anti_patterns": ["density", "saturated color", "sales language"]
+    },
+    {
+      "id": "apartamento",
+      "name": "Apartamento",
+      "vocabulary": "lived-in, imperfect, Italian-domestic, personal, documentary texture",
+      "page_rhythm": "dense editorial, photojournal feel, mixed image crops, warmth over polish",
+      "anti_patterns": ["sterile polish", "corporate grid", "minimalism as escape"]
+    },
+    {
+      "id": "t_magazine",
+      "name": "T — The New York Times Style Magazine",
+      "vocabulary": "high-end cultural, art-forward, intellectual, global sophistication",
+      "page_rhythm": "editorial authority, considered typography, image-as-argument",
+      "anti_patterns": ["casualness", "promotional copy", "lifestyle tropes"]
+    },
+    {
+      "id": "wallpaper",
+      "name": "Wallpaper*",
+      "vocabulary": "global modernist, design-as-system, urban, confident futurism",
+      "page_rhythm": "precise grid, strong info design, technical captions, cosmopolitan",
+      "anti_patterns": ["rustic", "handmade celebration", "regional nostalgia"]
+    },
+    {
+      "id": "cereal",
+      "name": "Cereal",
+      "vocabulary": "British minimalism, travel, stillness, pared-back narrative",
+      "page_rhythm": "generous margins, muted palette, single-column discipline",
+      "anti_patterns": ["visual density", "warm chaos", "American domestic language"]
+    },
+    {
+      "id": "openhouse",
+      "name": "Openhouse",
+      "vocabulary": "Iberian, craft-centric, Mediterranean-warm, maker-led, gathering-centered",
+      "page_rhythm": "sun-lit photography, hand-drawn touches, warm palette, bilingual feel",
+      "anti_patterns": ["cold minimalism", "urban edge", "Scandi restraint"]
+    },
+    {
+      "id": "sight_unseen",
+      "name": "Sight Unseen",
+      "vocabulary": "independent design scene, maker-led, contemporary art-adjacent, New York/LA",
+      "page_rhythm": "scrollable gallery feel, studio-visit tone, profile-forward structure",
+      "anti_patterns": ["legacy heritage language", "corporate polish", "builder-vernacular"]
+    },
+    {
+      "id": "milk_decoration",
+      "name": "Milk Decoration",
+      "vocabulary": "French moody, textured, intimate, interior-led, shadow-rich",
+      "page_rhythm": "warm lighting, texture close-ups, slow-paced profiles",
+      "anti_patterns": ["technical explainer", "futurist sharpness", "American-sunny palette"]
+    },
+    {
+      "id": "monocle",
+      "name": "Monocle",
+      "vocabulary": "urbane, curated global lifestyle, transportability, quiet competence",
+      "page_rhythm": "report-style, map-rich, confident small-caps, editorial authority",
+      "anti_patterns": ["regionalism", "earnestness without polish", "builder trade tone"]
+    },
+    {
+      "id": "rum_magazine",
+      "name": "RUM Magazine",
+      "vocabulary": "Scandi-modern-warm, Copenhagen domestic, material-honest",
+      "page_rhythm": "calm grid, natural light, interior architecture prominence, typographic clarity",
+      "anti_patterns": ["color-saturated maximalism", "narrative-heavy copy", "sales-forward CTAs"]
+    }
+  ]
+}

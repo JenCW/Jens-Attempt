@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#141414" />
+<title>branded+Flow — Hero</title>
+<!--
+  branded+Flow hero — frontend-design pass.
+  Concept "The Flow": the seven scattered inputs (Calls, Emails, Messages, Leads,
+  Follow-ups, Pipeline, Marketing) funnel down animated flow-lines into ONE living
+  hub. The brand name made literal; the relief visualized.
+  Brand-locked: dark editorial + teal, Poppins, one button system, Jen's copy.
+  Depth: gradient mesh + operational dot-grid + grain + vignette + flow-ring.
+  Web Interface Guidelines applied. Built 2026-06-13.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Poppins',sans-serif;--font-sans:'Poppins',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --bg:#141414;--elev:#1C1C1A;--deep:#0E0E0E;
+  --fg1:rgba(255,255,255,.98);--fg2:rgba(255,255,255,.82);--fg3:rgba(255,255,255,.60);--fg4:rgba(255,255,255,.40);
+  --accent:#21B9B2;--bright:#2BE9D9;--ease:cubic-bezier(.16,1,.3,1);
+  --grad:linear-gradient(112deg,#052229 0%,#094856 14%,#21B9B2 31%,#2BE9D9 52%,#80F2E8 62%,#1CA19E 78%,#052229 100%);
+  --pad-x:clamp(20px,5vw,64px);
+  --btn-shadow:inset 0 1px 0 rgba(255,255,255,.42),8px 9px 0 rgba(20,125,129,.52),16px 17px 28px rgba(0,0,0,.36);
+  --btn-shadow-hover:inset 0 1px 0 rgba(255,255,255,.5),14px 16px 0 rgba(20,125,129,.55),22px 25px 32px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg1);font-family:var(--font-sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(43,233,217,.3);color:#04221f}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:90;background:var(--bright);color:#04221f;padding:10px 18px;border-radius:8px;font-family:var(--font-mono);font-size:13px}
+.skip:focus{left:16px}
+
+/* ── ATMOSPHERE (depth, not flat black) ── */
+.atmos{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.mesh{position:absolute;inset:0;background:
+  radial-gradient(50% 40% at 50% 16%,rgba(33,185,178,.20),transparent 70%),
+  radial-gradient(40% 30% at 78% 8%,rgba(43,233,217,.10),transparent 60%),
+  radial-gradient(120% 80% at 50% 118%,rgba(9,72,86,.45),transparent 72%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent 75%);opacity:.5}
+.vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,10,10,.6) 100%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── ONE BUTTON SYSTEM ── */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-family:var(--font-sans);font-weight:500;letter-spacing:-.01em;line-height:1;border-radius:999px;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;touch-action:manipulation;font-size:16px;padding:17px 34px;box-shadow:var(--btn-shadow);transition:transform .28s var(--ease),box-shadow .28s var(--ease),background-position .58s var(--ease),background-color .2s,color .2s,border-color .2s}
+.btn:hover{transform:translate(-4px,-4px);box-shadow:var(--btn-shadow-hover)}
+.btn svg{width:15px;height:15px;transition:transform .28s var(--ease)}.btn:hover svg{transform:translateX(5px)}
+.btn.lg{font-size:17px;padding:19px 40px}.btn.sm{font-size:14px;padding:11px 22px}
+.btn.primary{color:#E8FFFC;background:var(--grad);background-size:240% 100%;background-position:0% 50%}
+.btn.primary:hover{background-position:100% 50%}
+.btn.outline{color:var(--bright);background:linear-gradient(180deg,rgba(43,233,217,.16),rgba(43,233,217,.05));border:1.25px solid rgba(43,233,217,.6)}
+.btn.outline:hover{color:#E8FFFC;border-color:var(--bright);background:linear-gradient(112deg,#094856,#147D81 42%,#21B9B2);background-size:200% 100%;background-position:100% 50%}
+
+/* ── NAV ── */
+.nav{position:absolute;top:0;left:0;width:100%;z-index:40;display:flex;align-items:center;justify-content:space-between;height:80px;padding-inline:var(--pad-x)}
+.wordmark{font-family:var(--font-display);display:inline-flex;align-items:baseline;letter-spacing:-.052em;font-size:24px;color:var(--fg1)}
+.wordmark .b{font-weight:300;font-size:.965em;margin-right:-.058em}.wordmark .plus{color:var(--bright);font-weight:500;font-size:.9em;margin:0 -.052em}.wordmark .f{font-weight:600;font-size:1.06em;letter-spacing:-.064em}
+
+/* ── HERO ── */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(124px,15vh,170px) var(--pad-x) clamp(70px,9vh,110px);min-height:100vh}
+.in{max-width:1000px;display:flex;flex-direction:column;align-items:center;width:100%}
+.eyebrow{font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--bright);display:inline-flex;align-items:center;gap:14px;margin-bottom:clamp(22px,2.6vw,32px)}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--accent);flex-shrink:0}
+h1{font-family:var(--font-display);font-weight:300;letter-spacing:-.05em;max-width:20ch;text-wrap:balance;margin-bottom:clamp(24px,3vw,34px);display:flex;flex-direction:column;align-items:center}
+h1 .l1{font-size:clamp(40px,6vw,84px);line-height:1.02;color:var(--fg1)}
+h1 .l2{font-size:clamp(20px,2.3vw,33px);line-height:1.22;color:var(--fg2);font-weight:300;letter-spacing:-.025em;margin-top:clamp(13px,1.6vw,20px);max-width:24ch}
+h1 .em{font-style:normal;color:var(--bright);font-weight:400;text-shadow:0 0 26px rgba(43,233,217,.5),0 0 60px rgba(43,233,217,.22)}
+.lead{font-size:clamp(17px,1.45vw,20px);color:var(--fg2);max-width:54ch;line-height:1.64;font-weight:300;text-wrap:pretty;margin-bottom:clamp(30px,3.6vw,42px)}
+.lead .em{color:var(--bright);font-weight:400}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+
+/* ── SIGNATURE: THE FLOW (inputs funnel into one hub) ── */
+.flow{position:relative;width:100%;max-width:880px;margin-top:clamp(56px,8vh,104px)}
+.sources{position:relative;height:38px;width:100%}
+.src{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--fg3);display:inline-flex;align-items:center;gap:7px;opacity:0;animation:srcin .6s var(--ease) forwards}
+.src::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(43,233,217,.6)}
+.src:nth-child(1){animation-delay:.1s}.src:nth-child(2){animation-delay:.18s}.src:nth-child(3){animation-delay:.26s}.src:nth-child(4){animation-delay:.34s}.src:nth-child(5){animation-delay:.42s}.src:nth-child(6){animation-delay:.5s}.src:nth-child(7){animation-delay:.58s}
+@keyframes srcin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+.funnel{display:block;width:100%;height:118px}
+.funnel path{fill:none;stroke:rgba(43,233,217,.32);stroke-width:1.2;stroke-dasharray:5 7;animation:flowdown 1.4s linear infinite}
+@keyframes flowdown{to{stroke-dashoffset:-24}}
+
+.hub{position:relative;background:linear-gradient(180deg,#1E1E1C,#161614);border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden;text-align:left;max-width:560px;margin:0 auto}
+.hub::before{content:'';position:absolute;inset:-30px;background:radial-gradient(60% 60% at 50% 30%,rgba(43,233,217,.16),transparent 70%);filter:blur(20px);z-index:-1}
+.hub-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2)}
+.hub-head .t{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--fg3)}
+.live{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--bright)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--bright);animation:pl 2.2s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(43,233,217,.5)}70%{box-shadow:0 0 0 9px rgba(43,233,217,0)}}
+.hub-row{display:flex;align-items:center;gap:15px;padding:15px 22px;border-bottom:1px solid rgba(255,255,255,.06);opacity:0;transform:translateY(10px)}
+.hub-row:last-child{border-bottom:0}
+.hub-row .ic{width:36px;height:36px;flex-shrink:0;border-radius:9px;background:rgba(43,233,217,.1);border:1px solid rgba(43,233,217,.32);display:grid;place-items:center;color:var(--bright);font-size:16px}
+.hub-row .tx b{display:block;font-weight:500;font-size:15px;color:var(--fg1);letter-spacing:-.01em}
+.hub-row .tx span{font-size:13px;color:var(--fg3)}
+.hub-row .tag{margin-left:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--fg4);flex-shrink:0}
+.hub-row.go .tag{color:var(--bright)}
+.is-in .hub-row{animation:rowin .55s var(--ease) forwards}
+.is-in .hub-row:nth-child(1){animation-delay:.7s}.is-in .hub-row:nth-child(2){animation-delay:.95s}.is-in .hub-row:nth-child(3){animation-delay:1.2s}.is-in .hub-row:nth-child(4){animation-delay:1.45s}.is-in .hub-row:nth-child(5){animation-delay:1.7s}
+@keyframes rowin{to{opacity:1;transform:none}}
+.hubcap{margin-top:22px;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--fg3);text-align:center}
+.hubcap em{color:var(--bright);font-style:normal}
+
+.fade>*{opacity:0;animation:fu 1s var(--ease) forwards}
+.fade>*:nth-child(1){animation-delay:.1s}.fade>*:nth-child(2){animation-delay:.26s}.fade>*:nth-child(3){animation-delay:.42s}.fade>*:nth-child(4){animation-delay:.58s}
+@keyframes fu{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+@media(max-width:680px){
+  .sources{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;height:auto;margin-bottom:14px}
+  .src{position:static;transform:none;animation:none;opacity:1}
+  .funnel{height:46px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade>*,.hub-row,.src{opacity:1!important;transform:none!important}.funnel path{stroke-dasharray:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"><div class="mesh"></div><div class="dots"></div><div class="vign"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <span class="wordmark"><span class="b">branded</span><span class="plus">+</span><span class="f">Flow</span></span>
+  <a class="btn outline sm" href="#book">Book a 30-min call</a>
+</nav>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="in">
+    <div class="fade" style="display:flex;flex-direction:column;align-items:center;width:100%">
+      <span class="eyebrow">For remodelers and owner-led businesses carrying the front office alone</span>
+      <h1 id="hero-h1"><span class="l1">You don’t need to do it all.</span><span class="l2">Let our <span class="em">Front Office Agentic System</span> do it for you.</span></h1>
+      <p class="lead">Your calls, emails, messages, leads, follow-ups, pipeline, and marketing get pulled into one simple daily hub — so you can see what needs attention <span class="em">without keeping the whole business in your head.</span></p>
+      <div class="ctas">
+        <a class="btn primary lg" href="#book">Thirty minutes on Zoom <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn outline lg" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="flow" id="flow">
+      <div class="sources">
+        <span class="src" style="left:4%">Calls</span>
+        <span class="src" style="left:19%">Emails</span>
+        <span class="src" style="left:34%">Messages</span>
+        <span class="src" style="left:50%">Leads</span>
+        <span class="src" style="left:66%">Follow-ups</span>
+        <span class="src" style="left:82%">Pipeline</span>
+        <span class="src" style="left:96%">Marketing</span>
+      </div>
+      <svg class="funnel" viewBox="0 0 1000 118" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M40 0 Q40 70 500 118"/>
+        <path d="M190 0 Q190 78 500 118"/>
+        <path d="M340 0 Q360 86 500 118"/>
+        <path d="M500 0 L500 118"/>
+        <path d="M660 0 Q640 86 500 118"/>
+        <path d="M820 0 Q810 78 500 118"/>
+        <path d="M960 0 Q960 70 500 118"/>
+      </svg>
+      <div class="hub" role="img" aria-label="One daily hub where the scattered work lands handled: a call answered, a lead captured, a follow-up sent, an estimate booked, and items waiting for your approval.">
+        <div class="hub-head"><span class="t">ONE HUB · TODAY</span><span class="live"><i></i>LIVE</span></div>
+        <div class="hub-row"><span class="ic" aria-hidden="true">↳</span><span class="tx"><b>Call answered</b><span>Kitchen remodel — Laguna Niguel</span></span><span class="tag">9:12a</span></div>
+        <div class="hub-row"><span class="ic" aria-hidden="true">＋</span><span class="tx"><b>Lead captured</b><span>Bathroom + ADU — qualified</span></span><span class="tag">10:48a</span></div>
+        <div class="hub-row"><span class="ic" aria-hidden="true">◷</span><span class="tx"><b>Follow-up sent</b><span>Quote recap — while you were on site</span></span><span class="tag">1:30p</span></div>
+        <div class="hub-row"><span class="ic" aria-hidden="true">✓</span><span class="tx"><b>Estimate booked</b><span>Tuesday, 9:00 AM</span></span><span class="tag">4:02p</span></div>
+        <div class="hub-row go"><span class="ic" aria-hidden="true">★</span><span class="tx"><b>2 waiting for your yes</b><span>A proposal and a re-book, ready to send</span></span><span class="tag">NOW</span></div>
+      </div>
+      <p class="hubcap">It all flows to one place — <em>handled before you got to it.</em></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flow=document.getElementById('flow');
+  if(reduce){flow.classList.add('is-in');return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.25});
+  io.observe(flow);
+})();
+</script>
+</body>
+</html>

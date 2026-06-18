@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+out
+
+# env
+.env*
+
+# intake form backups (written at runtime on Netlify when MCP env is set)
+lib/questionnaires/responses/
+
+# os
+.DS_Store
+
+# typescript / build
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,188 @@
+{
+  "name": "BF Finance Agent",
+  "nodes": [
+    {
+      "id": "e4bec630-1654-4f01-9cd0-cf2581e96c1b",
+      "name": "Daily 7am PT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 15,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "29e26a37-42ad-48df-81ac-36c21f3d9964",
+      "name": "Stripe Balance",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/balance",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STRIPE_SECRET_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ffd04996-67ed-48a8-b2a2-669908417148",
+      "name": "Stripe Charges 30d",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        840,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.stripe.com/v1/charges?created[gte]=' + Math.floor((Date.now() - 30*24*60*60*1000)/1000) + '&limit=100&status=succeeded' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STRIPE_SECRET_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "6680f9ca-eee3-4918-8507-c8da066a5103",
+      "name": "Process Finance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nconst data = items[0].json;\nconst charges = data.data || [];\nconst total30d = charges.reduce((s, c) => s + (c.amount || 0), 0) / 100;\nreturn [{ json: { total30d, chargeCount: charges.length, timestamp: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "32715f14-bc4e-4484-a1fa-a3155538abcd",
+      "name": "Log to Airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tbl6XXOV3EStsgE8P",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ fields: { Timestamp: $json.timestamp, Agent: 'Finance', 'Action Type': 'Daily Report', Details: '$' + $json.total30d + ' revenue 30d, ' + $json.chargeCount + ' charges', Status: 'Success' } }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily 7am PT": {
+      "main": [
+        [
+          {
+            "node": "Stripe Balance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stripe Balance": {
+      "main": [
+        [
+          {
+            "node": "Stripe Charges 30d",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stripe Charges 30d": {
+      "main": [
+        [
+          {
+            "node": "Process Finance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Finance": {
+      "main": [
+        [
+          {
+            "node": "Log to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Daily 7am PT": {
+      "recurrenceRules": []
+    }
+  },
+  "meta": {
+    "aiBuilderAssisted": true
+  },
+  "pinData": null
+}

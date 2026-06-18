@@ -1,0 +1,20 @@
+{
+  "name": "bf-signal",
+  "version": "1.0.0",
+  "description": "BF-Signal — persistent semantic memory and bootstrap endpoint for all agents, tools, and IDEs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "migrate": "node db/migrate.js",
+    "test": "node test/verify.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

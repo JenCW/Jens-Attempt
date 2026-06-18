@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Cortez-Walters;Jennifer;;;
+FN:Jennifer Cortez-Walters
+ORG:branded+Flow
+TITLE:Founder
+EMAIL;TYPE=INTERNET,WORK:jen@brandedandflow.com
+TEL;TYPE=WORK,VOICE:+19495065900
+TEL;TYPE=CELL,VOICE:+17147884500
+URL:https://www.brandedandflow.com
+URL;TYPE=BOOKING:https://www.brandedandflow.com/book
+END:VCARD

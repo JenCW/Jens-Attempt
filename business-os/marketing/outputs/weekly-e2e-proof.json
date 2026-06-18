@@ -1,0 +1,8 @@
+{
+  "ranAt": "2026-04-30T10:45:58.310Z",
+  "command": "node scripts/verify-weekly-e2e.mjs",
+  "cwd": "/Users/jennifercortez-walters/brandedflow-v2/portals/marketing-agent-api",
+  "exitCode": 0,
+  "stdout": "E2E start: 2026-04-30T10:45:58.116Z\nAPI base: http://127.0.0.1:4002\nFixture mode: true\n{\n  \"ok\": true,\n  \"checkedAt\": \"2026-04-30T10:45:58.302Z\",\n  \"fixtureMode\": true,\n  \"requestedPlan\": {\n    \"linkedin\": 1,\n    \"instagram\": 1,\n    \"facebook\": 1,\n    \"blog\": 1\n  },\n  \"effectivePlan\": {\n    \"linkedin\": 4,\n    \"instagram\": 4,\n    \"facebook\": 4,\n    \"blog\": 4\n  },\n  \"generated\": 16,\n  \"queueSize\": 16,\n  \"finalQueue\": {\n    \"pendingApprovals\": 63,\n    \"approvedWaitingToPublish\": 0,\n    \"blockedPublishes\": 12,\n    \"publishedItems\": 4,\n    \"totalItems\": 79\n  },\n  \"lastRunType\": \"publish\",\n  \"lastAction\": \"published-blog-hoxjyptx\"\n}\n",
+  "stderr": ""
+}

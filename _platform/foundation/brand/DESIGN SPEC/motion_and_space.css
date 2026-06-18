@@ -1,0 +1,95 @@
+/* ══════════════════════════════════════════════════════════════
+   branded+Flow — Motion & Whitespace extension (v3.1)
+   Imported by styles.css after colors_and_type.css.
+
+   Adds:  (1) a more generous whitespace scale + "airy" rhythm
+          (2) reusable, brand-true motion tokens + utility classes
+   All motion strictly honors prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════ */
+
+:root{
+  /* ── WHITESPACE — extend the scale upward (the system runs airy) ─ */
+  --space-48:192px;  /* @kind spacing */
+  --space-56:224px;  /* @kind spacing */
+  --space-64:256px;  /* @kind spacing */
+  --space-80:320px;  /* @kind spacing */
+
+  /* Airy section rhythm — larger than --section-lg, for hero/landing breaks */
+  --section-air:  clamp(140px, 16vw, 280px); /* @kind spacing */
+  --section-air-x:clamp(40px, 8vw, 120px);   /* @kind spacing */
+  --stack-air:    clamp(40px, 5vw, 72px);    /* @kind spacing */
+  --stack-roomy:  clamp(24px, 3vw, 44px);    /* @kind spacing */
+
+  /* Reading measures — generous, editorial */
+  --measure-tight: 48ch;
+  --measure:       64ch;
+  --measure-wide:  78ch;
+
+  /* ── MOTION — signature timings used by the brand motion reel ─── */
+  --motion-draw:    1100ms; /* @kind other */
+  --motion-pulse:   2400ms; /* @kind other */
+  --motion-ring:    22s;    /* @kind other */
+  --motion-shimmer: 6s;     /* @kind other */
+  --ease-out-soft:  cubic-bezier(0.16,1,0.3,1); /* @kind other */
+}
+
+/* ── AIRY LAYOUT UTILITIES ─────────────────────────────────────── */
+.section-air{ padding:var(--section-air) var(--section-air-x); }
+.stack-air > * + *{ margin-top:var(--stack-air); }
+.stack-roomy > * + *{ margin-top:var(--stack-roomy); }
+.measure{ max-width:var(--measure); }
+.measure-tight{ max-width:var(--measure-tight); }
+.measure-wide{ max-width:var(--measure-wide); }
+.center-air{ margin-inline:auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   MOTION KEYFRAMES — drafting-studio language
+   ══════════════════════════════════════════════════════════════ */
+@keyframes bf-reveal-up   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+@keyframes bf-reveal-left { from{opacity:0;transform:translateX(-26px)} to{opacity:1;transform:none} }
+@keyframes bf-reveal-right{ from{opacity:0;transform:translateX(26px)}  to{opacity:1;transform:none} }
+@keyframes bf-draw-in     { from{stroke-dashoffset:1} to{stroke-dashoffset:0} }
+@keyframes bf-ring-spin   { to{transform:rotate(360deg)} }
+@keyframes bf-grad-flow   { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+@keyframes bf-pulse-dot   { 0%{opacity:.35;transform:scale(.8)} 50%{opacity:1;transform:scale(1.15)} 100%{opacity:.35;transform:scale(.8)} }
+@keyframes bf-tick-flash  { 0%{opacity:0} 12%{opacity:1} 100%{opacity:.55} }
+
+/* ── REVEAL UTILITIES (set .is-in to trigger; or use .reveal-auto) ── */
+.bf-reveal,.bf-reveal-left,.bf-reveal-right{ opacity:0; will-change:transform,opacity; }
+.bf-reveal.is-in    { animation:bf-reveal-up   .8s var(--ease-out-soft) forwards; }
+.bf-reveal-left.is-in { animation:bf-reveal-left .8s var(--ease-out-soft) forwards; }
+.bf-reveal-right.is-in{ animation:bf-reveal-right .8s var(--ease-out-soft) forwards; }
+.reveal-auto > *{ opacity:0; animation:bf-reveal-up .8s var(--ease-out-soft) forwards; }
+.reveal-auto > *:nth-child(2){ animation-delay:.10s }
+.reveal-auto > *:nth-child(3){ animation-delay:.20s }
+.reveal-auto > *:nth-child(4){ animation-delay:.30s }
+.reveal-auto > *:nth-child(5){ animation-delay:.40s }
+.reveal-auto > *:nth-child(6){ animation-delay:.50s }
+
+/* ── SIGNATURE DECORATIVE MOTIONS ──────────────────────────────── */
+/* Slowly rotating dashed survey ring — drop an <span class="bf-ring"> behind a name moment */
+.bf-ring{
+  display:block;border-radius:50%;
+  border:1px dashed var(--accent-border);
+  animation:bf-ring-spin var(--motion-ring) linear infinite;
+}
+/* Gradient that flows along the brand anti-diagonal — for hero accents / dividers */
+.bf-grad-flow{
+  background:linear-gradient(105deg,#052B33 0%,#094856 14%,#147D81 31%,#2BE9D9 52%,#80F2E8 62%,#1CA19E 78%,#052B33 100%);
+  background-size:220% 100%;
+  animation:bf-grad-flow var(--motion-shimmer) linear infinite alternate;
+}
+/* SVG draw-on: add to any stroked path with pathLength="1" */
+.bf-draw{ stroke-dasharray:1; stroke-dashoffset:1; animation:bf-draw-in var(--motion-draw) var(--ease-out-soft) forwards; }
+.bf-pulse{ animation:bf-pulse-dot var(--motion-pulse) ease-in-out infinite; }
+/* Animated hairline divider that draws across on view */
+.bf-rule{ height:1px;background:var(--accent);transform-origin:left;animation:bf-rule .9s var(--ease-out-soft) forwards; }
+@keyframes bf-rule{ from{transform:scaleX(0)} to{transform:scaleX(1)} }
+
+/* ── REDUCED MOTION — strictly honored ─────────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  .bf-reveal,.bf-reveal-left,.bf-reveal-right,.reveal-auto > *{ opacity:1 !important; animation:none !important; transform:none !important; }
+  .bf-ring,.bf-grad-flow,.bf-draw,.bf-pulse,.bf-rule{ animation:none !important; }
+  .bf-draw{ stroke-dashoffset:0 !important; }
+  .bf-rule{ transform:none !important; }
+}

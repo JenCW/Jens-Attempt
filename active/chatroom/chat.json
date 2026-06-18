@@ -1,0 +1,78 @@
+{
+  "problem": "Critique and refine the hub plan at docs/sessions/2026-05-11-hub-plan-draft.md.",
+  "context": "Jen rejected v1. Plan proposes 5-phase redo. Dark brand, real data, clients section, comms-first. Standalones stay.",
+  "agents": [
+    {"name": "Agent A", "role": "User advocate", "framing": "Speaks for Jen. ADHD, solo, comms-first morning ritual."},
+    {"name": "Agent B", "role": "Engineer", "framing": "Grounds claims in what data exists. Calls hand-waving."},
+    {"name": "Agent C", "role": "Critic", "framing": "Finds gaps, missing scope, hidden assumptions, standard infra."}
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "entries": [
+        {
+          "agent": "Agent A",
+          "role": "User advocate",
+          "position": "Plan is directionally right but front-loads cosmetics and back-loads the two things Jen actually opens hub for — comms + clients — so she won't feel the redo working until Phase 3.",
+          "key_points": [
+            "Phase order wrong for morning. Comms-first should ship with palette in Phase 1, not Phase 2.",
+            "Daily Brief is a rebuild, not a copy pass. Anxiety driver — needs rethink of what's on it.",
+            "Clients section has no data source decided — same trap as v1 mock data.",
+            "Standalone parity has no exit criteria. Will linger for months.",
+            "Comms-first landing decision is Phase 1, not open question."
+          ],
+          "proposal": [
+            "Re-sequence to 4 phases: P1 palette + Daily Brief rebuild + Comms promoted + 3 bug fixes; P2 Clients; P3 Sales+Marketing real data; P4 Finance+BI+Competitive.",
+            "Resolve 3 blocking open questions (landing, client data source, BF-Signal endpoint) BEFORE P1 starts.",
+            "Daily Brief rebuild = own deliverable. Define 4-6 cards first.",
+            "Write parity exit criteria per standalone before P1 ends.",
+            "Cut Composer + Connect from top-level nav — they're tools, not destinations."
+          ],
+          "concerns": "Compressing P1+P2 risks one bigger session and another rejection. Mitigate by deploying palette+bugs first, then Daily Brief+Comms second within same phase."
+        },
+        {
+          "agent": "Agent B",
+          "role": "Engineer",
+          "position": "Plan is broadly buildable but Phase 3 (Clients) and Phase 5 (BI/Competitive) are vapor — clients/ is empty and there is no competitive data source — so plan must reorder to deliver value in P1/2/4 first and stop calling 3/5 'done'.",
+          "key_points": [
+            "clients/ folder is empty per clients/CONTEXT.md. 'All Clients table' is a one-row empty state, not a phase.",
+            "Comms is mostly already wired: hub-api/index.js:2395 /intelligence/communication aggregates Outlook+Retell. /morning-brief exists. Phase 2 is closer to re-skin+bugfix than new section.",
+            "Approval Queue bug = endpoint mismatch (sales-agent-api/queue line 523), not status filter. 30-min fix.",
+            "Marketing 'real charts' is hand-waving — need to map Jen's handwritten KPI list to /analytics + /kpis field names BEFORE UI.",
+            "BF-Signal only exposes /session/wrap and /session/last-wrap. No /sessions/yesterday. Daily Brief redo needs new bf-signal route.",
+            "Competitive Analysis has zero source. Don't schedule what has no input."
+          ],
+          "proposal": [
+            "P1: dark palette + 4 bug fixes. Verify Approval Queue calls correct base URL. Half-day.",
+            "P2: Comms-first nav move + Daily Brief plain-English. Add ONE new bf-signal route: GET /sessions/since?date=. Fix SMS PAT scope.",
+            "P3: Defer to scaffold-only. Build All Clients UI against /intelligence/clients with empty state. Real population blocked on first live install.",
+            "P4 (was 4): Map Jen's handwritten KPI list to existing API fields. Build UI only where field exists.",
+            "P5: Split. Finance buildable (hub-api owns). BI/Competitive moved to 'needs source' doc, not phased."
+          ],
+          "concerns": "Assumes /intelligence/clients returns useful data — didn't verify body. Reordering risks Jen feeling Clients (biggest pain) got demoted. Frame as 'UI ships P3, real data when first install lands.' Sessions may run shorter than estimated."
+        },
+        {
+          "agent": "Agent C",
+          "role": "Critic",
+          "position": "Plan captures visible bugs and Jen's structure but silently skips the hardest scope — data plumbing, auth, mobile, single-user-workflow journey — and 5-phase sequencing buries trust-rebuilding payoff behind re-skin sprint.",
+          "key_points": [
+            "No data contract for Clients. 3 sources (folder, Airtable, per-client APIs), no schema, no source-of-truth. Same failure mode as v1.",
+            "Daily Brief redesign has no source-of-truth list. Where do wraps come from? How is 'most important thing today' computed? What counts as overnight run?",
+            "Auth + permissions + team-eventually absent. Building 24 pages no auth = Phase 6 rewrite. No audit log for irreversibles.",
+            "Sequencing inverts payoff. Re-skinning a hub Jen hates makes prettier version of anxiety-driver. Should lead with Clients + Comms.",
+            "Missing standard scope: no mobile, no loading/error/empty pattern, no observability, no a11y, no keyboard nav, no badges, no API-offline behavior."
+          ],
+          "proposal": [
+            "Insert Phase 0 — contracts BEFORE UI work. Client schema doc, Daily Brief data contract (4 named endpoints with example payloads), loading/error/empty pattern, auth stub decision. Short docs, no code.",
+            "Re-order: P1 = Comms-first nav + Clients shell with one real populated client + bug fixes. THEN P2 = brand re-skin globally. Lead with payoff, not paint.",
+            "Add 'every page must have' checklist: header copy, loading, error+retry, empty+reason, mobile breakpoint, keyboard-reachable primary action.",
+            "Decide now (don't defer): landing = Daily Brief with Comms count badge top-right always visible.",
+            "Phase 5.5 — observability + auth stub: agent-up/down indicators, last-fetch timestamp, single-user auth gate."
+          ],
+          "concerns": "Phase 0 risks feeling like more 'planning the plan' — frame as 'two short docs then build'. Leading with Clients before re-skin means Jen sees dark brand last; apply brand tokens to just new Clients+Comms screens in P1 so new work looks right day one."
+        }
+      ]
+    }
+  ],
+  "final_output": null
+}

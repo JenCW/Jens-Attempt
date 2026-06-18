@@ -1,0 +1,66 @@
+# ADR-001 CI safety gates.
+# Runs the six static gates named in ADR-001 § Repo Strategy on every PR and push.
+#
+# ENFORCEMENT ROLLOUT (2026-06-14):
+#   - Gate 1 (RLS completeness) is ENFORCING (ADR_GATE_ENFORCE=1) — rewritten to detect
+#     FORCE applied via DO/FOREACH migrations + a documented non-RLS allowlist; it is green
+#     and now fails the build if a new untenanted owned table appears (the regression we want
+#     to catch). SQL-only, so it never touches the marketing-site.
+#   - Gate 3 (no online self-modification) is ENFORCING — triaged to zero: eval/Function/vm
+#     stay always-flagged; the three vetted fixed-set module loaders are allowlisted with reasons.
+#   - Gate 5 (raw-query ban) is ENFORCING — triaged to zero: raw .query() is banned only on
+#     tenant-scoped (RLS) tables. The flagged files run raw queries solely on NON-RLS platform
+#     tables (bfcs.* / MCP-owned / health probe / boot owner-DDL) and are allowlisted with reasons;
+#     RLS tables are reached only via withTenant (memory.js) / tquery (proposals).
+#   - Gates 2, 4 stay warn-only until their findings are triaged to zero
+#     (Gate 2: 3 findings — proposals sign + intake email are client-initiated, not autonomous;
+#      needs classification + the HUB_WRITE_KEY approval-keyword fix before enforcing;
+#      Gate 4: 5 legacy per-service deploys pending runtime consolidation).
+#   - Gate 6 (no raw vendor creds) stays warn-only until ADR Phase 7 moves sales/marketing
+#     behind the broker (47 known legitimate findings today; enforcing now would block work).
+# Flip a gate by adding `env: { ADR_GATE_ENFORCE: "1" }` to its step.
+
+name: ADR-001 CI Gates
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  adr-gates:
+    name: ADR-001 safety gates (Gates 1,3,5 enforcing; 2,4,6 warn-only)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make gates executable
+        run: chmod +x .github/gates/*.sh
+
+      - name: Gate 1 — row-level-security completeness (ENFORCING)
+        run: bash .github/gates/01-rls-completeness.sh
+        env:
+          ADR_GATE_ENFORCE: "1"
+
+      - name: Gate 2 — never-autonomous assertion (warn-only)
+        run: bash .github/gates/02-never-autonomous.sh
+
+      - name: Gate 3 — no online self-modification (ENFORCING)
+        run: bash .github/gates/03-no-online-self-modification.sh
+        env:
+          ADR_GATE_ENFORCE: "1"
+
+      - name: Gate 4 — no divergent / per-tenant runtime (warn-only)
+        run: bash .github/gates/04-no-divergent-runtime.sh
+
+      - name: Gate 5 — raw-query ban (ENFORCING)
+        run: bash .github/gates/05-raw-query-ban.sh
+        env:
+          ADR_GATE_ENFORCE: "1"
+
+      - name: Gate 6 — no raw credential in agent code (warn-only, until Phase 7)
+        run: bash .github/gates/06-no-raw-credential-in-agent-code.sh

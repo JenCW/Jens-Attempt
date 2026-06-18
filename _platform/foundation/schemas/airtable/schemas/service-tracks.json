@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "table": "ServiceTracks",
+  "airtable_base": "appYXzdeB0MUlwqFN",
+  "version": "1.0.0",
+  "last_updated": "2026-03-13",
+  "description": "One record per service track per client. Tracks the delivery state of each purchased service track (Onboarding, Market Research, Brand Process, etc.).",
+  "required_fields": ["client", "track_number", "track_name", "status"],
+  "fields": [
+    {
+      "name": "client",
+      "type": "link",
+      "linked_table": "Clients",
+      "required": true,
+      "description": "Link to the Clients table record"
+    },
+    {
+      "name": "track_number",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 9,
+      "description": "Service track number (1-9) matching track directive numbering"
+    },
+    {
+      "name": "track_name",
+      "type": "single_line_text",
+      "required": true,
+      "allowed_values": [
+        "Onboarding",
+        "Market Research",
+        "Brand Process",
+        "Brand Operating System",
+        "Website Creation",
+        "Templating Service",
+        "Field Flow App",
+        "Referral Program"
+      ],
+      "description": "Name of the service track. Must match allowed values."
+    },
+    {
+      "name": "status",
+      "type": "single_select",
+      "required": true,
+      "options": ["not_started", "active", "complete", "blocked"],
+      "default": "not_started",
+      "description": "Current state of this service track for this client"
+    },
+    {
+      "name": "entry_date",
+      "type": "date_time",
+      "required": false,
+      "description": "Date/time this track became active"
+    },
+    {
+      "name": "exit_date",
+      "type": "date_time",
+      "required": false,
+      "description": "Date/time this track was completed or closed"
+    },
+    {
+      "name": "current_stage",
+      "type": "single_select",
+      "required": false,
+      "options": ["Prime", "Create Plan", "Implement", "Wrap"],
+      "description": "Which stage within the track is currently active"
+    },
+    {
+      "name": "exit_rule_met",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "description": "Whether all exit rules for this track have been validated. Must be true before status can be set to complete."
+    },
+    {
+      "name": "assigned_to",
+      "type": "single_line_text",
+      "required": false,
+      "description": "Who is responsible for this track (collaborator name or 'Jennifer')"
+    },
+    {
+      "name": "notes",
+      "type": "long_text",
+      "required": false,
+      "description": "Freeform notes about this track's delivery state"
+    }
+  ]
+}

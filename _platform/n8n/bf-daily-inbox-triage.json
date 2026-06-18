@@ -1,0 +1,543 @@
+{
+  "name": "branded+Flow \u2014 Daily Inbox Triage Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "node-schedule",
+      "name": "Daily 7am Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "outlook-inbox-feed",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Outlook Webhook (from Manus)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        600
+      ],
+      "webhookId": "outlook-inbox-feed"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 50,
+        "filters": {
+          "labelIds": [
+            "INBOX"
+          ],
+          "readStatus": "unread"
+        },
+        "options": {}
+      },
+      "id": "node-gmail",
+      "name": "Fetch Gmail Inbox",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        420,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YWKZ1YVTdmirhkfs",
+          "name": "Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize Gmail emails\nconst emails = [];\nfor (const item of $input.all()) {\n  const msg = item.json;\n  let body = msg.snippet || msg.text || '';\n  body = body.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#\\d+;|&amp;/g, ' ').replace(/\\s+/g, ' ').trim().substring(0, 400);\n  const from = msg.from || '';\n  const fromName = from.replace(/<.*>/, '').replace(/\"/g, '').trim();\n  const fromEmail = (from.match(/<(.+?)>/) || [null, from])[1];\n  emails.push({\n    id: 'gmail_' + (msg.id || ''),\n    subject: msg.subject || '(no subject)',\n    from_name: fromName,\n    from_email: fromEmail,\n    date: msg.date || '',\n    body_preview: body,\n    source: 'Gmail'\n  });\n}\nreturn emails.map(e => ({ json: e }));"
+      },
+      "id": "node-prep-gmail",
+      "name": "Normalize Gmail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize Outlook emails sent from Manus webhook\n// Manus sends: { emails: [{id, subject, from_name, from_email, date, body_preview, source}] }\nconst payload = $input.first().json;\nconst emails = payload.body?.emails || payload.emails || [];\nreturn emails.map(e => ({ json: { ...e, source: 'Outlook' } }));"
+      },
+      "id": "node-prep-outlook",
+      "name": "Normalize Outlook",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "node-merge",
+      "name": "Merge Both Inboxes",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        860,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Collect all emails from both inboxes, deduplicate\nconst all = $input.all().map(i => i.json);\nconst seen = new Set();\nconst unique = all.filter(e => {\n  const key = `${e.from_email}::${e.subject}`;\n  if (seen.has(key)) return false;\n  seen.add(key);\n  return true;\n});\nreturn [{ json: { emails: unique, count: unique.length, gmail_count: unique.filter(e=>e.source==='Gmail').length, outlook_count: unique.filter(e=>e.source==='Outlook').length } }];"
+      },
+      "id": "node-collect",
+      "name": "Collect & Deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "model": "claude-3-5-haiku-20241022",
+        "options": {
+          "maxTokens": 4096,
+          "temperature": 0
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "You are Manus, inbox triage AI for Jennifer Cortez-Walters (Jen), founder of branded+Flow.\n\nYour job: read every email, make the decision yourself, only surface what genuinely needs a human.\n\nAUTO-RESOLVE (never show Jen):\n- System/security patches with 'no action required'\n- Social media notifications (Facebook, TikTok, Instagram, LinkedIn notifications)\n- Newsletters, digests, marketing emails\n- Promotional/sales emails\n- Cold outreach from people Jen doesn't know\n- Webinar invites from unknown companies\n- Automated tool notifications that are purely informational\n- Verification codes Jen didn't request (flag as suspicious instead)\n\nFLAG needs_jen ONLY for:\n- Real humans Jen knows personally (family, colleagues, clients)\n- Payment failures, billing issues, subscription at risk\n- Legal, contract, compliance items\n- Time-sensitive business decisions\n- Anything where NOT responding has real consequences\n- Suspicious security events (unknown sign-ins, unauthorized access)\n\nFor EACH email return a JSON object. Return a JSON array only, no markdown:\n[\n  {\n    \"id\": \"email_id\",\n    \"subject\": \"original subject\",\n    \"from_name\": \"sender name\",\n    \"from_email\": \"sender email\",\n    \"date\": \"original date\",\n    \"source\": \"Gmail or Outlook\",\n    \"action\": \"auto_resolved\" or \"needs_jen\",\n    \"category\": \"urgent\" or \"review\" or \"auto\",\n    \"summary\": \"1-2 plain English sentences \u2014 what it is and exactly what Jen needs to do (or nothing if auto)\",\n    \"auto_reason\": \"why Jen doesn't need to see this (only if auto_resolved)\",\n    \"priority\": 1-10\n  }\n]\n\nEmails to triage:\n{{ JSON.stringify($json.emails, null, 2) }}"
+            }
+          ]
+        }
+      },
+      "id": "node-claude",
+      "name": "AI Triage Agent (Claude)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        440
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "Hc3YDGYtQGLeBm0H",
+          "name": "Anthropic"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst text = raw.content || raw.text || raw.message?.content || '';\nlet decisions = [];\ntry {\n  const match = text.match(/\\[\\s*\\{[\\s\\S]*\\}\\s*\\]/);\n  if (match) decisions = JSON.parse(match[0]);\n} catch(e) {\n  try { decisions = JSON.parse(text); } catch(e2) {}\n}\nreturn decisions.map(d => ({ json: d }));"
+      },
+      "id": "node-parse",
+      "name": "Parse AI Decisions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "id": "check-needs-jen",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "needs_jen",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "node-route",
+      "name": "Needs Jen?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1740,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "node-agg-jen",
+      "name": "Collect Jen Items",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "node-agg-auto",
+      "name": "Collect Auto Items",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jenItems = $('Collect Jen Items').first()?.json?.data || [];\nconst autoItems = $('Collect Auto Items').first()?.json?.data || [];\njenItems.sort((a, b) => (a.priority || 5) - (b.priority || 5));\nconst output = {\n  generated_at: new Date().toISOString(),\n  stats: {\n    total_fetched: jenItems.length + autoItems.length,\n    needs_jen: jenItems.length,\n    auto_resolved: autoItems.length\n  },\n  emails: jenItems.map(e => ({\n    id: e.id || '',\n    subject: e.subject || '',\n    from_name: e.from_name || '',\n    from_email: e.from_email || '',\n    date: e.date || '',\n    is_read: false,\n    summary: e.summary || '',\n    webLink: e.webLink || '',\n    category: e.category || 'review',\n    source: e.source || 'Unknown',\n    action: null,\n    priority: e.priority || 5\n  })),\n  auto_resolved: autoItems.map(e => ({\n    from_name: e.from_name || '',\n    subject: e.subject || '',\n    source: e.source || '',\n    reason: e.auto_reason || 'Auto-resolved'\n  }))\n};\nreturn [{ json: output }];"
+      },
+      "id": "node-build",
+      "name": "Build Final Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2180,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nconst urgent = d.emails.filter(e => e.category === 'urgent');\nconst review = d.emails.filter(e => e.category === 'review');\nconst date = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });\n\nlet html = `<div style=\"font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #1C1C1C;\">`;\nhtml += `<div style=\"background:#1C1C1C; padding:20px 24px; border-radius:8px 8px 0 0;\">`;\nhtml += `<span style=\"color:#FAF8F4; font-size:18px; font-weight:bold;\">branded+Flow</span>`;\nhtml += `<span style=\"color:#888; font-size:12px; margin-left:8px;\">Inbox Briefing</span></div>`;\nhtml += `<div style=\"background:#FAF8F4; padding:24px; border-radius:0 0 8px 8px;\">`;\nhtml += `<p style=\"color:#888; font-size:13px; margin:0 0 16px;\">${date}</p>`;\nhtml += `<p style=\"font-size:15px; margin:0 0 20px;\">Manus processed <strong>${d.stats.total_fetched}</strong> emails across Gmail + Outlook. Auto-resolved <strong>${d.stats.auto_resolved}</strong>. <strong style=\"color:#E8A020;\">${d.stats.needs_jen} need your attention.</strong></p>`;\n\nif (urgent.length > 0) {\n  html += `<h3 style=\"font-size:14px; text-transform:uppercase; letter-spacing:1px; color:#E8A020; margin:0 0 12px;\">\u26a1 Needs Action (${urgent.length})</h3>`;\n  urgent.forEach(e => {\n    const badge = e.source === 'Outlook' ? '\ud83d\udce7' : '\u2709\ufe0f';\n    html += `<div style=\"background:#fff; border-left:3px solid #E8A020; padding:12px 16px; margin-bottom:8px; border-radius:0 6px 6px 0;\">`;\n    html += `<div style=\"font-size:12px; color:#888; margin-bottom:4px;\">${badge} ${e.from_name}</div>`;\n    html += `<div style=\"font-size:14px;\">${e.summary}</div></div>`;\n  });\n}\n\nif (review.length > 0) {\n  html += `<h3 style=\"font-size:14px; text-transform:uppercase; letter-spacing:1px; color:#3D5A80; margin:16px 0 12px;\">\ud83d\udc40 Worth a Look (${review.length})</h3>`;\n  review.forEach(e => {\n    const badge = e.source === 'Outlook' ? '\ud83d\udce7' : '\u2709\ufe0f';\n    html += `<div style=\"background:#fff; border-left:3px solid #3D5A80; padding:12px 16px; margin-bottom:8px; border-radius:0 6px 6px 0;\">`;\n    html += `<div style=\"font-size:12px; color:#888; margin-bottom:4px;\">${badge} ${e.from_name}</div>`;\n    html += `<div style=\"font-size:14px;\">${e.summary}</div></div>`;\n  });\n}\n\nhtml += `<div style=\"margin-top:24px; padding-top:16px; border-top:1px solid #E8E4DC;\">`;\nhtml += `<a href=\"https://inbox-triage.manus.space\" style=\"background:#1C1C1C; color:#FAF8F4; padding:10px 20px; border-radius:6px; text-decoration:none; font-size:13px;\">Open Triage App \u2192</a></div>`;\nhtml += `<p style=\"font-size:11px; color:#AAA; margin-top:16px;\">\u2014 Manus, your inbox agent</p>`;\nhtml += `</div></div>`;\n\nreturn [{ json: { ...d, emailHtml: html, emailSubject: `Inbox Briefing \u2014 ${urgent.length} need action \u00b7 ${date}` } }];"
+      },
+      "id": "node-format-email",
+      "name": "Format Briefing Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "from",
+              "value": "Manus Triage <onboarding@resend.dev>"
+            },
+            {
+              "name": "to",
+              "value": "jen@brandedandflow.com"
+            },
+            {
+              "name": "subject",
+              "value": "={{ $json.emailSubject }}"
+            },
+            {
+              "name": "html",
+              "value": "={{ $json.emailHtml }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-send-email",
+      "name": "Send Daily Briefing (Resend)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2620,
+        440
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "0NV8gGhrhP425caV",
+          "name": "Resend"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "from": "+19495065900",
+        "to": "+17147884500",
+        "message": "={{ '\ud83d\udcec Inbox Briefing\\n' + $('Build Final Data').first().json.stats.needs_jen + ' need attention \u00b7 ' + $('Build Final Data').first().json.stats.auto_resolved + ' auto-resolved\\n\\n' + $('Build Final Data').first().json.emails.slice(0,3).map(e => '\u26a1 ' + e.from_name + ': ' + e.summary.substring(0,70)).join('\\n') + '\\n\\napp: https://inbox-triage.manus.space' }}"
+      },
+      "id": "node-sms",
+      "name": "Send SMS (Twilio)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        2840,
+        340
+      ],
+      "credentials": {
+        "twilioApi": {
+          "id": "9K5VZzsZLFRE9Hrb",
+          "name": "Twilio"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tbl6XXOV3EStsgE8P",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "body": "={{ JSON.stringify({ records: [{ fields: { Timestamp: $now.toISO(), Agent: 'Content Flywheel', 'Action Type': 'Email Sent', 'Related Record': 'Inbox Triage \u2014 ' + $now.format('MMM D'), Details: 'Total: ' + $('Build Final Data').first().json.stats.total_fetched + ' | Needs Jen: ' + $('Build Final Data').first().json.stats.needs_jen + ' | Auto-resolved: ' + $('Build Final Data').first().json.stats.auto_resolved, Status: 'Success' } }] }) }}",
+        "options": {}
+      },
+      "id": "node-airtable",
+      "name": "Log to Airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2840,
+        540
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SVVGIOptRzbhKaLj",
+          "name": "Airtable \u2014 Master"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 7am Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Gmail Inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outlook Webhook (from Manus)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Outlook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Gmail Inbox": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Gmail": {
+      "main": [
+        [
+          {
+            "node": "Merge Both Inboxes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Outlook": {
+      "main": [
+        [
+          {
+            "node": "Merge Both Inboxes",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Both Inboxes": {
+      "main": [
+        [
+          {
+            "node": "Collect & Deduplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect & Deduplicate": {
+      "main": [
+        [
+          {
+            "node": "AI Triage Agent (Claude)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Triage Agent (Claude)": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Decisions": {
+      "main": [
+        [
+          {
+            "node": "Needs Jen?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Jen?": {
+      "main": [
+        [
+          {
+            "node": "Collect Jen Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect Auto Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Jen Items": {
+      "main": [
+        [
+          {
+            "node": "Build Final Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Auto Items": {
+      "main": [
+        [
+          {
+            "node": "Build Final Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Final Data": {
+      "main": [
+        [
+          {
+            "node": "Format Briefing Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Briefing Email": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Briefing (Resend)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Daily Briefing (Resend)": {
+      "main": [
+        [
+          {
+            "node": "Send SMS (Twilio)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Daily 7am Trigger": {
+      "recurrenceRules": [
+        0
+      ]
+    }
+  },
+  "meta": null,
+  "pinData": null
+}

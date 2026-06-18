@@ -1,0 +1,531 @@
+{
+  "name": "\ud83d\udcca Retell: End-of-Call Reports (Level 1/2/3 Routing)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/end-of-call-report",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-end-of-call",
+      "name": "Webhook - Retell End of Call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        280
+      ],
+      "webhookId": "retell-end-of-call-report"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "is-call-analyzed",
+              "leftValue": "={{ $json.headers?.event || $json.event || $json.body?.event || '' }}",
+              "rightValue": "call_analyzed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-call-analyzed",
+      "name": "Only call_analyzed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        460,
+        280
+      ],
+      "notes": "Retell can send multiple events. We only process call_analyzed for reliable reporting."
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.body || $json;\nconst analysis = payload.call_analysis || payload.analysis || payload.post_call_analysis || {};\nconst custom = payload.custom_analysis || analysis.custom || {};\n\nconst getBool = (value) => {\n  if (typeof value === 'boolean') return value;\n  if (typeof value === 'string') return value.toLowerCase() === 'true';\n  return false;\n};\n\nconst record = {\n  event: payload.event || $json.event || 'call_analyzed',\n  call_id: payload.call_id || payload.call?.id || '',\n  call_type: payload.call_type || payload.direction || 'unknown',\n  started_at: payload.started_at || payload.call_start || null,\n  ended_at: payload.ended_at || payload.call_end || null,\n  recording_url: payload.recording_url || payload.recording?.url || null,\n  transcript: payload.transcript || payload.call_transcript || '',\n  summary: analysis.summary || payload.summary || '',\n  customer_email: custom.email || analysis.email || payload.email || '',\n  customer_phone: payload.from_number || payload.caller || '',\n  appointment_booked: getBool(custom.appointment_booked ?? analysis.appointment_booked),\n  curious: getBool(custom.curious ?? analysis.curious),\n  not_interested: getBool(custom.not_interested ?? analysis.not_interested),\n  reached_voicemail: getBool(custom.reached_voicemail ?? analysis.reached_voicemail),\n  had_error: getBool(custom.had_error ?? analysis.had_error),\n  booking_details: custom.booking_details || analysis.booking_details || '',\n  raw_payload: payload\n};\n\nreturn [{ json: record }];"
+      },
+      "id": "normalize-report",
+      "name": "Normalize call_analyzed Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow-hub-api.onrender.com/inbox/tasks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Hub-Key",
+              "value": "={{ $env.HUB_WRITE_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { title: 'Call ' + ($json.customer_phone || 'unknown') + ' — ' + String($json.summary || 'No summary').slice(0, 220), source: 'retell_call', priority: $json.appointment_booked ? 'high' : 'medium', tags: ['phone', 'retell'] } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 20000
+        }
+      },
+      "id": "hub-create-task-call",
+      "name": "Hub - Create Task from Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        20
+      ],
+      "notes": "Creates a Hub task (hub.brandedandflow.com Today list). Set n8n env: HUB_WRITE_KEY (required). Optional: HUB_API_URL override.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $vars.MCP_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { automation: 'send-sms-notification', params: { to: String($env.HUB_NOTIFY_SMS_TO || '').trim(), message: ('Call: ' + String($json.customer_phone || '?') + ' — ' + String($json.summary || '').slice(0, 120)).trim() }, dryRun: false } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-sms-call-notify",
+      "name": "MCP - SMS Call Notify (optional)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        -100
+      ],
+      "notes": "Set n8n env HUB_NOTIFY_SMS_TO to your E.164 cell (e.g. +1…). If empty, MCP returns ok:false — safe to leave. Needs MCP_API_KEY on vars or env.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CALL_REPORTS_SHEET_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 30000
+        }
+      },
+      "id": "level1-sheet-log",
+      "name": "Level 1 - Log to Sheet Endpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        120
+      ],
+      "notes": "Set CALL_REPORTS_SHEET_WEBHOOK_URL to your Google Sheets intake webhook (or replace with native Google Sheets node).",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "has-email",
+              "leftValue": "={{ $json.customer_email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "has-phone",
+              "leftValue": "={{ $json.customer_phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "if-has-email",
+      "name": "Has CRM Identifier (Email)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $vars.MCP_API_KEY || $env.MCP_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { automation: 'upsert-lead-from-retell-call', params: { client_id: $json.client_id || '', caller_email: $json.customer_email || '', caller_phone: $json.customer_phone || '', call_id: $json.call_id || '', call_summary: $json.summary || '', booking_details: $json.booking_details || '', appointment_booked: $json.appointment_booked || false, curious: $json.curious || false, not_interested: $json.not_interested || false, reached_voicemail: $json.reached_voicemail || false, had_error: $json.had_error || false }, dryRun: false } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 30000
+        }
+      },
+      "id": "level2-update-crm",
+      "name": "Level 2 - Update CRM Endpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        220
+      ],
+      "notes": "Calls MCP automation upsert-lead-from-retell-call to update Airtable lead Status (CRM + pipeline) so Hub KPI views update automatically.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = { ...$json };\n\nlet outcome = 'unknown';\nlet route = 'manual_review';\n\nif (r.reached_voicemail) {\n  outcome = 'voicemail';\n  route = 'queue_callback';\n} else if (r.appointment_booked) {\n  outcome = 'appointment_booked';\n  route = 'send_confirmation_and_mark_won';\n} else if (r.curious) {\n  outcome = 'curious';\n  route = 'start_follow_up_sequence';\n} else if (r.not_interested) {\n  outcome = 'not_interested';\n  route = 'suppress_or_long_term_nurture';\n} else if (r.had_error) {\n  outcome = 'error';\n  route = 'ops_alert_and_retry';\n}\n\nreturn [{\n  json: {\n    ...r,\n    prioritized_outcome: outcome,\n    next_action: route\n  }\n}];"
+      },
+      "id": "level3-priority-routing",
+      "name": "Level 3 - Prioritize Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        360
+      ],
+      "notes": "Priority order mirrors production pattern: voicemail > booked > curious > not interested > error."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CALL_REPORTS_ACTION_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { call_id: $json.call_id, outcome: $json.prioritized_outcome, next_action: $json.next_action, customer_email: $json.customer_email, booking_details: $json.booking_details, summary: $json.summary } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 30000
+        }
+      },
+      "id": "level3-route-action",
+      "name": "Level 3 - Route Action Endpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1460,
+        360
+      ],
+      "notes": "Set CALL_REPORTS_ACTION_WEBHOOK_URL to your downstream routing workflow.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "is-error",
+              "leftValue": "={{ $json.prioritized_outcome }}",
+              "rightValue": "error",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-error-outcome",
+      "name": "Error Outcome?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CALL_REPORTS_SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { text: `Retell call outcome error. Call ID: ${$json.call_id}. Summary: ${$json.summary || 'N/A'}` } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 30000
+        }
+      },
+      "id": "send-ops-alert",
+      "name": "Send Ops Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1700,
+        460
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, accepted: true, event: 'call_analyzed', call_id: $json.call_id || null, prioritized_outcome: $json.prioritized_outcome || null } }}"
+      },
+      "id": "respond-success",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1940,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, ignored: true, reason: 'event_not_call_analyzed' } }}"
+      },
+      "id": "respond-ignored",
+      "name": "Respond Ignored Event",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        460
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook - Retell End of Call": {
+      "main": [
+        [
+          {
+            "node": "Only call_analyzed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only call_analyzed?": {
+      "main": [
+        [
+          {
+            "node": "Normalize call_analyzed Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Ignored Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize call_analyzed Payload": {
+      "main": [
+        [
+          {
+            "node": "Level 1 - Log to Sheet Endpoint",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Has CRM Identifier (Email)?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Hub - Create Task from Call",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "MCP - SMS Call Notify (optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has CRM Identifier (Email)?": {
+      "main": [
+        [
+          {
+            "node": "Level 2 - Update CRM Endpoint",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Level 3 - Prioritize Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Level 3 - Prioritize Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Level 3 - Prioritize Outcome": {
+      "main": [
+        [
+          {
+            "node": "Level 3 - Route Action Endpoint",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Error Outcome?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Outcome?": {
+      "main": [
+        [
+          {
+            "node": "Send Ops Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Ops Alert": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Level 2 - Update CRM Endpoint": {
+      "main": [
+        [
+          {
+            "node": "Level 3 - Prioritize Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Level 1 - Log to Sheet Endpoint": {
+      "main": [
+        [
+          {
+            "node": "Has CRM Identifier (Email)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Level 3 - Route Action Endpoint": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [
+    {
+      "name": "retell"
+    },
+    {
+      "name": "call-reports"
+    },
+    {
+      "name": "routing"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "brandedflow"
+  }
+}

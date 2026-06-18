@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-05-18T22:03:20.199Z",
+  "runType": "monthly-operating-flow",
+  "approvalGateActive": true,
+  "generated": 3,
+  "plan": {
+    "linkedin": 12,
+    "instagram": 8,
+    "facebook": 8,
+    "blog": 4
+  },
+  "monthlyStrategyDraftStatus": "ready",
+  "monthlyCalendarDraftStatus": "pending",
+  "signalsScanned": 31,
+  "topicCheckIn": {
+    "created": true,
+    "status": "pending",
+    "id": null
+  },
+  "queueSummary": {
+    "pendingApprovals": 118,
+    "approvedWaitingToPublish": 0,
+    "blockedPublishes": 12,
+    "totalQueueItems": 138
+  },
+  "channels": {
+    "blog": {
+      "pending": 30,
+      "approved": 0,
+      "published": 8,
+      "blocked": 0,
+      "total": 38
+    },
+    "linkedin": {
+      "pending": 18,
+      "approved": 0,
+      "published": 0,
+      "blocked": 4,
+      "total": 22
+    },
+    "twitter": {
+      "pending": 3,
+      "approved": 0,
+      "published": 0,
+      "blocked": 0,
+      "total": 3
+    },
+    "instagram": {
+      "pending": 34,
+      "approved": 0,
+      "published": 0,
+      "blocked": 4,
+      "total": 38
+    },
+    "facebook": {
+      "pending": 33,
+      "approved": 0,
+      "published": 0,
+      "blocked": 4,
+      "total": 37
+    }
+  },
+  "source": {
+    "api": "http://localhost:4002",
+    "workflowStatusPath": "/workflow/status",
+    "cadence": "monthly strategy/calendar + weekly Monday topics check-in"
+  }
+}

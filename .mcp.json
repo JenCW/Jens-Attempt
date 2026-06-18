@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "brandedflow-memory": {
+      "type": "stdio",
+      "command": "/usr/local/bin/node",
+      "args": [
+        "_platform/mcp-server/memory-mcp-stdio.js"
+      ],
+      "env": {
+        "BF_MEMORY_API_URL": "https://bf-context-stream.onrender.com"
+      }
+    }
+  }
+}

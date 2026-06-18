@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#141414" />
+<title>branded+Flow</title>
+<!--
+  branded+Flow homepage preview. Built 2026-06-13.
+  - Moving gradient atmosphere (Jen liked the movement)
+  - Big BOLD shadowed hero H1 (spec: weight 700, large), bigger kicker
+  - EXACT canonical buttons (ported from marketing-site/app/home.css — the
+    12/13px teal block shadow + face insets), one consistent system
+  - FlowRing: glowing teal pill + rotating dashed halo that springs
+    headline-to-headline down the page (ported from FlowRing.tsx, k=0.14)
+  - Web Interface Guidelines applied; prefers-reduced-motion honored
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Poppins',sans-serif;--font-sans:'Poppins',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --bg:#141414;--elev:#1C1C1A;--deep:#0E0E0E;--footer:#0A0A0A;
+  --fg1:rgba(255,255,255,.98);--fg2:rgba(255,255,255,.82);--fg3:rgba(255,255,255,.60);--fg4:rgba(255,255,255,.40);
+  --accent:#21B9B2;--bright:#2BE9D9;--ease:cubic-bezier(.16,1,.3,1);--ease-brand:cubic-bezier(.22,1,.36,1);
+  --border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.18);
+  --pad-x:clamp(20px,5vw,72px);--section:clamp(96px,12vw,170px);
+  /* canonical button tokens */
+  --btn-ink:#052229;--btn-ink-2:#094856;--btn-teal:#21B9B2;--btn-cyan:#2BE9D9;--btn-cyan-light:#80F2E8;--btn-teal-deep:#1CA19E;--btn-text-light:#E8FFFC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg1);font-family:var(--font-sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(43,233,217,.3);color:#04221f}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;background:var(--bright);color:#04221f;padding:10px 18px;border-radius:8px;font-family:var(--font-mono);font-size:13px}
+.skip:focus{left:16px}
+
+/* ── MOVING GRADIENT ATMOSPHERE ── */
+.atmos{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.flowbg{position:absolute;inset:-20%;background:linear-gradient(115deg,#052229 0%,#094856 18%,#147D81 34%,#2BE9D9 50%,#80F2E8 58%,#1CA19E 74%,#052229 100%);background-size:300% 300%;filter:blur(90px);opacity:.34;animation:flow 18s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.mesh{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(33,185,178,.16),transparent 60%),radial-gradient(120% 80% at 50% 120%,rgba(9,72,86,.4),transparent 70%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(80% 60% at 50% 25%,#000,transparent 80%);mask-image:radial-gradient(80% 60% at 50% 25%,#000,transparent 80%);opacity:.5}
+.vign{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 35%,transparent 50%,rgba(14,14,14,.72) 100%)}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── FLOW RING (ported verbatim from FlowRing.tsx + globals.css) ── */
+.flow-ring{position:fixed;left:0;top:0;z-index:70;border-radius:999px;pointer-events:none;border:2.5px solid rgba(43,233,217,.55);box-shadow:0 0 0 1px rgba(43,233,217,.08),0 0 28px rgba(43,233,217,.18);opacity:0;will-change:transform,width,height;backface-visibility:hidden;transform:translateZ(0);transition:opacity .4s ease}
+.flow-ring.lit{opacity:1}
+.flow-ring::after{content:'';position:absolute;inset:-7px;border-radius:999px;border:1px dashed rgba(43,233,217,.3);animation:ringspin 14s linear infinite}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+[data-follow-target]{position:relative}
+
+/* ── ONE BUTTON SYSTEM (exact canonical) ── */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-family:var(--font-sans);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1;padding:17px 34px;border-radius:999px;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;touch-action:manipulation;transition:transform .28s var(--ease-brand),box-shadow .28s var(--ease-brand),background-position .58s var(--ease-brand),color .2s,border-color .2s,background .2s}
+.btn svg{width:14px;height:14px;transition:transform .28s var(--ease-brand)}.btn:hover svg{transform:translateX(4px)}
+.btn.lg{font-size:17px;padding:19px 40px}.btn.sm{font-size:13px;padding:11px 22px}
+.btn.primary{color:var(--btn-text-light);border:0;background:linear-gradient(112deg,var(--btn-ink) 0%,var(--btn-ink-2) 14%,var(--btn-teal) 31%,var(--btn-cyan) 52%,var(--btn-cyan-light) 62%,var(--btn-teal-deep) 78%,var(--btn-ink) 100%);background-size:240% 100%;background-position:0% 50%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 1px 0 0 rgba(128,242,232,.28),inset -1px 0 0 rgba(9,72,86,.44),inset 0 -1px 0 rgba(5,34,41,.72),12px 13px 0 rgba(20,125,129,.58),20px 21px 28px rgba(0,0,0,.38)}
+.btn.primary:hover{transform:translate(-4px,-4px);background-position:100% 50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 1px 0 0 rgba(128,242,232,.28),inset -1px 0 0 rgba(9,72,86,.44),inset 0 -1px 0 rgba(5,34,41,.72),16px 17px 0 rgba(20,125,129,.58),24px 25px 28px rgba(0,0,0,.38)}
+.btn.outline{color:var(--bright);background:linear-gradient(180deg,rgba(43,233,217,.2),rgba(43,233,217,.07));border:1.25px solid rgba(43,233,217,.68);box-shadow:inset 0 1px 0 rgba(128,242,232,.32),inset 0 -1px 0 rgba(5,34,41,.3),12px 13px 0 rgba(43,233,217,.22),20px 21px 28px rgba(0,0,0,.3)}
+.btn.outline:hover{transform:translate(-3px,-3px);color:var(--btn-text-light);border-color:rgba(128,242,232,.82);background:linear-gradient(112deg,var(--btn-ink) 0%,var(--btn-ink-2) 28%,var(--btn-teal) 60%,var(--btn-teal-deep) 100%);background-size:190% 100%;background-position:100% 50%}
+
+/* ── NAV ── */
+.nav{position:absolute;top:0;left:0;width:100%;z-index:50;display:flex;align-items:center;justify-content:space-between;height:84px;padding-inline:var(--pad-x)}
+.wordmark{font-family:var(--font-display);display:inline-flex;align-items:baseline;letter-spacing:-.052em;font-size:25px;color:var(--fg1)}
+.wordmark .b{font-weight:300;font-size:.965em;margin-right:-.058em}.wordmark .plus{color:var(--bright);font-weight:500;font-size:.9em;margin:0 -.052em}.wordmark .f{font-weight:600;font-size:1.06em;letter-spacing:-.064em}
+
+/* ── HERO ── */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(150px,18vh,210px) var(--pad-x) clamp(90px,10vh,130px);min-height:100vh;justify-content:center}
+.kicker{font-family:var(--font-mono);font-size:clamp(15px,1.1vw,18px);font-weight:500;letter-spacing:.24em;color:var(--bright);display:inline-flex;align-items:center;gap:16px;margin-bottom:clamp(34px,4vw,52px)}
+.kicker::before,.kicker::after{content:'';width:30px;height:1px;background:var(--accent);flex-shrink:0}
+h1{font-family:var(--font-display);letter-spacing:-.045em;max-width:18ch;margin-bottom:clamp(30px,3.6vw,44px);display:flex;flex-direction:column;align-items:center}
+h1 .l1{font-size:clamp(48px,8.4vw,128px);font-weight:700;line-height:.96;color:var(--fg1);
+  text-shadow:3px 4px 0 rgba(43,233,217,.13),0 2px 30px rgba(0,0,0,.5),10px 12px 28px rgba(0,0,0,.45)}
+h1 .l2{font-size:clamp(22px,2.6vw,40px);font-weight:300;line-height:1.16;letter-spacing:-.03em;color:var(--fg2);margin-top:clamp(16px,2vw,26px);max-width:22ch;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+h1 .em{font-style:normal;color:var(--bright);font-weight:500;text-shadow:0 0 28px rgba(43,233,217,.55),0 0 60px rgba(43,233,217,.25)}
+.lead{font-size:clamp(17px,1.5vw,21px);color:var(--fg2);max-width:56ch;line-height:1.66;font-weight:300;text-wrap:pretty;margin-bottom:clamp(34px,4vw,46px);text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.lead .em{color:var(--bright);font-weight:400}
+.ctas{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+
+/* ── SECTIONS ── */
+section{position:relative;padding-block:var(--section)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad-x)}
+.s-head{max-width:780px;margin-bottom:clamp(40px,5vw,64px)}
+.eyebrow{font-family:var(--font-mono);font-size:clamp(14px,1vw,16px);font-weight:500;letter-spacing:.2em;color:var(--bright);display:inline-flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow::before{content:'';width:30px;height:1px;background:var(--accent)}
+h2{font-family:var(--font-display);font-size:clamp(34px,4.6vw,68px);font-weight:600;line-height:1.02;letter-spacing:-.04em;color:var(--fg1);max-width:18ch;text-shadow:2px 3px 0 rgba(43,233,217,.1),8px 10px 24px rgba(0,0,0,.4)}
+.s-head .lead{margin:20px 0 0;text-align:left}
+.band{background:rgba(14,14,14,.55);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+.cards{display:grid;gap:clamp(18px,2vw,24px);margin-top:clamp(40px,5vw,60px)}
+.c3{grid-template-columns:repeat(3,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:920px){.c3,.c5{grid-template-columns:1fr 1fr}}@media(max-width:600px){.c3,.c5{grid-template-columns:1fr}}
+.card{background:rgba(28,28,26,.7);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:12px;padding:28px 26px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(43,233,217,.4);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.card .num{font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;color:var(--bright);display:block;margin-bottom:16px}
+.card h3{font-size:22px;font-weight:500;margin-bottom:8px;letter-spacing:-.02em}
+.card p{font-size:15px;line-height:1.6;color:var(--fg3)}
+.leak{background:linear-gradient(180deg,rgba(28,28,26,.8),rgba(22,22,21,.8));border:1px solid var(--border);border-left:2px solid var(--accent);border-radius:8px;padding:28px 26px}
+.leak .m{font-size:18px;color:var(--fg1);font-weight:400;line-height:1.5}
+.leak .c{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:15px;color:var(--fg3)}
+.leak .c b{color:var(--bright);font-weight:500}
+
+/* hub */
+.hub{max-width:600px;margin:clamp(40px,5vw,60px) auto 0;background:linear-gradient(180deg,#1E1E1C,#161614);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden;text-align:left}
+.hub-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.2)}
+.hub-head .t{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--fg3)}
+.live{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--bright)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--bright);animation:pl 2.2s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(43,233,217,.5)}70%{box-shadow:0 0 0 9px rgba(43,233,217,0)}}
+.hub-row{display:flex;align-items:center;gap:15px;padding:15px 22px;border-bottom:1px solid var(--border)}.hub-row:last-child{border-bottom:0}
+.hub-row .ic{width:36px;height:36px;flex-shrink:0;border-radius:9px;background:rgba(43,233,217,.1);border:1px solid rgba(43,233,217,.32);display:grid;place-items:center;color:var(--bright);font-size:16px}
+.hub-row .tx b{display:block;font-weight:500;font-size:15px;color:var(--fg1)}.hub-row .tx span{font-size:13px;color:var(--fg3)}
+.hub-row .tag{margin-left:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--fg4)}
+.hub-row.go .tag{color:var(--bright)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,5vw,60px)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{border-top:1px solid var(--border-strong);padding-top:26px}
+.step .n{font-family:var(--font-mono);font-size:13px;color:var(--bright);letter-spacing:.1em}
+.step h3{font-size:21px;font-weight:500;margin:12px 0 10px;letter-spacing:-.02em}
+.step p{font-size:15px;color:var(--fg3);line-height:1.55}
+
+.founder-q{font-family:var(--font-display);font-weight:300;font-size:clamp(24px,3vw,40px);line-height:1.4;letter-spacing:-.02em;color:var(--fg1);max-width:20ch}
+.founder-q em{font-style:normal;color:var(--bright);font-weight:400}
+.by{margin-top:26px;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;color:var(--fg3)}
+
+.cta{text-align:center}
+.cta h2{margin:0 auto 22px}.cta .lead{margin:0 auto 36px;text-align:center}
+
+footer{background:var(--footer);border-top:1px solid var(--border);padding-block:clamp(56px,7vw,90px);position:relative}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer .wordmark{font-size:30px}
+footer .tag{color:var(--fg3);font-size:15px;max-width:44ch;margin-top:16px;line-height:1.6}
+footer .rhythm{font-family:var(--font-mono);font-size:13px;letter-spacing:.2em;color:var(--bright);margin-top:16px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.fade>*{opacity:0;animation:fu 1s var(--ease) forwards}
+.fade>*:nth-child(1){animation-delay:.1s}.fade>*:nth-child(2){animation-delay:.28s}.fade>*:nth-child(3){animation-delay:.46s}.fade>*:nth-child(4){animation-delay:.64s}
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.fade>*{opacity:1!important;transform:none!important}.flowbg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"><div class="flowbg"></div><div class="mesh"></div><div class="dots"></div><div class="vign"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="flow-ring" id="flowRing" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <span class="wordmark"><span class="b">branded</span><span class="plus">+</span><span class="f">Flow</span></span>
+  <a class="btn outline sm" href="#book">Book a 30-min call</a>
+</nav>
+
+<main id="main">
+<section class="hero">
+  <div class="fade" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <span class="kicker">For remodelers and owner-led businesses carrying the front office alone</span>
+    <h1><span class="l1" data-follow-target>You don’t need to do it all.</span><span class="l2">Let our <span class="em">Front Office Agentic System</span> do it for you.</span></h1>
+    <p class="lead">Your calls, emails, messages, leads, follow-ups, pipeline, and marketing get pulled into one simple daily hub — so you can see what needs attention <span class="em">without keeping the whole business in your head.</span></p>
+    <div class="ctas">
+      <a class="btn primary lg" href="#book">Thirty minutes on Zoom <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn outline lg" href="#how">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap reveal">
+    <div class="s-head"><span class="eyebrow">The trap every owner knows</span>
+    <h2 data-follow-target>While you’re on the job, the work piles up behind you.</h2>
+    <p class="lead">The call you couldn’t take. The quote you meant to send. The lead going cold while you’re hands-deep in someone’s kitchen. None of it feels like the moment you lost the business — together, it’s most of it.</p></div>
+    <div class="cards c3">
+      <div class="leak"><div class="m">The missed call.</div><div class="c">No voicemail, no callback in time. <b>Booked by whoever picked up.</b></div></div>
+      <div class="leak"><div class="m">The quote you never sent.</div><div class="c">You meant to Tuesday. The week ran out. <b>Earned work, gone cold.</b></div></div>
+      <div class="leak"><div class="m">The client who drifted.</div><div class="c">A past job that would have rebooked. <b>Repeat revenue, unclaimed.</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="s-head"><span class="eyebrow">One system, five pillars</span>
+    <h2 data-follow-target>Not a bot bolted on. A working front office.</h2></div>
+    <div class="cards c5">
+      <div class="card"><span class="num">01</span><h3>Answer</h3><p>Every call answered, qualified, and booked — around the clock.</p></div>
+      <div class="card"><span class="num">02</span><h3>Triage</h3><p>Email, voicemail, texts, forms — one prioritized daily list.</p></div>
+      <div class="card"><span class="num">03</span><h3>Follow-up</h3><p>Fast first reply, steady touches. Nothing slips.</p></div>
+      <div class="card"><span class="num">04</span><h3>Visibility</h3><p>A weekly post, reviews, Google profile — kept alive.</p></div>
+      <div class="card"><span class="num">05</span><h3>The Hub</h3><p>Calls, leads, tasks, approvals — all on one screen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap reveal">
+    <div class="s-head" style="margin-bottom:0"><span class="eyebrow">The hub</span>
+    <h2 data-follow-target>It all flows to one place.</h2>
+    <p class="lead">You can’t fix what you can’t see. The hub puts the whole front office on one screen — honest, not hopeful.</p></div>
+    <div class="hub">
+      <div class="hub-head"><span class="t">ONE HUB · TODAY</span><span class="live"><i></i>LIVE</span></div>
+      <div class="hub-row"><span class="ic" aria-hidden="true">↳</span><span class="tx"><b>Call answered</b><span>Kitchen remodel — Laguna Niguel</span></span><span class="tag">9:12a</span></div>
+      <div class="hub-row"><span class="ic" aria-hidden="true">＋</span><span class="tx"><b>Lead captured</b><span>Bathroom + ADU — qualified</span></span><span class="tag">10:48a</span></div>
+      <div class="hub-row"><span class="ic" aria-hidden="true">◷</span><span class="tx"><b>Follow-up sent</b><span>Quote recap — while you were on site</span></span><span class="tag">1:30p</span></div>
+      <div class="hub-row go"><span class="ic" aria-hidden="true">★</span><span class="tx"><b>2 waiting for your yes</b><span>A proposal and a re-book, ready to send</span></span><span class="tag">NOW</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="s-head"><span class="eyebrow">How it works</span>
+    <h2 data-follow-target>From a thirty-minute call to a live front office.</h2></div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>The call</h3><p>Thirty minutes. We find where the work is falling through, and what to handle first.</p></div>
+      <div class="step"><span class="n">02</span><h3>The build</h3><p>We build it around the tools you already run. Your voice, your services, wired in.</p></div>
+      <div class="step"><span class="n">03</span><h3>We run it</h3><p>It runs every day. Anything that can’t be undone stops and waits for your yes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap reveal">
+    <span class="eyebrow">Why I built this</span>
+    <p class="founder-q" data-follow-target>It’s 9:40 at night. The shop is dark except for your office, and you’re still the one returning the calls, chasing the quote, doing the books. <em>I know that desk, because I sat at it.</em></p>
+    <div class="by">— Jen, founder of branded+Flow</div>
+  </div>
+</section>
+
+<section class="cta" id="book">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="justify-content:center">The first step</span>
+    <h2 data-follow-target style="margin-inline:auto">You don’t have to hold it all alone.</h2>
+    <p class="lead">Thirty minutes on Zoom. We walk through where the work is falling through, and what to handle first. No pitch deck. No AI talk. No pressure.</p>
+    <a class="btn primary lg" href="#">Book your thirty minutes <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <span class="wordmark"><span class="b">branded</span><span class="plus">+</span><span class="f">Flow</span></span>
+      <p class="tag">An AI front office for remodelers and owner-led businesses, so the work gets captured, organized, and followed up — without keeping the whole business in your head.</p>
+      <div class="rhythm">BRAND. AUTOMATE. NURTURE.</div>
+    </div>
+    <div style="color:var(--fg4);font-size:13px;font-family:var(--font-mono);letter-spacing:.06em;text-align:right">branded+Flow<br>Southern California</div>
+  </div>
+</footer>
+</main>
+
+<script>
+// ── FlowRing — ported from FlowRing.tsx (k=0.14 spring, most-centered target) ──
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ring=document.getElementById('flowRing');
+  if(reduce||!ring)return;
+  var targets=[].slice.call(document.querySelectorAll('[data-follow-target]'));
+  if(!targets.length)return;
+  var cur={x:innerWidth/2,y:innerHeight/2,w:40,h:40},goal=null,lit=false;
+  function pick(){
+    var vc=innerHeight/2,best=null,bd=Infinity;
+    for(var i=0;i<targets.length;i++){
+      var r=targets[i].getBoundingClientRect();
+      if(r.bottom<0||r.top>innerHeight)continue;
+      var c=r.top+r.height/2,d=Math.abs(c-vc);
+      if(d<bd){bd=d;best=r;}
+    }
+    if(!best){goal=null;return;}
+    var size=Math.min(Math.max(best.width,best.height)*1.18+18,680);
+    goal={x:best.left+best.width/2,y:best.top+best.height/2,w:size,h:best.height+6};
+  }
+  function anim(){
+    if(goal){
+      if(!lit){ring.classList.add('lit');lit=true;}
+      var k=0.14;
+      cur.x+=(goal.x-cur.x)*k;cur.y+=(goal.y-cur.y)*k;cur.w+=(goal.w-cur.w)*k;cur.h+=(goal.h-cur.h)*k;
+      ring.style.width=cur.w+'px';ring.style.height=cur.h+'px';
+      ring.style.transform='translate('+(cur.x-cur.w/2)+'px,'+(cur.y-cur.h/2)+'px)';
+    }else if(lit){ring.classList.remove('lit');lit=false;}
+    requestAnimationFrame(anim);
+  }
+  addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);
+  pick();if(goal){cur.x=goal.x;cur.y=goal.y;}anim();
+})();
+// scroll reveals
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(reduce){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

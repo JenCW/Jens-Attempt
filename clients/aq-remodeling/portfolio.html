@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - AQ Remodeling</title>
+    <meta name="description" content="View our portfolio of completed residential and commercial remodeling projects throughout Orange County.">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AQ Remodeling</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="commercial.html">Commercial</a></li>
+                <li><a href="residential.html">Residential</a></li>
+                <li><a href="trade-services.html">Trade Services</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero hero-simple hero-portfolio">
+        <h1>Our portfolio of distinction</h1>
+        <p>Explore our completed projects and see the quality craftsmanship that sets us apart</p>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="section section-dark">
+        <div class="text-center margin-bottom-large">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="residential">Residential</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="kitchen">Kitchens</button>
+            <button class="filter-btn" data-filter="bathroom">Bathrooms</button>
+            <button class="filter-btn" data-filter="garage">Garage</button>
+            <button class="filter-btn" data-filter="adu">ADUs</button>
+            <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="portfolio-grid">
+            <!-- FINISHED PROJECTS ONLY - No work in progress -->
+            
+            <!-- Featured Kitchen Projects (Best 6 - Grouped) -->
+            <div class="portfolio-item" data-category="residential kitchen">
+                <img src="images/Work-pics-and-vids/IMG_0468.webp" alt="Luxury kitchen remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Luxury Kitchen Remodel</h3>
+                    <p>Premium finishes, custom cabinetry, and statement lighting</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential kitchen">
+                <img src="images/Work-pics-and-vids/IMG_0463.webp" alt="Marble island kitchen remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Marble Island Kitchen</h3>
+                    <p>High-end stonework and clean, modern lines</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential kitchen">
+                <img src="images/Work-pics-and-vids/IMG_0466.webp" alt="Dark cabinetry kitchen remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Dark Luxury Kitchen</h3>
+                    <p>Contemporary cabinetry with elevated detailing</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential kitchen">
+                <img src="images/Work-pics-and-vids/IMG_0470.webp" alt="Two-tone kitchen remodel with marble" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Navy and Marble Kitchen</h3>
+                    <p>Refined contrast with premium stone surfaces</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential kitchen">
+                <img src="images/Work-pics-and-vids/IMG_0467.webp" alt="Gourmet kitchen remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Gourmet Kitchen</h3>
+                    <p>Designed for cooking, hosting, and everyday life</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential kitchen">
+                <img src="images/Work-pics-and-vids/IMG_0477.webp" alt="Luxury kitchen design" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Luxury Kitchen Design</h3>
+                    <p>Custom details with premium materials throughout</p>
+                </div>
+            </div>
+
+            <!-- Outdoor Spaces -->
+            <div class="portfolio-item" data-category="residential outdoor">
+                <img src="images/Work-pics-and-vids/IMG_0475.webp" alt="Modern Outdoor Kitchen" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Modern Outdoor Kitchen</h3>
+                    <p>Complete outdoor entertainment space with built-in appliances</p>
+                </div>
+            </div>
+
+            <!-- Residential Overall/Home Renovations -->
+            <div class="portfolio-item" data-category="residential">
+                <img src="images/Work-pics-and-vids/IMG_0560.webp" alt="Custom built-in cabinetry" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Custom Built-In Cabinetry</h3>
+                    <p>Elegant custom cabinetry and millwork</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential">
+                <img src="images/Work-pics-and-vids/IMG_0563.webp" alt="Luxury home renovation" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Luxury Home Renovation</h3>
+                    <p>Complete transformation with premium finishes</p>
+                </div>
+            </div>
+
+            <!-- Commercial Projects (Placeholders - Need photorealistic commercial images) -->
+            <div class="portfolio-item" data-category="commercial">
+                <img src="images/Work-pics-and-vids/commercial-office-01.jpg" alt="Modern office remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Office Remodel</h3>
+                    <p>Modern workspace with clean lines and premium finishes</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="commercial">
+                <img src="images/Work-pics-and-vids/commercial-retail-01.jpg" alt="Modern retail renovation" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Retail Renovation</h3>
+                    <p>Updated retail space with modern fixtures and lighting</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="commercial">
+                <img src="images/Work-pics-and-vids/commercial-hotel-lobby-01.jpg" alt="Hotel lobby and reception renovation" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Hotel Reception</h3>
+                    <p>Elevated lobby and reception with luxury materials</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="commercial">
+                <img src="images/Work-pics-and-vids/commercial-tenant-01.jpg" alt="Tenant improvement build-out" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Tenant Improvement</h3>
+                    <p>Build-out work coordinated for a polished, move-in-ready space</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="commercial">
+                <img src="images/Work-pics-and-vids/commercial-hotel-room-01.jpg" alt="Hotel guest room renovation" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Hotel Guest Room</h3>
+                    <p>Modern guest room refresh with upgraded finishes</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="commercial">
+                <img src="images/Work-pics-and-vids/commercial-buildout-01.jpg" alt="Commercial buildout" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Commercial Buildout</h3>
+                    <p>Professional space prepared for finish work and occupancy</p>
+                </div>
+            </div>
+
+            <!-- Luxury Bathrooms (Placeholders - Need AI-generated photorealistic images) -->
+            <div class="portfolio-item" data-category="residential bathroom">
+                <img src="images/Work-pics-and-vids/bathroom-luxury-01.jpg" alt="Luxury master bathroom remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Luxury Master Bathroom</h3>
+                    <p>Premium finishes with an elevated, hotel-style feel</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential bathroom">
+                <img src="images/Work-pics-and-vids/bathroom-spa-01.jpg" alt="Spa-inspired bathroom remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Spa-Inspired Bathroom</h3>
+                    <p>Clean design with calming materials and lighting</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential bathroom">
+                <img src="images/Work-pics-and-vids/bathroom-modern-01.jpg" alt="Modern bathroom remodel" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Modern Bathroom Remodel</h3>
+                    <p>Contemporary materials with refined detailing</p>
+                </div>
+            </div>
+
+            <!-- Garage Redesign (Placeholders) -->
+            <div class="portfolio-item" data-category="residential garage">
+                <img src="images/Work-pics-and-vids/garage-luxury-01.jpg" alt="Luxury garage redesign" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Luxury Garage Redesign</h3>
+                    <p>High-end garage transformation with a clean, finished look</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential garage">
+                <img src="images/Work-pics-and-vids/garage-cabinets-01.jpg" alt="Custom garage cabinets" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Custom Garage Cabinets</h3>
+                    <p>Organized storage solutions built for everyday use</p>
+                </div>
+            </div>
+
+            <!-- ADUs (Accessory Dwelling Units) -->
+            <div class="portfolio-item" data-category="residential adu">
+                <img src="images/Work-pics-and-vids/adu-exterior-01.jpg" alt="Modern ADU exterior" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>Modern ADU Exterior</h3>
+                    <p>Clean exterior design with durable, modern materials</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="residential adu">
+                <img src="images/Work-pics-and-vids/adu-interior-01.jpg" alt="ADU interior build" loading="lazy">
+                <div class="portfolio-overlay">
+                    <h3>ADU Interior</h3>
+                    <p>Efficient layout with kitchen, living area, and refined finishes</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Stats Section - Image Background -->
+    <section class="section section-image-bg" style="background-image: url('images/Work-pics-and-vids/IMG_0477.webp');">
+        <div class="section-header">
+            <h2>Ready to transform your space?</h2>
+        </div>
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">On-time delivery</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Customer satisfaction</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">20+</span>
+                <span class="stat-label">Years of excellence</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Licensed & insured</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Image Section -->
+    <section class="section section-image-bg cta-section" style="background-image: url('images/Work-pics-and-vids/IMG_0477.webp');">
+        <div class="section-header section-header-no-margin">
+            <h2>Build something extraordinary</h2>
+            <p class="section-header-text-spaced">See our process and hear from satisfied clients</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section section-dark">
+        <div class="text-center cta-container">
+            <h2>Start your project today</h2>
+            <p class="cta-description">Let's discuss your vision and create something amazing together</p>
+            <a href="contact.html" class="cta-button">Get Your Free Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AQ Remodeling</h3>
+                <p>Transforming spaces with quality craftsmanship and exceptional service since 2005.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="commercial.html">Commercial Remodeling</a>
+                <a href="residential.html">Residential Remodeling</a>
+                <a href="trade-services.html">Trade Services</a>
+                <a href="portfolio.html">Portfolio</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="about.html">About Us</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><strong>Nia Prinia, Project Manager</strong></p>
+                <p>📧 <a href="mailto:Nia@AQRRemodelingInc.com" style="color: var(--luxury-gold);">Nia@AQRRemodelingInc.com</a></p>
+                <p>📞 <a href="tel:7147512222" style="color: var(--luxury-gold);">714.751.2222</a></p>
+                <p>📍 18952 MacArthur Blvd, Suite 100, Office 115<br>Irvine, CA 92612</p>
+                <p style="margin-top: 1rem; color: var(--luxury-gold);"><strong>📅 Available 7 days a week, by appointment only in the Irvine Office</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AQ Remodeling. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

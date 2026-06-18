@@ -1,0 +1,40 @@
+{
+  "name": "brandedflow-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for branded+Flow internal processes and automations",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "ensure-running": "./ensure-running.sh",
+    "setup-auto-start": "./setup-auto-start.sh"
+  },
+  "keywords": [
+    "mcp",
+    "automation",
+    "doe"
+  ],
+  "author": "branded+Flow",
+  "license": "MIT",
+  "dependencies": {
+    "airtable": "^0.12.2",
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "fs-extra": "^11.3.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^8.0.5",
+    "path": "^0.12.7",
+    "pg": "^8.17.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "overrides": {
+    "tar": "^7.5.8",
+    "minimatch": "^10.2.1",
+    "@tootallnate/once": "^3.0.1"
+  }
+}

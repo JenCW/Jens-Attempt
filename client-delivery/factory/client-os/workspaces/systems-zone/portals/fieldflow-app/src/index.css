@@ -1,0 +1,42 @@
+/* Poppins (loaded before tokens so --font-poppins resolves) */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* Canonical brand v3 tokens (single source of truth) */
+@import "../../../_platform/foundation/brand/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-poppins: 'Poppins';
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+/* Safe-area padding for iOS notch / home indicator */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+/* Prevent 16px minimum zoom on iOS input focus */
+input, textarea, select { font-size: 16px; }

@@ -1,0 +1,37 @@
+{
+  "agent": "communication",
+  "updatedAt": "2026-05-18T22:03:20.247Z",
+  "ok": true,
+  "summary": {
+    "outlookConnected": true,
+    "totalUnread": 30,
+    "urgentEmails": [
+      {
+        "subject": "Invoice payment failed",
+        "from": "Apify Billing",
+        "reason": "Failed payment - requires immediate action to resolve billing"
+      }
+    ],
+    "autoFiled": 18,
+    "autoDeleted": 11,
+    "draftsCreated": 1,
+    "receptionist": {
+      "live": true,
+      "recentCalls": [],
+      "error": "400"
+    },
+    "sms": {
+      "sentToday": 0,
+      "receivedToday": 0
+    }
+  },
+  "signal": "1 urgent · 1 drafts saved · 29 cleaned · receptionist live · 0 calls · 0 SMS sent",
+  "severity": "warn",
+  "doThisToday": [
+    {
+      "severity": "error",
+      "text": "1 urgent email need your response — drafts ready in Outlook",
+      "dept": "Communication"
+    }
+  ]
+}

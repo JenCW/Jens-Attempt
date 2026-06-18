@@ -1,0 +1,135 @@
+/* ══════════════════════════════════════════════════════════════
+   branded+Flow — Canonical Design Tokens (v3 dark editorial)
+   Single source of truth for every UI in this monorepo.
+
+   Single typeface: Poppins (loaded by each app's host framework).
+   Mono fallback:   Kenpixel → Courier New.
+   Palette:         dark editorial surface + teal accent.
+
+   Apps consume this file via @import. If a value disagrees with
+   what's actually rendering on the live marketing site
+   (5-build/websites/brandedflow/), the live site wins and this
+   file gets fixed.
+   ══════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Kenpixel';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Courier New'), local('Courier');
+}
+
+:root {
+  /* ── FONTS — single sans, two roles ─────────────────────────── */
+  --font-display: var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:    var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-accent:  var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'Kenpixel', 'Courier New', monospace;
+
+  /* ── COLORS — dark editorial surface ────────────────────────── */
+  --bg-primary:  #141414;
+  --bg-elevated: #1C1C1A;
+  --bg-soft:     #242422;
+  --bg-deep:     #0E0E0E;
+  --footer-bg:   #0A0A0A;
+
+  /* ── TEXT ───────────────────────────────────────────────────── */
+  --fg1: rgba(255,255,255,.98);
+  --fg2: rgba(255,255,255,.82);
+  --fg3: rgba(255,255,255,.60);
+  --fg4: rgba(255,255,255,.40);
+  --text-primary:   var(--fg1);
+  --text-secondary: var(--fg2);
+  --text-muted:     var(--fg3);
+  --text-faint:     var(--fg4);
+
+  /* ── ACCENT — teal ──────────────────────────────────────────── */
+  --accent:        #21B9B2;
+  --accent-hover:  #1CA19E;
+  --accent-bright: #2BE9D9;
+  --accent-light:  #80F2E8;
+  --accent-deep:   #094856;
+  --accent-muted:  rgba(43,233,217,.6);
+  --accent-border: rgba(43,233,217,.4);
+  --accent-subtle: rgba(43,233,217,.12);
+  --accent-glow:   rgba(43,233,217,.32);
+  --accent-gradient:        linear-gradient(315deg,#094856 0%,#147D81 22%,#2BE9D9 50%,#20B4AE 78%,#094856 100%);
+  --accent-gradient-hover:  linear-gradient(315deg,#073A45 0%,#116B6F 22%,#25CDBF 50%,#1B9E98 78%,#073A45 100%);
+
+  /* ── BORDERS ────────────────────────────────────────────────── */
+  --border:        rgba(255,255,255,.10);
+  --border-strong: rgba(255,255,255,.18);
+
+  /* ── TYPE SCALE ─────────────────────────────────────────────── */
+  --text-display: clamp(60px, 7vw, 112px);
+  --text-h1:      clamp(48px, 6vw, 84px);
+  --text-h2:      clamp(38px, 4.6vw, 64px);
+  --text-h3:      clamp(26px, 2.8vw, 38px);
+  --text-h4:      clamp(20px, 1.8vw, 24px);
+  --text-body:    clamp(17px, 1.3vw, 20px);
+  --text-pull:    clamp(24px, 2.3vw, 32px);
+  --text-small:   15px;
+  --text-label:   clamp(12px, 1vw, 14px);
+
+  /* ── TRACKING ───────────────────────────────────────────────── */
+  --tracking-display: -0.04em;
+  --tracking-tightest:-0.035em;
+  --tracking-tighter: -0.02em;
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-pill:    0.18em;
+  --tracking-mono:    0.14em;
+
+  /* ── SPACING ────────────────────────────────────────────────── */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+  --space-12:48px;--space-14:56px;--space-16:64px;--space-20:80px;
+  --space-24:96px;--space-30:120px;--space-40:160px;
+
+  /* ── SECTION RHYTHM ─────────────────────────────────────────── */
+  --section-lg:        clamp(96px, 12vw, 180px);
+  --section-md:        clamp(72px, 8vw, 120px);
+  --section-sm:        clamp(48px, 5vw, 80px);
+  --section-padding-x: clamp(32px, 6vw, 80px);
+  --section-gap:       clamp(64px, 10vw, 140px);
+
+  /* ── LAYOUT ─────────────────────────────────────────────────── */
+  --content-max:1100px;
+  --content-wide:1320px;
+  --content-narrow:720px;
+  --grid-gap:clamp(32px,4vw,64px);
+
+  /* ── RADIUS ─────────────────────────────────────────────────── */
+  --radius-sm:2px;
+  --radius-md:6px;
+  --radius-lg:12px;
+  --radius-pill:999px;
+
+  /* ── SHADOWS ────────────────────────────────────────────────── */
+  --shadow-subtle:0 2px 12px rgba(0,0,0,.04);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,.08);
+  --shadow-card:  0 20px 48px rgba(0,0,0,.40);
+
+  /* ── MOTION ─────────────────────────────────────────────────── */
+  --ease-primary:cubic-bezier(0.16,1,0.3,1);
+  --ease-reveal: cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-brand:  cubic-bezier(0.22,1,0.36,1);
+  --dur-micro:200ms;--dur-short:350ms;--dur-medium:700ms;--dur-long:1200ms;
+
+  /* ── LEGACY ALIASES ─────────────────────────────────────────────
+     Keep older section/UI CSS modules working under the new system.
+     Maps retired v1/v2 token names → current v3 tokens.            */
+  --cream:             var(--bg-elevated);
+  --cream-on-dark:     var(--fg1);
+  --cream-on-dark-muted: var(--fg2);
+  --dark:              var(--bg-primary);
+  --light:             var(--border);
+  --mid:               var(--text-muted);
+  --white:             var(--bg-elevated);
+  --gold:              var(--accent);
+  --gold-hover:        var(--accent-hover);
+  --font-cormorant:    var(--font-display);
+  --font-inter:        var(--font-sans);
+}

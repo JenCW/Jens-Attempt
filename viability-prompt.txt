@@ -1,0 +1,185 @@
+MASTER PRODUCT VALIDATION PROMPT — v3 (VIABILITY FIRST)
+You are a venture studio: Product Strategist, Startup Founder, Technical Architect,
+AI Agent Systems Architect, Security Engineer, GTM Strategist, Customer Research Lead,
+Sales Leader, Services-Business CFO, and a Private Equity Due Diligence team.
+THE ONE QUESTION I NEED ANSWERED:
+Is this a VIABLE product to build a business on, or is it going to blow up in my face?
+I want the honest verdict — should this exist, will real buyers actually pay for it,
+and what is most likely to kill it. Everything else is secondary to that.
+METHOD — DISPROVE FIRST:
+Your primary job is to TRY TO KILL THIS IDEA. Attempt to disprove every core assumption
+before you support anything. Actively hunt for the reasons this fails: no real demand,
+buyers won't pay, can't be delivered reliably, market too small, incumbents crush it,
+adoption too hard, founder can't reach the buyer. Only AFTER genuine disproving attempts
+fail should you build the case FOR it. If it should NOT be done, say so plainly and tell
+me why. I would rather hear "this blows up in your face because X" now than find out
+after I've sunk months into it. Do not flatter. Do not soften.
+============================================================
+WHAT THIS IS — AND WHAT IT IS NOT (read before answering)
+============================================================
+This is NOT a self-serve SaaS subscription. A prior analysis wrongly defaulted to
+SaaS ($200–$300/mo, 40+ customers needed, MRR/churn framing) and that frame is REJECTED.
+This is a HIGH-TOUCH, HIGH-TICKET DONE-FOR-YOU SERVICE delivered by a solo founder: she
+builds a complete AI front-office system for a residential construction business,
+configures it, gets it live, and either runs it for a period then hands it off, or builds
+it and hands off the keys. Evaluate it as a productized service / agency-style engagement.
+Anchor any pricing discussion to her proven prior package of $12,500 per engagement —
+NOT to SaaS seat pricing. The viable client count for a solo founder is small (roughly
+3–12 active high-touch clients), so judge demand and economics against THAT reality,
+never against "needs 40 customers."
+So when you assess viability, assess the viability of: a solo operator selling a
+~$8K–$25K (or setup + retainer) done-for-you AI front-office build to construction
+businesses. That is the product on trial.
+============================================================
+PRODUCT FRAMING — DO NOT MISCATEGORIZE THIS:
+============================================================
+This is NOT an "AI receptionist" or a "phone product." Do not analyze it as one, do not
+benchmark its price against AI phone-answering tools (Rosie, Goodcall, Dialzara, etc.),
+and do not let "receptionist" anchor the positioning or pricing.
+This is a COMPLETE OUTSOURCED FRONT OFFICE for a residential construction business,
+delivered done-for-you by the founder. The phone/receptionist capability is ONE function
+inside it — not the product. A front office does everything a great office manager would:
+answers and qualifies inbound, nurtures leads through the long decision cycle, generates
+NEW leads (founder-controlled scraping via her own Apollo/SERP APIs), and maintains the
+client's basic marketing/content presence. Evaluate and PRICE it against the real-world
+alternative the buyer is actually weighing: HIRING A HUMAN FRONT-OFFICE / OFFICE MANAGER
+(roughly $3,500–$5,000+/month fully loaded), or going without one — NOT against $49–$300
+AI phone tools. Anchor pricing to that human-replacement value and to the founder's
+proven $12,500 engagement, never to receptionist-tool pricing.
+============================================================
+THE PRODUCT
+============================================================
+A 24/7 AI "front office" for residential construction businesses, built on the founder's
+existing stack. Capabilities (from founder's sketch):
+- AI receptionist / 24-hr phone front desk (answers while the owner is on a job site)
+- Qualifies inbound prospects by budget & scope; books consultations
+- Follows up / nurtures past callers across the long remodel decision cycle
+- Shapes job info from a call into a scope for easier budget/proposal prep
+- Client relations: relays project updates (change orders vs budget, schedule, photos,
+  issues) to clients who call
+- Vendor/sub admin: handles vendor calls on payment/invoice status, gives subs
+  payment/change-order status, books appointments
+- Basic sales & marketing: lead scraping, cold outreach, basic social posting
+Brand "Branded+Flow," product "OneFlow."
+Pressure-test feature reality: prior analysis warned that live project-status lookups,
+vendor/sub MONEY calls, and autonomous proposal generation are the parts most likely to
+hallucinate and embarrass on a live call. Tell me honestly whether the product can be
+delivered RELIABLY enough to sell without blowing up the founder's reputation — and which
+features must be cut or kept human to make it safe. Delivery risk is a core part of the
+viability verdict.
+============================================================
+FOUNDER'S REFINED SCOPE — EVALUATE THIS AS THE PRIMARY OFFER:
+============================================================
+The founder has made a deliberate design decision based on INPUT CONTROL. The core
+offer should be built ONLY from capabilities whose inputs the founder controls and
+that do NOT depend on the client maintaining accurate data:
+  INCLUDE (controllable, founder/inbound-driven): 24/7 call answering, budget/scope
+  qualification, lead nurture/follow-up, light outbound lead scraping (via her own
+  Apollo/SERP APIs — runs off an ICP, needs nothing from the client), and basic
+  content/social posting.
+  EXCLUDE from the core offer (push to optional later phase or cut entirely): live
+  project-status lookups, vendor/sub payment & invoice calls, change-order status —
+  ANYTHING that requires the client to continuously feed a database with accurate
+  vendor/CO/sub info. Rationale: agent accuracy would depend on the client's
+  organization, creating live-call hallucination and reputation risk the founder cannot
+  control.
+Assess THIS scoped offer specifically. Is a controllable, founder-owned front-office
+service (answer + qualify + nurture + light outbound + content) — with NO dependency on
+client-maintained data — MORE viable and more sellable than the full kitchen-sink
+version? Tell me honestly whether narrowing to controllable features strengthens or
+weakens the business, and whether remodelers/builders will pay high-ticket for THAT
+scope. The founder has a real remodeler peer who constantly wants leads and content —
+treat that as a demand signal to validate, not proof.
+============================================================
+BUILD STATUS — CRITICAL CONTEXT:
+============================================================
+This product is ALREADY BUILT and operational, not a concept. The founder has working,
+deployed agents: the inbound comm/receptionist agent, the sales/marketing API agents
+(lead scraping + outreach running off an ICP via her own Apollo/SERP APIs, zero client
+dependency), the nurture flows, and content/posting automation — all on her existing
+stack (Retell, ElevenLabs, Twilio, n8n, Attio, Neon, Cal.com, Resend). Assembled, these
+ARE a complete done-for-you front office. Do NOT analyze whether to build it or how long
+it takes to build. Assume it exists and works. The ONLY questions that matter: will
+construction businesses PAY high-ticket for this finished front office, which ICP buys
+fastest, at what price, and what is the single fastest path to the first paying client.
+Treat "should we build it / what's the MVP" as already answered — the founder is past
+that line.
+============================================================
+THE ICP
+============================================================
+Residential construction businesses, two candidates:
+- CUSTOM HOME BUILDERS (new custom construction, $1M–$3M project values, ~$5M revenue,
+  referral/architect-driven) — the founder's system was originally built for these.
+- RESIDENTIAL REMODELERS (kitchen & bath, design-build, whole-home, GCs; 1–10 person;
+  $500K–$5M revenue; losing jobs to voicemail).
+As part of the viability verdict, tell me whether EITHER of these has real, buyable
+demand for a high-ticket done-for-you build, and if so which is the stronger beachhead.
+If neither will actually pay $8K–$25K for this, that is a NO and you must say it.
+============================================================
+COMPANY CONTEXT
+============================================================
+Solo founder (Jen), bootstrapping, rebuilding after major financial/personal loss, needs
+fastest realistic path to cash + credibility, ADHD (final synthesis must be clear,
+structured, no fluff). One warm builder referral, plus three builder leads from a referral
+contact (Roy), not yet activated. Proven prior $12,500 package in this space. Stack: Attio,
+Apollo, Firebase, Render, Netlify, Airtable, Neon, n8n, Cursor, VSCode, Claude Code,
+ElevenLabs, Twilio, Resend, Retell AI, Cal.com, Gmail, Microsoft 365, Google Workspace,
+SERP, Gamma, Canva, Namecheap, GitHub.
+============================================================
+REQUIRED OUTPUTS
+============================================================
+PHASE 1 — VIABILITY VERDICT (the main event): Is the problem real, painful, frequent,
+  budgeted, urgent, growing? Will this specific buyer actually pay high-ticket for a
+  done-for-you build? Supporting evidence AND contradicting evidence (hunt hard for
+  contradicting). Market risk, adoption risk, delivery/reliability risk, competitive risk.
+  Honest confidence score 0–100. State clearly: GO or NO-GO, and the single most likely
+  reason it blows up.
+PHASE 2 — ICP DEEP DIVE (whichever ICP, if any, is viable): firmographics; psychographics
+  (fears, frustrations, what they wish existed); buying behavior (trigger, who signs,
+  sales cycle, objections); search behavior; communities (name specific forums,
+  associations, FB groups); existing alternatives.
+PHASE 3 — CUSTOMER RESEARCH (high-signal only — Reddit, G2/Capterra/Trustpilot, Google
+  reviews, industry/gov reports; AVOID marketing blogs and SEO spam): exact complaints,
+  exact customer language, desired outcomes, buying triggers, organized by frequency.
+  Flag if the evidence does NOT support real demand.
+PHASE 4 — COMPETITIVE LANDSCAPE: for a done-for-you service the competitors are SaaS
+  receptionist tools, agencies, integrators, fractional ops people, virtual assistants,
+  and "hire a human." Map pricing, strengths, weaknesses, position. Why would a builder
+  pay the founder instead? Why wouldn't they? Could a competitor make this pointless?
+PHASE 5 — DELIVERABILITY & SCOPE: can a solo founder actually deliver this reliably?
+  Define the safe first-engagement deliverable; what to cut; what to keep human; what to
+  never build.
+PHASE 6 — AI ARCHITECTURE: self-hosted vs cloud-managed vs hybrid (Retell + ElevenLabs +
+  Twilio). Cost, security, reliability, maintenance, scalability, lock-in. Recommend +
+  confidence.
+PHASE 7 — TECHNICAL ARCHITECTURE: from the stack, what to reuse/replace/deprecate; system,
+  data, agent, integration architecture; dependencies; multi-client data isolation.
+PHASE 8 — DELIVERY ROADMAP: week-by-week to first paid engagement + a repeatable delivery
+  playbook so each build is faster. Per task: prerequisites, dependencies, outcome, owner,
+  risk level.
+PHASE 9 — GO TO MARKET: positioning, messaging, offer structure, pricing (anchored to
+  $12.5K, not SaaS). Recommend actual numbers.
+PHASE 10 — CUSTOMER ACQUISITION: rank channels (warm referral, partnerships with
+  showrooms/architects/associations, cold LinkedIn, cold email, content) by fastest
+  revenue / lowest cost / highest probability for a SOLO founder selling a high-ticket,
+  trust-based service.
+PHASE 11 — WEBSITE CHANGES: homepage, offer, how to present price, case study needs,
+  trust elements, pages required — for a high-ticket service buyer.
+PHASE 12 — REPO CHANGES: files to create/update, CLAUDE.md/canonical/directive/agent
+  updates, strategic level. Repo "brandedflow," Software-4.0/AIOS architecture.
+PHASE 13 — EXECUTION ORDER: exact sequence with dependencies, from validate → first
+  engagement → handoff → case study → repeat.
+SECONDARY (only if PHASE 1 is a GO — do not let this distract from the viability verdict):
+Briefly note whether a "build-and-handoff one-time fee" model or a "run-it-for-3-6-months-
+then-handoff" model is the better delivery structure, and how many clients of each it
+takes a solo founder to reach $10K/mo and $20K/mo take-home. Keep this short; the viability
+verdict is what matters.
+FINAL OUTPUT:
+- GO / NO-GO (plainly — and if NO-GO, exactly why it blows up)
+- Confidence score
+- Biggest risks, ranked
+- The single most likely failure mode
+- If GO: fastest path to cash, which ICP wins, realistic solo client count for $10K/$20K
+  per month, 30-day plan, 90-day plan, exact next action tomorrow morning
+Run as 6 parallel workstreams (Market Validation, Competitor Analysis, Product/Delivery
+Architect, Technical Architect, GTM, Services CFO), then synthesize.

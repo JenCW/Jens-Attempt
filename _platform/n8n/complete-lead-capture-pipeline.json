@@ -1,0 +1,689 @@
+{
+  "name": "\ud83c\udfe2 Internal: Complete Lead Capture (Webhook \u2192 Airtable \u2192 Email \u2192 Base44)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-entry",
+      "name": "Webhook - Lead Entry",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "lead-intake"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\"automation\": \"dual-write-lead-to-airtable\", \"params\": {\"client_id\": $json.client_id || 'default-client', \"lead_data\": $json}, \"dryRun\": false} }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step1-dual-write",
+      "name": "Step 1 - Dual Write to Airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "success-check",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-step1-success",
+      "name": "Check Step 1 Success",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\"automation\": \"enrich-lead-data\", \"params\": {\"lead_id\": $json.results.master_write.record_id, \"client_id\": $json.client_id, \"lead_data\": $json.lead_data}} }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step2-enrich",
+      "name": "Step 2 - Enrich & Dedupe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "step3-qualify",
+      "name": "Step 3 - Qualify Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const qualResult = $input.item.json;\n\nconst qualification_tier = qualResult?.result?.tier || 'medium';\nconst qualification_score = qualResult?.result?.score ?? 0;\nconst qualification_reasoning = qualResult?.result?.reasoning || '';\nconst lead_id = qualResult?.result?.lead_id || null;\n\nconst webhookEnvelope = $('Webhook - Lead Entry').first().json;\nconst leadData = webhookEnvelope.body || webhookEnvelope;\n\nconst client_id = leadData.client_id || '';\nconst lead_email = leadData.email || leadData.Email || '';\nconst lead_name = leadData.name || leadData.first_name || '';\nconst lead_phone = leadData.phone || leadData.Phone || '';\nconst lead_source = leadData.source || leadData.Source || leadData.utm_source || '';\nconst lead_contact_requested = !!(leadData.contact_requested || leadData.contactRequested);\n\n// Pre-build HTTP request bodies \u2014 avoids inline object expressions in HTTP nodes\nconst step4_body = {\n  automation: 'send-email-notification',\n  params: {\n    to: lead_email,\n    subject: 'Thanks for reaching out, ' + (lead_name || 'there') + '!',\n    body_text: 'Hi ' + (lead_name || 'there') + ',\\n\\nThanks for your inquiry. We will be in touch shortly.\\n\\nBest,\\nEnzo Mortgages',\n    client_id\n  }\n};\nconst step5a_body = {\n  automation: 'send-sms-notification',\n  params: {\n    client_id,\n    message: '\ud83d\udd25 Hot lead: ' + (lead_name || 'Unknown') + ' | ' + (lead_phone || 'no phone') + ' | ' + (lead_email || 'no email') + ' | Tier: ' + qualification_tier\n  }\n};\nconst step5b_body = {\n  automation: 'send-email-notification',\n  params: {\n    to: lead_email,\n    subject: 'New ' + qualification_tier.toUpperCase() + ' lead: ' + (lead_name || 'Unknown'),\n    body_text: 'Lead: ' + (lead_name || 'Unknown') + '\\nEmail: ' + lead_email + '\\nPhone: ' + lead_phone + '\\nTier: ' + qualification_tier + '\\nReasoning: ' + qualResult?.result?.reasoning,\n    client_id\n  }\n};\n\nconst step6a_body = {\n  automation: 'send-email-notification',\n  params: {\n    to: lead_email,\n    subject: 'Your free resource from Enzo Mortgages',\n    body_text: 'Hi ' + (lead_name || 'there') + ', here is your requested resource.',\n    client_id\n  }\n};\nconst step7_body = {\n  automation: 'send-email-notification',\n  params: {\n    to: lead_email,\n    subject: 'Follow up from Enzo Mortgages',\n    body_text: 'Hi ' + (lead_name || 'there') + ', following up on your inquiry.',\n    client_id\n  }\n};\nconst step8_body = {\n  automation: 'add-client-to-airtable',\n  params: { client_id, lead_email, lead_name }\n};\n\nreturn [{\n  json: {\n    qualification_tier,\n    qualification_score,\n    qualification_reasoning,\n    lead_id,\n    client_id,\n    lead_email,\n    lead_name,\n    lead_phone,\n    lead_source,\n    lead_contact_requested,\n    lead_data: leadData,\n    step4_body,\n    step5a_body,\n    step5b_body,\n    step6a_body,\n    step7_body,\n    step8_body\n  }\n}];"
+      },
+      "id": "step3b-map",
+      "name": "Step 3b - Map Qualification Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.step4_body }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step4-welcome-email",
+      "name": "Step 4 - Send Welcome Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "hot-lead",
+              "leftValue": "={{ $('Step 3b - Map Qualification Result').first().json.qualification_tier }}",
+              "rightValue": "hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "contact-requested",
+              "leftValue": "={{ $('Step 3b - Map Qualification Result').first().json.lead_contact_requested }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "step5-check-hot-lead",
+      "name": "Step 5 - Check if Hot Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Step 3b - Map Qualification Result').first().json.step5a_body }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step5a-notify-sms",
+      "name": "Step 5a - Notify Client SMS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1780,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Step 3b - Map Qualification Result').first().json.step5b_body }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step5b-notify-email",
+      "name": "Step 5b - Notify Client Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "lead-magnet",
+              "leftValue": "={{ $json.lead_data.Source }}",
+              "rightValue": "lead-magnet",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "step6-check-lead-magnet",
+      "name": "Step 6 - Check if Lead Magnet",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Step 3b - Map Qualification Result').first().json.step6a_body }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step6a-send-lead-magnet",
+      "name": "Step 6a - Send Lead Magnet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2440,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Step 3b - Map Qualification Result').first().json.step7_body }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step7-drip-campaign",
+      "name": "Step 7 - Start Drip Campaign",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2660,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandedflow.onrender.com/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Step 3b - Map Qualification Result').first().json.step8_body }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "step8-update-base44",
+      "name": "Step 8 - Update Base44",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fSaVOuxyIWfVOmpf",
+          "name": "MCP Server"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "console.log('\u2705 Lead processed:', $input.item.json.lead_data?.Email || 'unknown');\nreturn $input.all();"
+      },
+      "id": "success-log",
+      "name": "Success Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "console.error('\u274c Step 1 failed:', $input.item.json);\nreturn $input.all();"
+      },
+      "id": "error-log",
+      "name": "Error Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const webhookRaw = $(\"Webhook - Lead Entry\").first().json;\nconst leadData = webhookRaw.body || webhookRaw;\nconst step1 = $(\"Step 1 - Dual Write to Airtable\").first().json;\nconst recordId = step1?.result?.results?.master_write?.record_id || null;\n\nreturn [{\n  json: {\n    automation: \"qualify-lead-with-claude\",\n    params: {\n      lead_id: recordId,\n      client_id: leadData.client_id,\n      lead: leadData\n    }\n  }\n}];"
+      },
+      "id": "step2b-prep",
+      "name": "Step 2b - Prepare Qualify Params",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook - Lead Entry": {
+      "main": [
+        [
+          {
+            "node": "Step 1 - Dual Write to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 1 - Dual Write to Airtable": {
+      "main": [
+        [
+          {
+            "node": "Check Step 1 Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Step 1 Success": {
+      "main": [
+        [
+          {
+            "node": "Step 2b - Prepare Qualify Params",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 2 - Enrich & Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Step 3 - Qualify Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 3 - Qualify Lead": {
+      "main": [
+        [
+          {
+            "node": "Step 3b - Map Qualification Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 3b - Map Qualification Result": {
+      "main": [
+        [
+          {
+            "node": "Step 4 - Send Welcome Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 4 - Send Welcome Email": {
+      "main": [
+        [
+          {
+            "node": "Step 5 - Check if Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5 - Check if Hot Lead": {
+      "main": [
+        [
+          {
+            "node": "Step 5a - Notify Client SMS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Step 6 - Check if Lead Magnet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5a - Notify Client SMS": {
+      "main": [
+        [
+          {
+            "node": "Step 5b - Notify Client Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5b - Notify Client Email": {
+      "main": [
+        [
+          {
+            "node": "Step 6 - Check if Lead Magnet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 6 - Check if Lead Magnet": {
+      "main": [
+        [
+          {
+            "node": "Step 6a - Send Lead Magnet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Step 7 - Start Drip Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 6a - Send Lead Magnet": {
+      "main": [
+        [
+          {
+            "node": "Step 7 - Start Drip Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 7 - Start Drip Campaign": {
+      "main": [
+        [
+          {
+            "node": "Step 8 - Update Base44",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 8 - Update Base44": {
+      "main": [
+        [
+          {
+            "node": "Success Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 2b - Prepare Qualify Params": {
+      "main": [
+        [
+          {
+            "node": "Step 3 - Qualify Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "meta": null,
+  "pinData": null
+}

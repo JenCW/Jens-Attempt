@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>branded+Flow — Brand OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080808;
+  --bg2: #0f0f0f;
+  --white: #FFFFFF;
+  --off-white: rgba(255,255,255,0.88);
+  --muted: rgba(255,255,255,0.45);
+  --subtle: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.1);
+  --border-hover: rgba(255,255,255,0.28);
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-bg-hover: rgba(255,255,255,0.09);
+  --glass-border: rgba(255,255,255,0.11);
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --sidebar-w: 232px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--white);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(255,255,255,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,255,255,0.02) 0%, transparent 60%);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 0; }
+
+.sidebar-logo {
+  padding: 28px 24px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo-text {
+  font-family: var(--font-serif);
+  font-size: 19px; color: var(--white);
+  letter-spacing: -0.3px; line-height: 1.1;
+}
+.sidebar-logo-text em { font-style: italic; color: rgba(255,255,255,0.7); }
+.sidebar-tagline {
+  font-family: var(--font-mono); font-size: 8px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-top: 7px;
+}
+
+.sidebar-section-label {
+  font-family: var(--font-mono); font-size: 8px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.18);
+  padding: 20px 24px 8px;
+}
+.sidebar-nav { flex: 1; padding-bottom: 28px; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px; cursor: pointer;
+  font-size: 13px; font-weight: 400; letter-spacing: -0.1px;
+  color: rgba(255,255,255,0.4);
+  transition: all 0.18s var(--ease);
+  border-left: 2px solid transparent;
+  margin: 1px 8px; border-radius: 8px;
+  position: relative;
+}
+.nav-item:hover {
+  color: var(--white);
+  background: var(--glass-bg-hover);
+  border-left-color: transparent;
+}
+.nav-item.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.1);
+  border-left: 2px solid var(--white);
+  border-radius: 0 8px 8px 0;
+  margin-left: 0; padding-left: 22px;
+}
+.nav-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255,255,255,0.18); flex-shrink: 0;
+  transition: background 0.2s;
+}
+.nav-item.active .nav-dot, .nav-item:hover .nav-dot { background: var(--white); }
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  margin-left: auto; flex-shrink: 0;
+}
+.status-dot.live { background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.7); }
+.status-dot.draft { background: rgba(255,255,255,0.2); }
+.nav-divider { height: 1px; background: var(--border); margin: 10px 24px; }
+
+/* ── MAIN ── */
+.main { margin-left: var(--sidebar-w); flex: 1; min-height: 100vh; position: relative; z-index: 1; background: var(--bg); }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── REVEALS ── */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.stagger > * {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.stagger > *.visible { opacity: 1; transform: none; }
+
+/* ── AGENT BAR ── */
+.agent-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 64px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 50;
+}
+.agent-status { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; position: relative; flex-shrink: 0; }
+.pulse::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  border: 1px solid rgba(74,222,128,0.5);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+@keyframes pulse-ring { 0%,100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.8); opacity: 0; } }
+
+/* ── PAGE HERO ── */
+.page-hero {
+  padding: 72px 64px 56px;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: rgba(255,255,255,0.25); }
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(56px, 6.5vw, 96px);
+  line-height: 0.93; letter-spacing: -1.5px;
+  color: var(--white);
+}
+.hero-title em { font-style: italic; color: rgba(255,255,255,0.6); }
+.hero-desc {
+  margin-top: 24px; max-width: 500px;
+  font-size: 14px; line-height: 1.75;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+}
+/* large ghost number top-right */
+.hero-num {
+  position: absolute; right: 64px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-serif); font-size: 200px; font-style: italic;
+  color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+  user-select: none;
+}
+
+/* ── PAGE BODY ── */
+.page-body { padding: 56px 64px; }
+.section-label {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── GLASS CARDS ── */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 28px;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+}
+.card-xs { padding: 20px 22px; }
+.card-label {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 14px;
+}
+.card-title { font-size: 15px; font-weight: 500; color: var(--white); line-height: 1.3; }
+.card-body { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; margin-top: 8px; font-weight: 300; }
+.card-num {
+  font-family: var(--font-serif); font-size: 52px; font-style: italic;
+  line-height: 1; color: var(--white); margin-bottom: 4px;
+}
+.card-num-label { font-size: 12px; color: rgba(255,255,255,0.35); font-weight: 300; }
+
+/* ── GRIDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+/* ── BUTTONS — ChatGPT pill style ── */
+/* Primary: solid white pill */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  letter-spacing: -0.1px;
+  padding: 9px 20px; border-radius: 100px; cursor: pointer;
+  border: none; transition: all 0.2s var(--ease);
+  white-space: nowrap; position: relative; overflow: hidden;
+}
+/* shimmer overlay on hover */
+.btn::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s var(--ease);
+}
+.btn:hover::after { transform: translateX(100%); }
+
+.btn-white {
+  background: var(--white); color: #080808;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+}
+.btn-white:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+
+/* Ghost: glass pill with gradient border */
+.btn-glass {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(12px);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.15) !important;
+}
+.btn-glass:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.3) !important;
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+/* Gradient border pill — the ChatGPT share style */
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  padding: 8px 19px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 400;
+  position: relative; isolation: isolate;
+}
+.btn-outline::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 100px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.07));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.btn-outline:hover { color: var(--white); background: rgba(255,255,255,0.06); transform: translateY(-1px); }
+
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+
+/* ── SKILL ROWS ── */
+.skills-list { display: flex; flex-direction: column; }
+.skill-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+  transition: all 0.18s; cursor: pointer; gap: 12px;
+  border-radius: 8px; margin: 0 -10px; padding-left: 10px; padding-right: 10px;
+}
+.skill-row:last-child { border-bottom: none; }
+.skill-row:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: transparent;
+  padding-left: 14px; padding-right: 14px;
+  margin: 0 -14px;
+}
+.skill-name { font-size: 13px; font-weight: 400; color: var(--off-white); }
+.skill-desc { font-size: 12px; color: rgba(255,255,255,0.35); font-weight: 300; margin-top: 2px; }
+.skill-tag {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 100px; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.5);
+  transition: all 0.2s;
+}
+.skill-tag.active {
+  border-color: rgba(255,255,255,0.4); color: var(--white);
+  background: rgba(255,255,255,0.08);
+}
+.skill-row:hover .skill-tag.active { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.6); }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  overflow: hidden; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+  background: rgba(255,255,255,0.02);
+}
+.marquee-track {
+  display: flex; gap: 40px; width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track span {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2); white-space: nowrap;
+}
+.marquee-track span.hi { color: rgba(255,255,255,0.75); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── TERMINAL ── */
+.terminal {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--font-mono); font-size: 11px; line-height: 2;
+  color: rgba(255,255,255,0.5); padding: 20px 24px;
+  min-height: 80px;
+}
+.terminal .t-prompt { color: rgba(255,255,255,0.2); }
+.terminal .t-val { color: rgba(255,255,255,0.85); }
+.terminal .t-ok { color: #4ade80; }
+.terminal .t-warn { color: #fbbf24; }
+
+/* ── FORM ELEMENTS ── */
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block; font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 8px;
+}
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  font-family: var(--font-sans); font-size: 13px;
+  padding: 11px 15px; outline: none;
+  color: var(--white);
+  transition: border-color 0.2s, background 0.2s;
+  resize: vertical;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.08);
+}
+.form-select option { background: #111; color: var(--white); }
+.form-textarea { min-height: 72px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── DIVIDERS ── */
+.rule { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+/* ── SWATCHES ── */
+.swatch-b {
+  border-radius: 12px; height: 88px; cursor: pointer;
+  display: flex; align-items: flex-end; padding: 12px 14px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.swatch-b:hover { transform: scale(1.03) translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+.swatch-b .s-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* ── TYPE SHOWCASE ── */
+.type-showcase { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.type-row {
+  display: flex; align-items: baseline; gap: 24px;
+  padding: 22px 28px; border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.type-row:last-child { border-bottom: none; }
+.type-row:hover { background: rgba(255,255,255,0.04); }
+.type-meta-col {
+  min-width: 130px; flex-shrink: 0;
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.25); line-height: 1.6;
+}
+
+/* ── COLOR STRIP ── */
+.color-strip { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 28px; }
+.color-strip div { flex: 1; }
+
+/* ── PIPELINE / SCORES ── */
+.score-bar { display: flex; height: 6px; gap: 3px; }
+.score-seg { flex: 1; height: 100%; border-radius: 2px; background: rgba(255,255,255,0.1); transition: background 0.3s; }
+.score-seg.fill { background: var(--white); }
+
+.pl-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.pl-row:last-child { border-bottom: none; }
+.pl-row .pl-label { color: rgba(255,255,255,0.5); font-weight: 300; }
+.pl-row .pl-val { font-weight: 500; font-family: var(--font-mono); font-size: 13px; }
+.pl-row .pl-val.pos { color: #4ade80; }
+.pl-row .pl-val.neg { color: #f87171; }
+
+/* ── SIGNAL RING ── */
+.signal-ring {
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 6px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+}
+.signal-ring::before {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--white); border-right-color: rgba(255,255,255,0.4);
+  transform: rotate(-30deg);
+}
+.signal-score { font-family: var(--font-serif); font-size: 30px; font-style: italic; }
+.signal-label { font-family: var(--font-mono); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+/* ── CALENDAR ── */
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; margin-top: 14px; }
+.cal-cell {
+  aspect-ratio: 1; border: 1px solid var(--border); border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.25);
+  transition: all 0.15s; cursor: pointer;
+}
+.cal-cell:hover { border-color: rgba(255,255,255,0.35); color: var(--white); background: rgba(255,255,255,0.05); }
+.cal-cell.has-content { border-color: var(--white); background: rgba(255,255,255,0.12); color: var(--white); }
+.cal-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin-top: 3px; }
+
+/* ── CHECK LIST ── */
+.check-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  transition: all 0.15s;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { padding-left: 4px; }
+.check-box {
+  width: 18px; height: 18px;
+  border: 1.5px solid rgba(255,255,255,0.2); border-radius: 5px; flex-shrink: 0;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; transition: all 0.15s;
+  background: rgba(255,255,255,0.03);
+}
+.check-box:hover { border-color: rgba(255,255,255,0.5); }
+.check-box.checked { border-color: var(--white); background: var(--white); color: #080808; }
+.check-item-label { flex: 1; font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 300; }
+.check-item.done .check-item-label { color: rgba(255,255,255,0.2); text-decoration: line-through; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 12px 20px; border-radius: 100px;
+  opacity: 0; transform: translateY(8px);
+  transition: all 0.25s var(--ease); pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
+
+/* ── SIDEBAR FOOTER · LIVE MCP ── */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 20px 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mcp-pill {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  line-height: 1.4;
+}
+.mcp-pill.ok { color: #4ade80; border-color: rgba(74,222,128,0.25); }
+.mcp-pill.warn { color: #fbbf24; border-color: rgba(251,191,36,0.25); }
+.mcp-pill.err { color: #f87171; border-color: rgba(248,113,113,0.25); }
+.sidebar-key-btn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+}
+.sidebar-key-btn:hover {
+  color: var(--white);
+  border-color: var(--border-hover);
+  background: var(--glass-bg-hover);
+}
+
+/* ── KEY MODAL ── */
+.key-modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.key-modal-overlay.open { display: flex; }
+.key-modal {
+  width: 100%; max-width: 400px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+}
+.key-modal h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.key-modal p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.key-modal input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.key-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidebar { width: 58px; }
+  .sidebar-logo-text, .sidebar-tagline, .sidebar-section-label, .nav-label { display: none; }
+  .main { margin-left: 58px; }
+  .page-hero, .page-body { padding: 36px 24px; }
+  .agent-bar { padding: 12px 24px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-text">branded<em>+Flow</em></div>
+    <div class="sidebar-tagline">Brand OS · v2.0</div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="sidebar-section-label">System</div>
+    <div class="nav-item active" onclick="show('brand-os',this)">
+      <span class="nav-dot"></span><span class="nav-label">Brand OS</span>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="sidebar-section-label">Business OS</div>
+    <div class="nav-item" onclick="show('pa',this)">
+      <span class="nav-dot"></span><span class="nav-label">PA Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('finance',this)">
+      <span class="nav-dot"></span><span class="nav-label">Finance Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('marketing',this)">
+      <span class="nav-dot"></span><span class="nav-label">Marketing Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('ops',this)">
+      <span class="nav-dot"></span><span class="nav-label">Ops Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('sales',this)">
+      <span class="nav-dot"></span><span class="nav-label">Sales Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="sidebar-section-label">Client OS</div>
+    <div class="nav-item" onclick="show('brand-agent',this)">
+      <span class="nav-dot"></span><span class="nav-label">Brand Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('lead-radar',this)">
+      <span class="nav-dot"></span><span class="nav-label">Lead Radar</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('nurture',this)">
+      <span class="nav-dot"></span><span class="nav-label">Nurture Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('referral',this)">
+      <span class="nav-dot"></span><span class="nav-label">Referral Agent</span><span class="status-dot draft"></span>
+    </div>
+    <div class="nav-item" onclick="show('research',this)">
+      <span class="nav-dot"></span><span class="nav-label">Research Agent</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('fieldflow',this)">
+      <span class="nav-dot"></span><span class="nav-label">Field Flow</span><span class="status-dot live"></span>
+    </div>
+    <div class="nav-item" onclick="show('website',this)">
+      <span class="nav-dot"></span><span class="nav-label">Website Agent</span><span class="status-dot live"></span>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="mcp-pill" id="mcp-pill" title="Reachability of MCP server (via this app proxy)">MCP · …</div>
+    <button type="button" class="sidebar-key-btn" onclick="openKeyModal()">Connection</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="main">
+
+<!-- ─── BRAND OS ─── -->
+<div class="page active" id="page-brand-os">
+  <div class="page-hero">
+    <div class="hero-num">OS</div>
+    <div class="hero-eyebrow reveal">Brand OS · Design System · v2.0</div>
+    <h1 class="hero-title reveal">branded<br><em>+Flow</em></h1>
+    <p class="hero-desc reveal">Modern minimalist. Editorial. Glass morphism. Black + white. Every visual decision — systematized and ready to deploy.</p>
+    <div style="margin-top:28px;display:flex;gap:10px" class="reveal">
+      <button class="btn btn-white btn-sm" onclick="show('brand-agent',document.querySelectorAll('.nav-item')[6])">Open Brand Agent</button>
+      <button class="btn btn-outline btn-sm" onclick="show('tokens',this)">View Tokens</button>
+    </div>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="hi">Black & White</span><span>·</span><span>Editorial</span><span>·</span>
+      <span class="hi">Glassmorphism</span><span>·</span><span>Instrument Serif</span><span>·</span>
+      <span class="hi">Animation-Heavy</span><span>·</span><span>Whitespace</span><span>·</span>
+      <span class="hi">Brand. Automate. Nurture.</span><span>·</span>
+      <span>Black & White</span><span>·</span><span>Editorial</span><span>·</span>
+      <span>Glassmorphism</span><span>·</span><span>Instrument Serif</span><span>·</span>
+      <span>Animation-Heavy</span><span>·</span><span>Whitespace</span><span>·</span>
+      <span>Brand. Automate. Nurture.</span><span>·</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- Colors -->
+    <div class="section-label reveal">Color System</div>
+    <div class="color-strip reveal">
+      <div style="background:#ffffff"></div>
+      <div style="background:#d9d9d9"></div>
+      <div style="background:#aaaaaa"></div>
+      <div style="background:#666666"></div>
+      <div style="background:#333333"></div>
+      <div style="background:#1a1a1a"></div>
+      <div style="background:#0f0f0f"></div>
+      <div style="background:#080808"></div>
+    </div>
+    <div class="grid-4 stagger" style="margin-bottom:40px">
+      <div class="swatch-b" style="background:#FFFFFF" onclick="copy('#FFFFFF')"><span class="s-label" style="color:rgba(0,0,0,0.5)">White · #FFF</span></div>
+      <div class="swatch-b" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px)" onclick="copy('rgba(255,255,255,0.12)')"><span class="s-label" style="color:rgba(255,255,255,0.7)">Glass · 12%</span></div>
+      <div class="swatch-b" style="background:#333333" onclick="copy('#333333')"><span class="s-label" style="color:rgba(255,255,255,0.6)">Gray · #333</span></div>
+      <div class="swatch-b" style="background:#080808;border-color:rgba(255,255,255,0.12)" onclick="copy('#080808')"><span class="s-label" style="color:rgba(255,255,255,0.4)">Black · #080808</span></div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Typography -->
+    <div class="section-label reveal">Typography</div>
+    <div class="type-showcase reveal" style="margin-bottom:40px">
+      <div class="type-row">
+        <div class="type-meta-col">Instrument Serif<br>Display · Italic<br>Hero / H1</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:clamp(40px,5vw,72px);line-height:0.95;letter-spacing:-1.5px;color:var(--white)">The home they'll<br><em style="color:rgba(255,255,255,0.5)">build once.</em></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta-col">Instrument Serif<br>Regular<br>H2 / Section</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:clamp(28px,3.5vw,44px);line-height:1;letter-spacing:-0.8px;color:var(--white)">Brand. Automate. Nurture.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta-col">Inter 300<br>Body · 14px<br>Line-height 1.75</div>
+        <div style="font-size:14px;font-weight:300;line-height:1.75;color:rgba(255,255,255,0.5);max-width:480px">Schedule and cost overruns trace back to one place — the communication gap. We build the systems that close those gaps, so your clients stay confident and referrals keep coming.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta-col">Space Mono<br>Labels · 10px<br>3px tracking</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3)">Brand Strategy · Phase 01 · Custom Home Builders</div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="section-label reveal">Buttons — Pill Style</div>
+    <div class="card reveal" style="margin-bottom:24px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <button class="btn btn-white">Primary Action</button>
+        <button class="btn btn-glass">Glass Button</button>
+        <button class="btn btn-outline">Outline Gradient</button>
+        <button class="btn btn-white btn-sm">Small Primary</button>
+        <button class="btn btn-glass btn-sm">Small Glass</button>
+        <button class="btn btn-outline btn-sm">Small Outline</button>
+      </div>
+    </div>
+
+    <!-- Glass card preview -->
+    <div class="section-label reveal">Glassmorphism Cards</div>
+    <div class="grid-3 stagger" style="margin-bottom:40px">
+      <div class="card reveal" style="cursor:pointer">
+        <div class="card-label">Glass Card</div>
+        <div class="card-title">Hover to feel the lift</div>
+        <div class="card-body">Frosted glass background with backdrop-filter blur. Border reacts on hover.</div>
+      </div>
+      <div class="card reveal" style="cursor:pointer">
+        <div class="card-label">Metric</div>
+        <div class="card-num">24</div>
+        <div class="card-num-label">active automations</div>
+      </div>
+      <div class="card reveal" style="cursor:pointer">
+        <div class="card-label">Status</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <div class="pulse"></div>
+          <span style="font-size:13px;color:var(--off-white)">All systems live</span>
+        </div>
+        <div class="card-body" style="margin-top:12px">MCP · BF-Signal · n8n · Airtable</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── PA AGENT ─── -->
+<div class="page" id="page-pa">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>PA Agent · Active</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Running email digest...')">Email Digest</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Generating daily priorities...')">Daily Priorities</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">PA</div>
+    <div class="hero-eyebrow reveal">Business OS · Administration</div>
+    <h1 class="hero-title reveal">PA<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Email triage. Calendar prep. Daily priorities. The filter between noise and what moves the business.</p>
+  </div>
+  <div class="page-body">
+    <div class="grid-3 stagger" style="margin-bottom:32px">
+      <div class="card reveal">
+        <div class="card-label">Today's Tier 1</div>
+        <div class="card-num"><span class="counter" data-target="4">4</span></div>
+        <div class="card-num-label">priority tasks</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Unread Emails</div>
+        <div class="card-num"><span class="counter" data-target="17">17</span></div>
+        <div class="card-num-label">flagged for review</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Next Event</div>
+        <div style="font-family:var(--font-serif);font-style:italic;font-size:22px;color:var(--white);margin:8px 0">Discovery Call</div>
+        <div class="card-num-label">Today · 2:00 PM</div>
+      </div>
+    </div>
+    <div class="section-label reveal">Skills</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div class="skills-list">
+        <div class="skill-row">
+          <div><div class="skill-name">Email Digest</div><div class="skill-desc">Triage inbox, flag urgent, remove noise</div></div>
+          <span class="skill-tag active">Run</span>
+        </div>
+        <div class="skill-row">
+          <div><div class="skill-name">Daily Priorities</div><div class="skill-desc">Rank: makes money → builds awareness → looks professional → earns respect</div></div>
+          <span class="skill-tag active">Run</span>
+        </div>
+        <div class="skill-row">
+          <div><div class="skill-name">Calendar Prep</div><div class="skill-desc">Context + prep notes per event before the day starts</div></div>
+          <span class="skill-tag active">Run</span>
+        </div>
+      </div>
+    </div>
+    <div class="section-label reveal">Last Output</div>
+    <div class="terminal reveal">
+      <div><span class="t-prompt">pa › </span><span class="t-ok">email-digest</span><span> · completed 8:14 AM</span></div>
+      <div><span class="t-prompt">  </span><span class="t-val">17 emails reviewed</span><span> · 3 flagged urgent · 9 archived</span></div>
+      <div><span class="t-prompt">pa › </span><span class="t-ok">priorities</span><span> · updated 8:15 AM</span></div>
+      <div><span class="t-prompt">  </span><span class="t-warn">T1: </span><span>Invoice Hartwell · Prep discovery call · Review Field Flow · Post LinkedIn</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── FINANCE AGENT ─── -->
+<div class="page" id="page-finance">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Finance Agent · Active</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Generating P&L...')">Monthly P&L</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Running cost audit...')">Cost Audit</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">$</div>
+    <div class="hero-eyebrow reveal">Business OS · Finance</div>
+    <h1 class="hero-title reveal">Finance<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Revenue tracking, cost monitoring, invoice status, 90-day forecasts. Live from Airtable.</p>
+  </div>
+  <div class="page-body">
+    <div class="grid-3 stagger" style="margin-bottom:32px">
+      <div class="card reveal">
+        <div class="card-label">MRR</div>
+        <div class="card-num">$<span class="counter" data-target="8400">8,400</span></div>
+        <div class="card-num-label">monthly recurring</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Pipeline</div>
+        <div class="card-num">$<span class="counter" data-target="34200">34,200</span></div>
+        <div class="card-num-label">next 90 days</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Outstanding Invoices</div>
+        <div class="card-num"><span class="counter" data-target="2">2</span></div>
+        <div class="card-num-label">awaiting payment</div>
+      </div>
+    </div>
+    <div class="section-label reveal">P&L Snapshot — March 2026</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div class="pl-row"><span class="pl-label">Revenue</span><span class="pl-val pos">+$12,800</span></div>
+      <div class="pl-row"><span class="pl-label">Tools & Subscriptions</span><span class="pl-val neg">−$1,240</span></div>
+      <div class="pl-row"><span class="pl-label">Contractors</span><span class="pl-val neg">−$800</span></div>
+      <div class="pl-row"><span class="pl-label">Ads & Marketing</span><span class="pl-val neg">−$420</span></div>
+      <div class="pl-row" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.15)">
+        <span style="font-weight:500;color:var(--white)">Net</span>
+        <span class="pl-val pos" style="font-size:20px;font-family:var(--font-serif);font-style:italic">+$10,340</span>
+      </div>
+    </div>
+    <div class="section-label reveal">Skills</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">Monthly P&L</div><div class="skill-desc">Revenue + expenses from Airtable Finance tables</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Cost Audit</div><div class="skill-desc">Scan subscriptions for waste, redundancy, tier optimization</div></div><span class="skill-tag">Quarterly</span></div>
+        <div class="skill-row"><div><div class="skill-name">Revenue Forecast</div><div class="skill-desc">90-day projection from pipeline + historical close rates</div></div><span class="skill-tag active">Run</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── MARKETING AGENT ─── -->
+<div class="page" id="page-marketing">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Marketing Agent · Active</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Writing LinkedIn post...')">Draft Post</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Generating content calendar...')">Content Calendar</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Mkt</div>
+    <div class="hero-eyebrow reveal">Business OS · Marketing</div>
+    <h1 class="hero-title reveal">Marketing<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">LinkedIn flywheel, brand-consistent content, weekly calendar planning. No jargon. No hype. No "DM me."</p>
+  </div>
+  <div class="page-body">
+    <div class="section-label reveal">This Week — Content</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:14px">LinkedIn · Mon · Wed · Fri</div>
+      <div class="cal-grid">
+        <div class="cal-cell" style="color:rgba(255,255,255,0.1)">S</div>
+        <div class="cal-cell has-content">M<div class="cal-dot"></div></div>
+        <div class="cal-cell">T</div>
+        <div class="cal-cell has-content">W<div class="cal-dot"></div></div>
+        <div class="cal-cell">T</div>
+        <div class="cal-cell has-content">F<div class="cal-dot"></div></div>
+        <div class="cal-cell" style="color:rgba(255,255,255,0.1)">S</div>
+      </div>
+    </div>
+    <div class="section-label reveal">Drafted Post — Wednesday</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <p style="font-size:14px;line-height:1.85;color:rgba(255,255,255,0.7);font-weight:300;border-left:2px solid rgba(255,255,255,0.2);padding-left:18px">
+        Most builders don't have a marketing problem.<br><br>
+        They have a communication problem.<br><br>
+        Clients don't leave because the home wasn't beautiful.<br>
+        They leave — and stop referring — because they felt out of the loop.<br><br>
+        The fix isn't posting more.<br>
+        It's building a system that keeps them informed without you lifting a finger.
+      </p>
+      <div style="margin-top:18px;display:flex;gap:8px">
+        <button class="btn btn-white btn-sm" onclick="toast('Post approved and queued')">Approve</button>
+        <button class="btn btn-glass btn-sm" onclick="toast('Sending for revision...')">Revise</button>
+      </div>
+    </div>
+    <div class="section-label reveal">Skills</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">LinkedIn Post</div><div class="skill-desc">branded+Flow voice — no jargon, no hype, no "DM me"</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Content Calendar</div><div class="skill-desc">Weekly themes — LinkedIn 3×/week, email optional</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Brand Audit</div><div class="skill-desc">Check content against guidelines before publish</div></div><span class="skill-tag">On request</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── OPS AGENT ─── -->
+<div class="page" id="page-ops">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Ops Agent · Active</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="testMcpIntegrations()">Test All</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Scaffolding workflow...')">New Workflow</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Ops</div>
+    <div class="hero-eyebrow reveal">Business OS · Operations</div>
+    <h1 class="hero-title reveal">Ops<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">MCP automation builder, n8n workflow creator, integration tester. The deterministic execution layer.</p>
+  </div>
+  <div class="page-body">
+    <div class="grid-3 stagger" style="margin-bottom:32px">
+      <div class="card reveal">
+        <div class="card-label">Active MCPs</div>
+        <div class="card-num"><span class="counter" data-target="11">11</span></div>
+        <div class="card-num-label">automation modules</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">n8n Workflows</div>
+        <div class="card-num"><span class="counter" data-target="7">7</span></div>
+        <div class="card-num-label">active pipelines</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Last Test</div>
+        <div style="font-family:var(--font-serif);font-style:italic;font-size:28px;color:#4ade80;margin:8px 0">Pass</div>
+        <div class="card-num-label">All endpoints healthy</div>
+      </div>
+    </div>
+    <div class="section-label reveal">System Health</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">MCP Server</div><div class="skill-desc">brandedflow.onrender.com</div></div><span class="skill-tag active" style="color:#4ade80;border-color:rgba(74,222,128,0.4)">Online</span></div>
+        <div class="skill-row"><div><div class="skill-name">BF-Signal</div><div class="skill-desc">bf-context-stream.onrender.com</div></div><span class="skill-tag active" style="color:#4ade80;border-color:rgba(74,222,128,0.4)">Online</span></div>
+        <div class="skill-row"><div><div class="skill-name">n8n</div><div class="skill-desc">n8n-automation-r6iy.onrender.com</div></div><span class="skill-tag active" style="color:#4ade80;border-color:rgba(74,222,128,0.4)">Online</span></div>
+        <div class="skill-row"><div><div class="skill-name">Airtable</div><div class="skill-desc">appYXzdeB0MUlwqFN</div></div><span class="skill-tag active" style="color:#4ade80;border-color:rgba(74,222,128,0.4)">Connected</span></div>
+        <div class="skill-row"><div><div class="skill-name">Neon PostgreSQL</div><div class="skill-desc">Memory DB · us-east-1</div></div><span class="skill-tag active" style="color:#4ade80;border-color:rgba(74,222,128,0.4)">Connected</span></div>
+      </div>
+    </div>
+    <div class="section-label reveal">Skills</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">MCP Automation</div><div class="skill-desc">Write automation files with module.exports pattern + dryRun</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">n8n Workflow</div><div class="skill-desc">Build workflow JSONs — Airtable → MCP → email</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Integration Test</div><div class="skill-desc">End-to-end via /run endpoint with dryRun: true</div></div><span class="skill-tag active">Run</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── SALES AGENT ─── -->
+<div class="page" id="page-sales">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Sales Agent · Active</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Reviewing pipeline...')">Pipeline Review</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Drafting outreach...')">Draft Outreach</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Sales</div>
+    <div class="hero-eyebrow reveal">Business OS · Sales</div>
+    <h1 class="hero-title reveal">Sales<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Lead qualification, outreach drafting, pipeline review. Score 0–8. Route: Hot / Warm / Cold.</p>
+  </div>
+  <div class="page-body">
+    <div class="section-label reveal">Pipeline — Active Leads</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:500;color:var(--white)">Hartwell Custom Homes</span>
+            <span style="font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">7/8 · HOT</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-seg fill"></div><div class="score-seg fill"></div><div class="score-seg fill"></div>
+            <div class="score-seg fill"></div><div class="score-seg fill"></div><div class="score-seg fill"></div>
+            <div class="score-seg fill"></div><div class="score-seg"></div>
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;font-weight:300">Discovery call booked · $5M avg project · Referral source</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:500;color:var(--white)">Meridian Build Group</span>
+            <span style="font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">5/8 · WARM</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-seg fill"></div><div class="score-seg fill"></div><div class="score-seg fill"></div>
+            <div class="score-seg fill"></div><div class="score-seg fill"></div><div class="score-seg"></div>
+            <div class="score-seg"></div><div class="score-seg"></div>
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;font-weight:300">LinkedIn inbound · No budget signal yet · Follow-up queued</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:500;color:var(--white)">Ridge & Stone Contracting</span>
+            <span style="font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">3/8 · COLD</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-seg fill"></div><div class="score-seg fill"></div><div class="score-seg fill"></div>
+            <div class="score-seg"></div><div class="score-seg"></div><div class="score-seg"></div>
+            <div class="score-seg"></div><div class="score-seg"></div>
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;font-weight:300">Website form · Production builder (low fit) · Nurture sequence</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-label reveal">Skills</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">Lead Qualify</div><div class="skill-desc">Score 0–8: fit + budget + urgency + source → Hot/Warm/Cold</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Outreach Email</div><div class="skill-desc">Async-first, max 200 words — no "just checking in"</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Pipeline Review</div><div class="skill-desc">Prioritize by stage and signal strength from Airtable</div></div><span class="skill-tag active">Run</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── BRAND AGENT (CLIENT) ─── -->
+<div class="page" id="page-brand-agent">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Brand Agent · Client OS</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Opening intake form...')">New Client</button>
+      <button class="btn btn-white btn-sm" onclick="exportStrategy()">Export JSON</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Brand</div>
+    <div class="hero-eyebrow reveal">Client OS · Brand Delivery</div>
+    <h1 class="hero-title reveal">Brand<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Client brand identity — logo, palette, typography, voice, guidelines — delivered as one unified system.</p>
+  </div>
+  <div class="page-body">
+    <div class="section-label reveal">Client Intake</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="form-group"><label class="form-label">Client Name</label><input class="form-input" id="s-name" placeholder="Hartwell Custom Homes"></div>
+        <div class="form-group"><label class="form-label">Market</label><input class="form-input" id="s-location" placeholder="Austin, TX"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Brand Positioning</label><input class="form-input" id="s-positioning" placeholder="What do they do, for whom, and why does it matter?"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">3 Brand Words</label><input class="form-input" id="s-words" placeholder="Refined · Reliable · Local"></div>
+        <div class="form-group"><label class="form-label">Tone</label>
+          <select class="form-select" id="s-tone"><option>Premium & Reserved</option><option>Warm & Personal</option><option>Confident & Direct</option><option>Technical & Precise</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Anti-Promise</label><textarea class="form-textarea" id="s-anti" placeholder="What they are NOT. e.g. Not a production builder. Not spec homes."></textarea></div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn btn-white btn-sm" onclick="toast('Saved to Airtable')">Save to Airtable</button>
+        <button class="btn btn-glass btn-sm" onclick="exportStrategy()">Export JSON</button>
+      </div>
+    </div>
+    <div class="section-label reveal">Deliverable Scope</div>
+    <div class="grid-3 stagger">
+      <div class="card card-xs reveal">
+        <div class="card-label">Phase 1 · Brand</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Logo suite</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Color palette</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Typography system</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Brand voice</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Guidelines PDF</div>
+        </div>
+      </div>
+      <div class="card card-xs reveal">
+        <div class="card-label">Phase 2 · Website</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ 5-page site</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Next.js + Netlify</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ CRM intake form</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Mobile-first</div>
+        </div>
+      </div>
+      <div class="card card-xs reveal">
+        <div class="card-label">Phase 3 · Automation</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Lead intake → CRM</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Milestone updates</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Post-handover nurture</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ 6-month sequence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── LEAD RADAR ─── -->
+<div class="page" id="page-lead-radar">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Lead Radar · Client OS</div>
+    <button class="btn btn-white btn-sm" onclick="toast('Scanning for signals...')">Scan Now</button>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Radar</div>
+    <div class="hero-eyebrow reveal">Client OS · Lead Radar</div>
+    <h1 class="hero-title reveal">Lead<br><em>Radar</em></h1>
+    <p class="hero-desc reveal">Lead identification and tracking per client. Find the right builders before they start looking.</p>
+  </div>
+  <div class="page-body">
+    <div class="grid-3 stagger" style="margin-bottom:32px">
+      <div class="card reveal"><div class="card-label">Signals This Week</div><div class="card-num"><span class="counter" data-target="23">23</span></div><div class="card-num-label">across all clients</div></div>
+      <div class="card reveal"><div class="card-label">Hot Leads</div><div class="card-num"><span class="counter" data-target="4">4</span></div><div class="card-num-label">score 6+ this week</div></div>
+      <div class="card reveal"><div class="card-label">Avg Response</div><div class="card-num">4<span style="font-size:28px;font-style:italic">h</span></div><div class="card-num-label">signal to outreach</div></div>
+    </div>
+    <div class="section-label reveal">Signal Sources</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">LinkedIn Engagement</div><div class="skill-desc">Profile views, post saves, connection requests from target ICP</div></div><span class="skill-tag active">Monitoring</span></div>
+        <div class="skill-row"><div><div class="skill-name">Website Traffic</div><div class="skill-desc">Anonymous company-level signals from builder segment</div></div><span class="skill-tag active">Monitoring</span></div>
+        <div class="skill-row"><div><div class="skill-name">Referral Triggers</div><div class="skill-desc">Past client mentions, Airtable referral field updates</div></div><span class="skill-tag active">Monitoring</span></div>
+        <div class="skill-row"><div><div class="skill-name">Permit Data</div><div class="skill-desc">New custom permit filings in target geography</div></div><span class="skill-tag">Configure</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── NURTURE ─── -->
+<div class="page" id="page-nurture">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Nurture Agent · Client OS</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Building sequence...')">New Sequence</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Reviewing sequences...')">Active Sequences</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Nurture</div>
+    <div class="hero-eyebrow reveal">Client OS · Nurture</div>
+    <h1 class="hero-title reveal">Nurture<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Email sequences and communication flows. Milestone updates, post-handover, referral prompts — automated and on-brand.</p>
+  </div>
+  <div class="page-body">
+    <div class="grid-3 stagger" style="margin-bottom:32px">
+      <div class="card reveal"><div class="card-label">Active Sequences</div><div class="card-num"><span class="counter" data-target="6">6</span></div><div class="card-num-label">across all clients</div></div>
+      <div class="card reveal"><div class="card-label">Emails Sent (30d)</div><div class="card-num"><span class="counter" data-target="84">84</span></div><div class="card-num-label">automated sends</div></div>
+      <div class="card reveal"><div class="card-label">Avg Open Rate</div><div class="card-num">62<span style="font-size:24px;font-style:italic">%</span></div><div class="card-num-label">vs. 21% industry avg</div></div>
+    </div>
+    <div class="section-label reveal">Sequence Types</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">Milestone Update</div><div class="skill-desc">Auto client-facing updates at each project phase</div></div><span class="skill-tag active">Active</span></div>
+        <div class="skill-row"><div><div class="skill-name">Post-Handover</div><div class="skill-desc">6-month nurture sequence post project completion</div></div><span class="skill-tag active">Active</span></div>
+        <div class="skill-row"><div><div class="skill-name">Referral Prompt</div><div class="skill-desc">Timed referral requests triggered by milestone events</div></div><span class="skill-tag active">Active</span></div>
+        <div class="skill-row"><div><div class="skill-name">Lead Drip</div><div class="skill-desc">Warm inbound lead sequence — 5 touches over 30 days</div></div><span class="skill-tag active">Active</span></div>
+        <div class="skill-row"><div><div class="skill-name">Cold Reactivation</div><div class="skill-desc">Re-engage cold leads after 90-day quiet period</div></div><span class="skill-tag">Draft</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── REFERRAL ─── -->
+<div class="page" id="page-referral">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse" style="background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,0.6)"></div>Referral Agent · In Build</div>
+    <button class="btn btn-glass btn-sm" onclick="toast('Coming soon...')">Configure</button>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Ref</div>
+    <div class="hero-eyebrow reveal">Client OS · Referral</div>
+    <h1 class="hero-title reveal">Referral<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Referral automation and past-client nurture. Completed projects become referral engines — no chasing required.</p>
+  </div>
+  <div class="page-body">
+    <div class="grid-2 stagger" style="margin-bottom:32px">
+      <div class="card reveal">
+        <div class="card-label">Trigger Events</div>
+        <div style="display:flex;flex-direction:column;gap:0;margin-top:10px">
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;border-bottom:1px solid var(--border);font-weight:300">Project handover + 30 days</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;border-bottom:1px solid var(--border);font-weight:300">1-year homeiversary</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;border-bottom:1px solid var(--border);font-weight:300">Client opens email 3× in 7 days</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;font-weight:300">Referral contact added to Airtable</div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Output</div>
+        <div style="display:flex;flex-direction:column;gap:0;margin-top:10px">
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;border-bottom:1px solid var(--border);font-weight:300">Personalized referral email (client-branded)</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;border-bottom:1px solid var(--border);font-weight:300">Airtable record → auto-qualified</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;border-bottom:1px solid var(--border);font-weight:300">Referral source tracked to original client</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);padding:10px 0;font-weight:300">Referrer thank-you sequence triggered</div>
+        </div>
+      </div>
+    </div>
+    <div class="terminal reveal">
+      <div><span class="t-prompt">referral-agent › </span><span class="t-warn">status</span><span> · in build · directive drafted · awaiting contract approval</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── RESEARCH ─── -->
+<div class="page" id="page-research">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Research Agent · Client OS</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Running ICP analysis...')">ICP Analysis</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Running SERP research...')">SERP Research</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Research</div>
+    <div class="hero-eyebrow reveal">Client OS · Research</div>
+    <h1 class="hero-title reveal">Research<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">ICP development, niche research, gap analysis, SERP and keyword research — per client engagement.</p>
+  </div>
+  <div class="page-body">
+    <div class="section-label reveal">Modules</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">ICP Development</div><div class="skill-desc">Ideal client profile — situation, pain, language, trigger events</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Niche Analysis</div><div class="skill-desc">Competitive landscape in target geography + segment</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Gap Analysis</div><div class="skill-desc">What competitors miss — messaging, UX, service gaps</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">SERP Research</div><div class="skill-desc">Keyword intent mapping for custom home builder searches</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Pain Language</div><div class="skill-desc">Verbatim client language from reviews, forums, interviews</div></div><span class="skill-tag active">Run</span></div>
+      </div>
+    </div>
+    <div class="section-label reveal">Sample — ICP Snapshot</div>
+    <div class="card reveal">
+      <div class="card-label" style="margin-bottom:16px">Custom Home Builder · Austin, TX</div>
+      <div class="grid-2">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:8px">Their Situation</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.65">Couples, 40s–50s, first custom build. Know what they want but unsure of the process. Have budget. Fear runaway costs.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:8px">Their Language</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.65">"Felt out of the loop" · "hard to get a straight answer" · "nobody told me it would take this long"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── FIELDFLOW ─── -->
+<div class="page" id="page-fieldflow">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Field Flow · Client OS</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Running audit...')">Run Audit</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Generating report...')">Generate Report</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Signal</div>
+    <div class="hero-eyebrow reveal">Client OS · Field Flow</div>
+    <h1 class="hero-title reveal">Field<br><em>Flow</em></h1>
+    <p class="hero-desc reveal">Website health, performance, and conversion signal delivery. Foundation and Elevate tiers. Actionable — not vanity metrics.</p>
+  </div>
+  <div class="page-body">
+    <div class="section-label reveal">Sample Score — Hartwell Homes</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div style="display:flex;gap:40px;align-items:center">
+        <div class="signal-ring"><div class="signal-score">74</div><div class="signal-label">/ 100</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:rgba(255,255,255,0.6)">Speed</span><span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35)">65/100</span></div><div class="score-bar"><div class="score-seg fill" style="flex:0.65"></div><div class="score-seg" style="flex:0.35"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:rgba(255,255,255,0.6)">Mobile</span><span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35)">90/100</span></div><div class="score-bar"><div class="score-seg fill" style="flex:0.9"></div><div class="score-seg" style="flex:0.1"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:rgba(255,255,255,0.6)">SEO</span><span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35)">70/100</span></div><div class="score-bar"><div class="score-seg fill" style="flex:0.7"></div><div class="score-seg" style="flex:0.3"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:rgba(255,255,255,0.6)">Conversion</span><span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35)">55/100</span></div><div class="score-bar"><div class="score-seg fill" style="flex:0.55"></div><div class="score-seg" style="flex:0.45"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2 stagger">
+      <div class="card card-xs reveal">
+        <div class="card-label">Foundation Tier</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px">
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Core Web Vitals</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Mobile responsiveness</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ Broken links + forms</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ On-page SEO basics</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">✓ SSL + security headers</div>
+        </div>
+      </div>
+      <div class="card card-xs reveal">
+        <div class="card-label">Elevate Tier</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px">
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">+ Conversion path analysis</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">+ Competitor gap vs. top 3</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">+ Copy audit</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">+ Lead capture optimization</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">+ Quarterly action plan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── WEBSITE AGENT ─── -->
+<div class="page" id="page-website">
+  <div class="agent-bar">
+    <div class="agent-status"><div class="pulse"></div>Website Agent · Client OS</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass btn-sm" onclick="toast('Scaffolding site...')">Scaffold Site</button>
+      <button class="btn btn-white btn-sm" onclick="toast('Running checklist...')">Deploy Check</button>
+    </div>
+  </div>
+  <div class="page-hero">
+    <div class="hero-num">Web</div>
+    <div class="hero-eyebrow reveal">Client OS · Website Build</div>
+    <h1 class="hero-title reveal">Website<br><em>Agent</em></h1>
+    <p class="hero-desc reveal">Scaffold, copy, and deploy client websites from template. Next.js + Netlify. Jennifer approves before any push.</p>
+  </div>
+  <div class="page-body">
+    <div class="section-label reveal">Deploy Checklist — Hartwell Homes</div>
+    <div class="card reveal" style="margin-bottom:20px">
+      <div id="deploy-checks">
+        <div class="check-item done"><div class="check-box checked" onclick="toggleCheck(this)">✓</div><span class="check-item-label">Build passes with no errors</span><span class="skill-tag" style="color:#4ade80;border-color:rgba(74,222,128,0.3)">Pass</span></div>
+        <div class="check-item done"><div class="check-box checked" onclick="toggleCheck(this)">✓</div><span class="check-item-label">All links verified — no 404s</span><span class="skill-tag" style="color:#4ade80;border-color:rgba(74,222,128,0.3)">Pass</span></div>
+        <div class="check-item done"><div class="check-box checked" onclick="toggleCheck(this)">✓</div><span class="check-item-label">Contact form tested — submission → Airtable</span><span class="skill-tag" style="color:#4ade80;border-color:rgba(74,222,128,0.3)">Pass</span></div>
+        <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-item-label">All env vars set in Netlify dashboard</span><span class="skill-tag">Pending</span></div>
+        <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-item-label">netlify.toml config verified</span><span class="skill-tag">Pending</span></div>
+        <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-item-label">No placeholder or lorem ipsum content</span><span class="skill-tag">Pending</span></div>
+        <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-item-label">Jennifer approval received</span><span class="skill-tag">Required</span></div>
+      </div>
+    </div>
+    <div class="section-label reveal">Skills</div>
+    <div class="card reveal">
+      <div class="skills-list">
+        <div class="skill-row"><div><div class="skill-name">Site Scaffold</div><div class="skill-desc">Copy template → inject brand variables → verify build</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Page Copy</div><div class="skill-desc">Write Home, About, Services, Process, Contact in client voice</div></div><span class="skill-tag active">Run</span></div>
+        <div class="skill-row"><div><div class="skill-name">Deploy Checklist</div><div class="skill-desc">Pre-push verification — build, links, forms, env, content scan</div></div><span class="skill-tag active">Run</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="key-modal-overlay" id="key-modal-overlay" onclick="if(event.target===this)closeKeyModal()">
+  <div class="key-modal" onclick="event.stopPropagation()">
+    <h3>Connection</h3>
+    <p>If this app is deployed with <code style="color:rgba(255,255,255,0.5)">BRAND_OS_PROXY_KEY</code>, paste the same value here. It is stored only in this browser.</p>
+    <input type="password" id="key-modal-input" placeholder="Proxy key (optional locally)" autocomplete="off" />
+    <div class="key-modal-actions">
+      <button type="button" class="btn btn-glass btn-sm" onclick="closeKeyModal()">Cancel</button>
+      <button type="button" class="btn btn-white btn-sm" onclick="saveProxyKey()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROXY_KEY_STORAGE = 'bf_brand_os_proxy_key';
+
+function proxyHeaders() {
+  const k = localStorage.getItem(PROXY_KEY_STORAGE);
+  const h = { 'Content-Type': 'application/json' };
+  if (k) h['X-Brand-OS-Proxy-Key'] = k;
+  return h;
+}
+
+async function fetchJson(url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { ...proxyHeaders(), ...opts.headers } });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, data };
+}
+
+function setMcpPill(text, cls) {
+  const el = document.getElementById('mcp-pill');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('ok', 'warn', 'err');
+  if (cls) el.classList.add(cls);
+}
+
+async function refreshMcpStatus() {
+  setMcpPill('MCP · checking…', 'warn');
+  const { ok, data } = await fetchJson('/api/mcp/health');
+  if (ok && data.ok) {
+    const up = data.upstream && typeof data.upstream.uptime === 'number'
+      ? ` up ${Math.floor(data.upstream.uptime)}s`
+      : '';
+    setMcpPill('MCP · online' + up, 'ok');
+  } else {
+    setMcpPill('MCP · unreachable', 'err');
+  }
+}
+
+function openKeyModal() {
+  const o = document.getElementById('key-modal-overlay');
+  const inp = document.getElementById('key-modal-input');
+  if (inp) inp.value = localStorage.getItem(PROXY_KEY_STORAGE) || '';
+  if (o) o.classList.add('open');
+}
+
+function closeKeyModal() {
+  const o = document.getElementById('key-modal-overlay');
+  if (o) o.classList.remove('open');
+}
+
+function saveProxyKey() {
+  const inp = document.getElementById('key-modal-input');
+  const v = inp ? inp.value.trim() : '';
+  if (v) localStorage.setItem(PROXY_KEY_STORAGE, v);
+  else localStorage.removeItem(PROXY_KEY_STORAGE);
+  closeKeyModal();
+  refreshMcpStatus();
+  toast(v ? 'Proxy key saved' : 'Proxy key cleared');
+}
+
+async function testMcpIntegrations() {
+  toast('Checking MCP…');
+  const health = await fetchJson('/api/mcp/health');
+  if (!health.ok || !health.data.ok) {
+    toast('MCP health failed — check URL / network');
+    return;
+  }
+  const cfg = await fetchJson('/api/mcp/config');
+  if (!cfg.data.mcpConfigured) {
+    toast('Server has no MCP_API_KEY — set on host');
+    return;
+  }
+  const list = await fetchJson('/api/mcp/automations');
+  if (list.status === 401) {
+    toast('Set Connection key (BRAND_OS_PROXY_KEY)');
+    return;
+  }
+  if (!list.ok || !list.data.automations) {
+    toast('Automations list failed: ' + (list.data.error || list.status));
+    return;
+  }
+  const n = list.data.automations.length;
+  const first = list.data.automations[0] && list.data.automations[0].name;
+  if (first) {
+    const dry = await fetchJson('/api/mcp/run', {
+      method: 'POST',
+      body: JSON.stringify({ automation: first, params: {}, dryRun: true }),
+    });
+    if (!dry.ok) {
+      toast('Dry-run failed on ' + first + ': ' + (dry.data.error || dry.status));
+      return;
+    }
+  }
+  toast('MCP OK · ' + n + ' automations · dry-run ' + (first || '—'));
+}
+
+/* ── NAV ── */
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  if (el && el.classList) el.classList.add('active');
+  window.scrollTo(0, 0);
+  setTimeout(() => { observeReveals(); runCounters(); }, 60);
+}
+
+/* ── INTERSECTION OBSERVER ── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      setTimeout(() => el.classList.add('visible'), parseInt(el.dataset.delay) || 0);
+      io.unobserve(el);
+    }
+  });
+}, { threshold: 0.1 });
+
+function observeReveals() {
+  document.querySelectorAll('.page.active .reveal').forEach((el, i) => {
+    el.dataset.delay = i * 55;
+    io.observe(el);
+  });
+  document.querySelectorAll('.page.active .stagger').forEach(group => {
+    Array.from(group.children).forEach((child, i) => {
+      child.dataset.delay = i * 75;
+      io.observe(child);
+    });
+  });
+}
+
+/* ── COUNTERS ── */
+function runCounters() {
+  document.querySelectorAll('.page.active .counter').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    if (!target || el.dataset.done) return;
+    el.dataset.done = '1';
+    let current = 0;
+    const step = Math.ceil(target / 36);
+    const t = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current.toLocaleString();
+      if (current >= target) clearInterval(t);
+    }, 28);
+  });
+}
+
+/* ── TOAST ── */
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ── COPY ── */
+function copy(text) {
+  navigator.clipboard.writeText(text).then(() => toast('Copied: ' + text));
+}
+
+/* ── DEPLOY CHECK ── */
+function toggleCheck(box) {
+  const item = box.closest('.check-item');
+  const checked = box.classList.contains('checked');
+  const tag = item.querySelector('.skill-tag');
+  if (checked) {
+    box.classList.remove('checked'); box.textContent = '';
+    item.classList.remove('done');
+    if (tag) { tag.textContent = 'Pending'; tag.style.color = ''; tag.style.borderColor = ''; }
+  } else {
+    box.classList.add('checked'); box.textContent = '✓';
+    item.classList.add('done');
+    if (tag) { tag.textContent = 'Pass'; tag.style.color = '#4ade80'; tag.style.borderColor = 'rgba(74,222,128,0.3)'; }
+  }
+}
+
+/* ── EXPORT STRATEGY ── */
+function exportStrategy() {
+  const v = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const data = {
+    client: { name: v('s-name'), location: v('s-location'), positioning: v('s-positioning') },
+    brand: { threeWords: v('s-words'), tone: v('s-tone'), antiPromise: v('s-anti') },
+    meta: { exportedAt: new Date().toISOString(), tool: 'branded+Flow Brand OS' }
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = (data.client.name || 'client').replace(/\s+/g, '-').toLowerCase() + '-brand-strategy.json';
+  a.click();
+  toast('Exported ' + (data.client.name || 'client') + ' strategy');
+}
+
+/* ── INIT ── */
+window.addEventListener('load', () => {
+  refreshMcpStatus();
+  observeReveals();
+  // Fallback: force-reveal anything already in viewport after short delay
+  setTimeout(() => {
+    document.querySelectorAll('.page.active .reveal, .page.active .stagger > *').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('visible');
+    });
+    runCounters();
+  }, 120);
+});
+</script>
+</body>
+</html>

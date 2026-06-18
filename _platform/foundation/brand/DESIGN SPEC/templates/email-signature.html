@@ -1,0 +1,84 @@
+<!-- @dsCard group="Templates" viewport="1000x520" name="Email signature" subtitle="HTML signature — copy-ready, with variants" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#141414;color:var(--fg1);font-family:var(--font-sans);font-weight:300;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .wrap{max-width:1000px;margin:0 auto;padding:40px 44px}
+  .kicker{font-family:var(--font-mono);font-size:14px;letter-spacing:.12em;color:var(--accent-bright);margin:0 0 8px}
+  .title{font-family:var(--font-display);font-size:36px;font-weight:300;letter-spacing:-.03em;margin:0 0 8px}
+  .sub{font-size:16px;color:var(--fg3);margin:0 0 36px;max-width:60ch;line-height:1.6}
+  .specimen{background:#FBFAF7;border-radius:12px;padding:34px 36px;margin-bottom:22px}
+  .specimen.dark{background:#1C1C1A;border:1px solid rgba(255,255,255,.08)}
+  .caption{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--fg4);margin:0 0 12px}
+
+  /* signature table look */
+  .sig{display:flex;align-items:stretch;gap:20px;font-family:var(--font-sans)}
+  .sig .bar{width:3px;border-radius:3px;background:linear-gradient(180deg,#2BE9D9,#147D81)}
+  .sig .b-name{font-size:18px;font-weight:600;color:#141414;letter-spacing:-.01em}
+  .sig.on-dark .b-name{color:#fff}
+  .sig .b-role{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5a6b70;margin-top:2px}
+  .sig.on-dark .b-role{color:var(--fg3)}
+  .sig .wm{font-size:20px;margin:12px 0 10px;display:block}
+  .sig .wm .branded,.sig .wm .flow{color:#141414}
+  .sig.on-dark .wm .branded,.sig.on-dark .wm .flow{color:#fff}
+  .sig .wm .plus{color:#147d81}
+  .sig.on-dark .wm .plus{color:#2BE9D9}
+  .sig .lines{display:flex;flex-direction:column;gap:3px}
+  .sig .line{font-size:13.5px;color:#2c3a3f}
+  .sig.on-dark .line{color:var(--fg2)}
+  .sig .line a{color:#127d81;text-decoration:none;font-weight:500}
+  .sig.on-dark .line a{color:#2BE9D9}
+  .sig .tagline{margin-top:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#127d81}
+  .sig.on-dark .tagline{color:var(--accent-bright)}
+  .note{font-size:14px;color:var(--fg4);line-height:1.6;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Email signature</p>
+  <h1 class="title">Signature</h1>
+  <p class="sub">One signature, two grounds. Keep it text-based so it renders in every client — the wordmark is type, the only image is none.</p>
+
+  <div class="specimen">
+    <p class="caption">Light email clients · primary</p>
+    <div class="sig">
+      <div class="bar"></div>
+      <div>
+        <div class="b-name">Jennifer Cortez-Walters</div>
+        <div class="b-role">Founder · branded+Flow</div>
+        <span class="wm wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+        <div class="lines">
+          <div class="line">(619) 555-0148 &nbsp;·&nbsp; <a href="#">hello@brandedandflow.com</a></div>
+          <div class="line"><a href="#">brandedandflow.com</a> &nbsp;·&nbsp; Southern California</div>
+        </div>
+        <div class="tagline">Brand · Automate · Nurture</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="specimen dark">
+    <p class="caption">Dark mode clients</p>
+    <div class="sig on-dark">
+      <div class="bar"></div>
+      <div>
+        <div class="b-name">Jennifer Cortez-Walters</div>
+        <div class="b-role">Founder · branded+Flow</div>
+        <span class="wm wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+        <div class="lines">
+          <div class="line">(619) 555-0148 &nbsp;·&nbsp; <a href="#">hello@brandedandflow.com</a></div>
+          <div class="line"><a href="#">brandedandflow.com</a> &nbsp;·&nbsp; Southern California</div>
+        </div>
+        <div class="tagline">Brand · Automate · Nurture</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Rules: no exclamation points, no emoji, no quotes/disclaimers longer than one line. Teal is the only accent. Links inherit the teal accent; everything else stays neutral ink.</p>
+</div>
+</body>
+</html>

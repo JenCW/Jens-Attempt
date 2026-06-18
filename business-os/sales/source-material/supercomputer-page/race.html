@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Race — $50,000 in 24 hours · branded+flow</title>
+<meta name="description" content="Live operator dashboard. Claude is running branded+flow autonomously for 24 hours. Target: $50,000. Counter updates as Stripe fires." />
+<meta name="robots" content="index,follow" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  /* ── tokens (mirror _platform/foundation/brand/tokens.css) ──────────── */
+  :root {
+    --bg:           #141414;
+    --bg-elevated:  #1C1C1A;
+    --bg-soft:      #242422;
+    --bg-deep:      #0E0E0E;
+    --footer-bg:    #0A0A0A;
+
+    --fg1: rgba(255,255,255,.98);
+    --fg2: rgba(255,255,255,.82);
+    --fg3: rgba(255,255,255,.60);
+    --fg4: rgba(255,255,255,.40);
+
+    --accent:        #21B9B2;
+    --accent-hover:  #1CA19E;
+    --accent-bright: #2BE9D9;
+    --accent-light:  #80F2E8;
+    --accent-deep:   #094856;
+    --accent-subtle: rgba(43,233,217,.12);
+    --accent-glow:   rgba(43,233,217,.32);
+    --accent-border: rgba(43,233,217,.4);
+
+    --border:        rgba(255,255,255,.10);
+    --border-strong: rgba(255,255,255,.18);
+
+    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans:    'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono:    'JetBrains Mono', 'Kenpixel', 'Courier New', monospace;
+
+    --tracking-display: -0.04em;
+    --tracking-tight:   -0.01em;
+    --tracking-mono:    0.14em;
+    --tracking-pill:    0.18em;
+
+    --ease-primary: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-brand:   cubic-bezier(0.22, 1, 0.36, 1);
+
+    --section-px: clamp(20px, 4.5vw, 56px);
+    --content-wide: 1320px;
+
+    --radius-sm: 2px;
+    --radius-md: 6px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    color: var(--fg1);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg1);
+    min-height: 100vh;
+    font-size: clamp(15px, 1.05vw, 17px);
+    line-height: 1.55;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  ::selection { background: var(--accent-bright); color: #062621; }
+
+  /* tabular numerics everywhere a counter sits */
+  .num, .ticker, .countdown, .tile-num, .tier-amount, .log-amount, .log-time, .pct {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  /* ── grain overlay ─────────────────────────────────────────────────── */
+  .grain {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ── top bar ───────────────────────────────────────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(14,14,14,.78);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: var(--content-wide);
+    margin: 0 auto;
+    padding: 14px var(--section-px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: var(--tracking-tight);
+    color: var(--fg1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand .plus { color: var(--accent-bright); font-weight: 500; }
+  .brand .meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--fg3);
+    padding-left: 12px;
+    margin-left: 4px;
+    border-left: 1px solid var(--border);
+  }
+  .back-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--fg3);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: color .3s var(--ease-primary), border-color .3s var(--ease-primary);
+  }
+  .back-link:hover { color: var(--fg1); border-color: var(--border-strong); }
+  .back-link .arrow {
+    display: inline-block;
+    transform: translateX(0);
+    transition: transform .35s var(--ease-brand);
+  }
+  .back-link:hover .arrow { transform: translateX(-3px); }
+
+  /* ── shell ─────────────────────────────────────────────────────────── */
+  main {
+    max-width: var(--content-wide);
+    margin: 0 auto;
+    padding: clamp(36px, 5vw, 64px) var(--section-px) clamp(80px, 9vw, 140px);
+  }
+
+  /* ── eyebrow ───────────────────────────────────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px;
+    border-radius: 999px;
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 0 var(--accent-glow);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); opacity: 1; }
+    50%      { box-shadow: 0 0 0 9px rgba(43,233,217,0); opacity: .7; }
+  }
+  .eyebrow .sep { color: var(--fg4); }
+
+  /* ── hero / counter ────────────────────────────────────────────────── */
+  .hero {
+    padding-top: clamp(8px, 1.5vw, 18px);
+    padding-bottom: clamp(40px, 6vw, 80px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(28px, 3.5vw, 44px);
+  }
+  .hero-head h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(26px, 2.6vw, 36px);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+    margin: 14px 0 0;
+    color: var(--fg1);
+    max-width: 30ch;
+  }
+  .hero-head h1 em {
+    font-style: normal;
+    color: var(--accent-bright);
+  }
+
+  .countdown-box {
+    text-align: right;
+    min-width: 220px;
+  }
+  .countdown-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 6px;
+  }
+  .countdown {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: 0.02em;
+    color: var(--fg1);
+    line-height: 1;
+  }
+  .countdown.expired { color: var(--fg3); }
+  .countdown .sep { color: var(--fg4); font-weight: 400; }
+
+  /* the big ticker */
+  .ticker-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: flex-end;
+  }
+  @media (max-width: 720px) {
+    .ticker-wrap { grid-template-columns: 1fr; }
+  }
+  .ticker {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(64px, 13vw, 184px);
+    letter-spacing: var(--tracking-display);
+    line-height: .92;
+    color: var(--fg1);
+    transition: transform .42s var(--ease-brand);
+  }
+  .ticker.tick { animation: tickPulse .55s var(--ease-brand); }
+  @keyframes tickPulse {
+    0%   { transform: translateY(0); color: var(--fg1); }
+    32%  { transform: translateY(-3px); color: var(--accent-bright); text-shadow: 0 0 22px var(--accent-glow); }
+    100% { transform: translateY(0); color: var(--fg1); text-shadow: none; }
+  }
+  .ticker .currency { color: var(--fg3); margin-right: .02em; font-weight: 300; }
+
+  .target-block {
+    text-align: right;
+    padding-bottom: clamp(12px, 1.6vw, 22px);
+    min-width: 180px;
+  }
+  .target-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 6px;
+  }
+  .target-num {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(22px, 2.2vw, 30px);
+    letter-spacing: var(--tracking-tight);
+    color: var(--fg2);
+  }
+
+  /* progress */
+  .progress-row {
+    margin-top: clamp(24px, 3vw, 36px);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .progress-track {
+    flex: 1 1 320px;
+    height: 4px;
+    background: rgba(255,255,255,.06);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+    box-shadow: 0 0 18px var(--accent-glow);
+    transition: width .9s var(--ease-brand);
+    border-radius: 999px;
+  }
+  .pct {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tracking-mono);
+    color: var(--fg3);
+    min-width: 64px;
+    text-align: right;
+  }
+  .pct strong {
+    font-weight: 500;
+    color: var(--fg1);
+  }
+
+  /* ── tier tiles ────────────────────────────────────────────────────── */
+  section.row {
+    padding-block: clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid var(--border);
+  }
+  section.row .row-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: clamp(20px, 2.5vw, 28px);
+    flex-wrap: wrap;
+  }
+  section.row h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(18px, 1.6vw, 22px);
+    letter-spacing: var(--tracking-tight);
+    color: var(--fg1);
+    margin: 6px 0 0;
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 1.6vw, 22px);
+  }
+  @media (max-width: 820px) { .tier-grid { grid-template-columns: 1fr; } }
+
+  .tile {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 2.2vw, 28px);
+    position: relative;
+    overflow: hidden;
+    transition: border-color .35s var(--ease-primary), transform .35s var(--ease-primary);
+  }
+  .tile::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+    transition: background .35s var(--ease-primary);
+  }
+  .tile.active::before { background: var(--accent-bright); }
+  .tile.active { border-color: var(--accent-border); }
+
+  .tile-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px;
+    margin-bottom: clamp(18px, 2.2vw, 28px);
+  }
+  .tile-name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 1.7vw, 24px);
+    letter-spacing: var(--tracking-tight);
+    color: var(--fg1);
+  }
+  .tile-price {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tracking-mono);
+    color: var(--fg3);
+    text-transform: uppercase;
+  }
+  .tile-num {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+    color: var(--fg1);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .tile-num .unit {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg3);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+  .tile-attribution {
+    margin-top: clamp(10px, 1.4vw, 16px);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg2);
+    letter-spacing: .02em;
+  }
+  .tile-attribution .arrow { color: var(--accent); margin-right: 6px; }
+
+  /* ── velocity sparkline ────────────────────────────────────────────── */
+  .spark-wrap {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 2.2vw, 28px);
+  }
+  .spark-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .spark-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: var(--tracking-tight);
+    color: var(--fg1);
+  }
+  .spark-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tracking-mono);
+    color: var(--fg3);
+    text-transform: uppercase;
+  }
+  .spark-meta strong { color: var(--accent-bright); font-weight: 500; }
+  .spark-svg {
+    width: 100%;
+    height: clamp(120px, 14vw, 180px);
+    display: block;
+  }
+  .spark-axis {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--tracking-mono);
+    color: var(--fg4);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ── live log ──────────────────────────────────────────────────────── */
+  .log {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-deep);
+    overflow: hidden;
+  }
+  .log-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.02);
+  }
+  .log-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--fg1);
+    letter-spacing: var(--tracking-tight);
+  }
+  .log-status {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--tracking-mono);
+    color: var(--fg3);
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .log-status .dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--accent-bright);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  .log-status.idle .dot { background: var(--fg4); animation: none; }
+
+  .log-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    max-height: 480px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .log-list::-webkit-scrollbar { width: 6px; }
+  .log-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+  .log-list li {
+    display: grid;
+    grid-template-columns: 88px 92px 1fr 96px 56px;
+    gap: 14px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--fg2);
+    align-items: center;
+  }
+  .log-list li:first-child { border-top: 0; }
+  .log-list li.new { animation: logEnter .6s var(--ease-brand); }
+  @keyframes logEnter {
+    0%   { background: var(--accent-subtle); opacity: 0; transform: translateY(-3px); }
+    60%  { background: var(--accent-subtle); opacity: 1; transform: translateY(0); }
+    100% { background: transparent; }
+  }
+  .log-time   { color: var(--fg3); }
+  .log-tier   { color: var(--fg1); letter-spacing: .02em; }
+  .log-tier .swatch {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .log-tier.tier-starter .swatch { background: rgba(255,255,255,.45); }
+  .log-tier.tier-pro     .swatch { background: var(--accent); }
+  .log-tier.tier-stack   .swatch { background: var(--accent-bright); }
+  .log-desc   { color: var(--fg3); }
+  .log-amount { color: var(--fg1); text-align: right; }
+  .log-geo    { color: var(--fg3); text-align: right; }
+
+  .log-empty {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--fg3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .log-list li {
+      grid-template-columns: 70px 1fr auto;
+      grid-template-rows: auto auto;
+      row-gap: 4px;
+    }
+    .log-list li .log-tier   { grid-column: 2 / 3; grid-row: 1; }
+    .log-list li .log-desc   { grid-column: 1 / -1; grid-row: 2; font-size: 11.5px; }
+    .log-list li .log-amount { grid-column: 3 / 4; grid-row: 1; }
+    .log-list li .log-geo    { display: none; }
+    .log-list li .log-time   { grid-column: 1 / 2; grid-row: 1; }
+  }
+
+  /* ── footnote ──────────────────────────────────────────────────────── */
+  .foot {
+    padding: clamp(40px, 5vw, 64px) 0 0;
+    color: var(--fg3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    display: flex; gap: 24px; flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .foot a { color: var(--fg3); text-decoration: none; border-bottom: 1px solid transparent; }
+  .foot a:hover { color: var(--fg1); border-bottom-color: var(--border-strong); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      branded<span class="plus">+</span>flow
+      <span class="meta">The Race · 24h · $50,000</span>
+    </a>
+    <a class="back-link" href="/"><span class="arrow">&larr;</span>&nbsp;&nbsp;Back to landing</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOVE FOLD ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-head">
+      <div>
+        <div class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Live counter</span>
+          <span class="sep">·</span>
+          <span>Stripe-verified</span>
+          <span class="sep">·</span>
+          <span id="lastUpdated">Loading</span>
+        </div>
+        <h1>Claude is running branded<em>+</em>flow for 24 hours. The counter is the only thing that talks.</h1>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-label">Time remaining</div>
+        <div class="countdown" id="countdown" aria-live="polite">--<span class="sep">:</span>--<span class="sep">:</span>--</div>
+      </div>
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker" aria-live="polite"><span class="currency">$</span>0</div>
+      <div class="target-block">
+        <div class="target-label">of target</div>
+        <div class="target-num">$50,000</div>
+      </div>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="pct"><strong id="pct">0.0%</strong></div>
+    </div>
+  </section>
+
+  <!-- TIER TILES ─────────────────────────────────────────────────── -->
+  <section class="row">
+    <div class="row-head">
+      <h2>Sales by tier</h2>
+      <div class="spark-meta">Count · attributed revenue</div>
+    </div>
+
+    <div class="tier-grid">
+      <article class="tile" data-tier="starter">
+        <div class="tile-head">
+          <div class="tile-name">Starter</div>
+          <div class="tile-price">$97</div>
+        </div>
+        <div class="tile-num"><span id="starterCount">0</span><span class="unit">sales</span></div>
+        <div class="tile-attribution"><span class="arrow">&rarr;</span><span id="starterAmount">$0</span></div>
+      </article>
+
+      <article class="tile" data-tier="pro">
+        <div class="tile-head">
+          <div class="tile-name">Pro</div>
+          <div class="tile-price">$497</div>
+        </div>
+        <div class="tile-num"><span id="proCount">0</span><span class="unit">sales</span></div>
+        <div class="tile-attribution"><span class="arrow">&rarr;</span><span id="proAmount">$0</span></div>
+      </article>
+
+      <article class="tile" data-tier="stack">
+        <div class="tile-head">
+          <div class="tile-name">Stack</div>
+          <div class="tile-price">$1,997</div>
+        </div>
+        <div class="tile-num"><span id="stackCount">0</span><span class="unit">sales</span></div>
+        <div class="tile-attribution"><span class="arrow">&rarr;</span><span id="stackAmount">$0</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VELOCITY SPARKLINE ─────────────────────────────────────────── -->
+  <section class="row">
+    <div class="row-head">
+      <h2>Sale velocity · last 60 minutes</h2>
+      <div class="spark-meta"><strong id="last60Count">0</strong>&nbsp;sales · <strong id="last60Amount">$0</strong></div>
+    </div>
+
+    <div class="spark-wrap">
+      <svg class="spark-svg" id="spark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Sales over the last 60 minutes in 5-minute buckets"></svg>
+      <div class="spark-axis">
+        <span>-60 min</span>
+        <span>-45</span>
+        <span>-30</span>
+        <span>-15</span>
+        <span>now</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE LOG ───────────────────────────────────────────────────── -->
+  <section class="row" style="border-bottom: 0;">
+    <div class="row-head">
+      <h2>Event log</h2>
+      <div class="log-status" id="logStatus"><span class="dot"></span>Auto-refresh every 30s</div>
+    </div>
+
+    <div class="log">
+      <div class="log-head">
+        <div class="log-title">Last 50 sales</div>
+        <div class="log-status" id="connStatus"><span class="dot"></span>Connected</div>
+      </div>
+      <ul class="log-list" id="logList" aria-live="polite">
+        <li class="log-empty" id="logEmpty">Waiting for first sale</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div>Source · /.netlify/functions/stripe-stats?campaign=2026-05-25-launch</div>
+    <div>Deadline · 2026-05-26 23:59 PT</div>
+  </div>
+
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // ── config ───────────────────────────────────────────────────────────
+  const STATS_URL  = '/.netlify/functions/stripe-stats?campaign=2026-05-25-launch';
+  const TARGET     = 50000;
+  const DEADLINE   = '2026-05-26T23:59:00-07:00';   // PT
+  const REFRESH_MS = 30 * 1000;
+  const TIERS      = ['starter', 'pro', 'stack'];
+  const TIER_PRICE = { starter: 97, pro: 497, stack: 1997 };
+
+  // ── helpers ──────────────────────────────────────────────────────────
+  const $ = (id) => document.getElementById(id);
+  const fmtMoney = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtTime  = (d) => new Intl.DateTimeFormat('en-US', {
+    hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Los_Angeles'
+  }).format(d) + ' PT';
+  const pad = (n) => String(n).padStart(2, '0');
+
+  // ── state ────────────────────────────────────────────────────────────
+  let lastTotalCents = 0;
+  let renderedSaleIds = new Set();   // ts-keyed
+  let buckets = new Array(12).fill(0); // 12 buckets x 5min = 60min
+  let recentSales = [];
+
+  // ── countdown ────────────────────────────────────────────────────────
+  function tickCountdown() {
+    const now = Date.now();
+    const end = new Date(DEADLINE).getTime();
+    let diff = Math.max(0, end - now);
+
+    const el = $('countdown');
+    if (diff === 0) {
+      el.textContent = '00:00:00';
+      el.classList.add('expired');
+      return;
+    }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.innerHTML = pad(h) + '<span class="sep">:</span>' + pad(m) + '<span class="sep">:</span>' + pad(s);
+  }
+  setInterval(tickCountdown, 1000);
+  tickCountdown();
+
+  // ── ticker animation ─────────────────────────────────────────────────
+  function animateTicker(fromCents, toCents) {
+    const el = $('ticker');
+    const start = performance.now();
+    const dur = Math.min(1400, 400 + Math.abs(toCents - fromCents) * 0.0001);
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      const v = fromCents + (toCents - fromCents) * eased;
+      el.innerHTML = '<span class="currency">$</span>' + Math.round(v / 100).toLocaleString('en-US');
+      if (t < 1) requestAnimationFrame(frame);
+      else {
+        if (toCents > fromCents) {
+          el.classList.remove('tick');
+          // force reflow then re-add to retrigger
+          void el.offsetWidth;
+          el.classList.add('tick');
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ── progress ─────────────────────────────────────────────────────────
+  function setProgress(totalDollars) {
+    const pct = Math.min(100, (totalDollars / TARGET) * 100);
+    $('progressFill').style.width = pct + '%';
+    $('pct').textContent = pct.toFixed(1) + '%';
+  }
+
+  // ── tier tiles ───────────────────────────────────────────────────────
+  function updateTiles(counts, amounts) {
+    TIERS.forEach((tier) => {
+      const cEl = $(tier + 'Count');
+      const aEl = $(tier + 'Amount');
+      const tileEl = document.querySelector('.tile[data-tier="' + tier + '"]');
+      cEl.textContent = counts[tier] || 0;
+      aEl.textContent = fmtMoney(amounts[tier] || 0);
+      if ((counts[tier] || 0) > 0) tileEl.classList.add('active');
+    });
+  }
+
+  // ── sparkline ────────────────────────────────────────────────────────
+  function renderSpark() {
+    const svg = $('spark');
+    const W = 600, H = 160, PAD_X = 8, PAD_Y = 14;
+    const bw = (W - PAD_X * 2) / buckets.length;
+    const max = Math.max(1, ...buckets);
+    let bars = '';
+    let line = '';
+    for (let i = 0; i < buckets.length; i++) {
+      const v = buckets[i];
+      const h = v === 0 ? 1 : Math.max(2, ((H - PAD_Y * 2) * v) / max);
+      const x = PAD_X + i * bw;
+      const y = H - PAD_Y - h;
+      const fill = v === 0 ? 'rgba(255,255,255,.08)' : 'var(--accent)';
+      bars += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(bw - 2).toFixed(2)}" height="${h.toFixed(2)}" rx="1" fill="${fill}"/>`;
+      const lx = (x + (bw - 2) / 2).toFixed(2);
+      const ly = y.toFixed(2);
+      line += (i === 0 ? `M ${lx} ${ly}` : ` L ${lx} ${ly}`);
+    }
+    const baseline = H - PAD_Y;
+    svg.innerHTML =
+      `<line x1="${PAD_X}" y1="${baseline}" x2="${W - PAD_X}" y2="${baseline}" stroke="rgba(255,255,255,.08)" stroke-width="1"/>` +
+      bars +
+      `<path d="${line}" fill="none" stroke="var(--accent-bright)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>`;
+
+    const totalCount  = buckets.reduce((a, b) => a + b, 0);
+    const totalAmount = recentSales
+      .filter((s) => Date.now() - new Date(s.ts).getTime() <= 60 * 60 * 1000)
+      .reduce((a, s) => a + (s.amount_cents || 0), 0);
+    $('last60Count').textContent  = totalCount;
+    $('last60Amount').textContent = fmtMoney(totalAmount / 100);
+  }
+
+  // ── event log ────────────────────────────────────────────────────────
+  function renderLog(sales) {
+    const list = $('logList');
+    if (!sales || sales.length === 0) {
+      list.innerHTML = '<li class="log-empty">Waiting for first sale</li>';
+      return;
+    }
+    // newest first
+    const sorted = [...sales].sort((a, b) => new Date(b.ts) - new Date(a.ts)).slice(0, 50);
+
+    const html = sorted.map((s) => {
+      const id = s.ts + ':' + (s.amount_cents || 0) + ':' + (s.tier || '');
+      const isNew = !renderedSaleIds.has(id);
+      renderedSaleIds.add(id);
+      const tier = (s.tier || 'pro').toLowerCase();
+      const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
+      const amount = '$' + Math.round((s.amount_cents || 0) / 100).toLocaleString('en-US');
+      const time = fmtTime(new Date(s.ts));
+      const geo  = (s.geo || s.state || '').toString().toUpperCase().slice(0, 4);
+      return `<li class="${isNew ? 'new' : ''}">
+        <span class="log-time">${time}</span>
+        <span class="log-tier tier-${tier}"><span class="swatch"></span>${tierLabel}</span>
+        <span class="log-desc">${tierLabel} sale</span>
+        <span class="log-amount">${amount}</span>
+        <span class="log-geo">${geo}</span>
+      </li>`;
+    }).join('');
+
+    list.innerHTML = html;
+  }
+
+  // ── bucket builder (from recent_sales) ───────────────────────────────
+  function rebuildBuckets(sales) {
+    const now = Date.now();
+    const fresh = new Array(12).fill(0);
+    (sales || []).forEach((s) => {
+      const t = new Date(s.ts).getTime();
+      const diff = now - t;
+      if (diff < 0 || diff > 60 * 60 * 1000) return;
+      const idx = 11 - Math.floor(diff / (5 * 60 * 1000));
+      if (idx >= 0 && idx < 12) fresh[idx] += 1;
+    });
+    buckets = fresh;
+  }
+
+  // ── tier counts/amounts from sales ───────────────────────────────────
+  function tally(sales) {
+    const counts  = { starter: 0, pro: 0, stack: 0 };
+    const amounts = { starter: 0, pro: 0, stack: 0 };
+    (sales || []).forEach((s) => {
+      const tier = (s.tier || '').toLowerCase();
+      if (counts[tier] === undefined) return;
+      counts[tier]  += 1;
+      amounts[tier] += (s.amount_cents || 0) / 100;
+    });
+    return { counts, amounts };
+  }
+
+  // ── fetch + reconcile ────────────────────────────────────────────────
+  async function fetchStats() {
+    try {
+      const res = await fetch(STATS_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('http ' + res.status);
+      const data = await res.json();
+
+      const totalCents = data.total_cents || 0;
+      const totalDollars = totalCents / 100;
+
+      if (totalCents !== lastTotalCents) {
+        animateTicker(lastTotalCents, totalCents);
+        lastTotalCents = totalCents;
+      }
+      setProgress(totalDollars);
+
+      const sales = Array.isArray(data.recent_sales) ? data.recent_sales : [];
+      recentSales = sales;
+
+      // tier tiles — prefer tally over recent_sales for attribution accuracy
+      // (sale_count is a total — recent_sales is the visible slice)
+      const { counts, amounts } = tally(sales);
+      updateTiles(counts, amounts);
+
+      rebuildBuckets(sales);
+      renderSpark();
+      renderLog(sales);
+
+      const now = new Date();
+      $('lastUpdated').textContent = 'Updated ' + fmtTime(now);
+      $('connStatus').classList.remove('idle');
+      $('connStatus').innerHTML = '<span class="dot"></span>Connected';
+    } catch (err) {
+      $('connStatus').classList.add('idle');
+      $('connStatus').innerHTML = '<span class="dot"></span>Reconnecting';
+      // soft-fail; do not blank the UI
+    }
+  }
+
+  // ── boot ─────────────────────────────────────────────────────────────
+  fetchStats();
+  setInterval(fetchStats, REFRESH_MS);
+
+  // visibility: pull immediately when tab refocuses
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') fetchStats();
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+{
+  "name": "📞 Retell: Production Function Calling + Knowledge Refresh",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/check-availability",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-check-availability",
+      "name": "Webhook - Check Availability",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 120],
+      "webhookId": "retell-check-availability"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst date = body.date || body.preferred_date || new Date().toISOString().slice(0,10);\nconst timezone = body.timezone || 'America/Los_Angeles';\n\nconst slots = [\n  `${date}T10:00:00`,\n  `${date}T11:00:00`,\n  `${date}T13:00:00`\n];\n\nreturn [{\n  json: {\n    success: true,\n    timezone,\n    date,\n    available_slots: slots,\n    message: `I found availability on ${date} at 10:00 AM, 11:00 AM, and 1:00 PM.`\n  }\n}];"
+      },
+      "id": "code-availability",
+      "name": "Build Availability Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 120],
+      "notes": "Replace this with your real calendar integration. Keep the same response structure for Retell function output."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond-check-availability",
+      "name": "Respond - Check Availability",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [700, 120]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/book-appointment",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-book-appointment",
+      "name": "Webhook - Book Appointment",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 320],
+      "webhookId": "retell-book-appointment"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst name = body.name || body.full_name || '';\nconst email = body.email || '';\nconst phone = body.phone || body.callback_number || '';\nconst slot = body.slot || body.date_time || '';\nconst topic = body.topic || body.reason || 'Discovery Call';\n\nif (!name || !email || !slot) {\n  return [{\n    json: {\n      success: false,\n      error: 'Missing required booking fields: name, email, and slot are required.',\n      received: { name, email, phone, slot, topic }\n    }\n  }];\n}\n\nconst bookingId = `bk_${Date.now()}`;\nreturn [{\n  json: {\n    success: true,\n    booking_id: bookingId,\n    status: 'confirmed',\n    name,\n    email,\n    phone,\n    slot,\n    topic,\n    message: `Booked for ${name} at ${slot}. Confirmation sent to ${email}.`\n  }\n}];"
+      },
+      "id": "code-booking",
+      "name": "Validate + Create Booking Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 320],
+      "notes": "Replace with Google/Cal.com booking logic. Keep response keys stable for Retell."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ (String($env.MCP_SERVER_URL || '').trim() || 'https://brandedflow.onrender.com') + '/run' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ String($env.MCP_API_KEY || '').trim() }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { automation: 'send-email-notification', params: { to: $json.email, subject: 'Discovery Call Confirmed', body: `Your discovery call is confirmed for ${$json.slot}.` }, dryRun: false } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 30000
+        }
+      },
+      "id": "notify-confirmation-email",
+      "name": "Optional - Send Confirmation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true,
+      "position": [700, 320],
+      "notes": "Optional. Swap for your production booking confirmation step."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: $json.success ?? false, booking_id: $json.booking_id || null, status: $json.status || ($json.success ? 'confirmed' : 'failed'), message: $json.message || ($json.error || 'Booking response generated'), data: $json } }}"
+      },
+      "id": "respond-book-appointment",
+      "name": "Respond - Book Appointment",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [940, 320]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/prepare-transfer",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-transfer",
+      "name": "Webhook - Prepare Warm Transfer",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 520],
+      "webhookId": "retell-prepare-transfer"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst caller = body.caller_name || body.name || 'Caller';\nconst reason = body.reason || body.transfer_reason || 'Requested human support';\nconst summary = body.call_summary || body.summary || 'No summary available.';\n\nconst whisper = `Warm transfer for ${caller}. Reason: ${reason}. Summary: ${summary}`;\n\nreturn [{\n  json: {\n    success: true,\n    transfer_to: body.transfer_to || '+17147884500',\n    whisper_message: whisper,\n    caller_context: {\n      caller,\n      reason,\n      summary\n    }\n  }\n}];"
+      },
+      "id": "code-transfer",
+      "name": "Build Warm Transfer Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 520]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond-transfer",
+      "name": "Respond - Prepare Transfer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [700, 520]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/refresh-knowledge",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-refresh-knowledge",
+      "name": "Webhook - Refresh Retell Knowledge",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 740],
+      "webhookId": "retell-refresh-knowledge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ (String($env.MCP_SERVER_URL || '').trim() || 'https://brandedflow.onrender.com') + '/run' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ String($env.MCP_API_KEY || '').trim() }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { automation: 'build-retell-knowledge-package', params: { company_name: 'Branded+Flow', agent_name: 'Marissa', transfer_contact: 'Jen, founder', strict_mode: true, include_outputs_in_response: true, output_dir: '_archive/company/docs/outputs', transcript_text: ($json.body?.transcript_text || $json.transcript_text || ''), source_files: ['_archive/company/docs/outputs/AI_RECEPTIONIST_KNOWLEDGE_PACK.html','_archive/company/sales/PRICING_AND_SERVICES.md','_archive/company/research/PAIN-POINTS-SOURCE-SOLUTION-SPREADSHEET.md'], tools: ['end_call','check_availability_cal','book_appointment_cal','transfer_call'], output_basename: 'AI_RECEPTIONIST_RETELLAI_PACKAGE' }, dryRun: false } }}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 30000
+        }
+      },
+      "id": "mcp-build-knowledge",
+      "name": "Run MCP - Build Knowledge Package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true,
+      "position": [500, 740]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ok: true, result: $json?.result || $json || {}, message: ($json?.result?.output_files ? 'Knowledge package refreshed' : 'Knowledge refresh request processed') } }];"
+      },
+      "id": "code-refresh-response",
+      "name": "Build Refresh Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [640, 740]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, disabled: true, message: 'refresh-knowledge disabled in n8n to avoid token costs; use manual/local build when needed.' } }}"
+      },
+      "id": "respond-refresh-knowledge",
+      "name": "Respond - Refresh Knowledge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 740]
+    }
+  ],
+  "connections": {
+    "Webhook - Check Availability": {
+      "main": [
+        [
+          {
+            "node": "Build Availability Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Availability Response": {
+      "main": [
+        [
+          {
+            "node": "Respond - Check Availability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - Book Appointment": {
+      "main": [
+        [
+          {
+            "node": "Validate + Create Booking Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate + Create Booking Payload": {
+      "main": [
+        [
+          {
+            "node": "Respond - Book Appointment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Optional - Send Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional - Send Confirmation": {
+      "main": []
+    },
+    "Webhook - Prepare Warm Transfer": {
+      "main": [
+        [
+          {
+            "node": "Build Warm Transfer Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Warm Transfer Context": {
+      "main": [
+        [
+          {
+            "node": "Respond - Prepare Transfer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - Refresh Retell Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Respond - Refresh Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run MCP - Build Knowledge Package": {
+      "main": [
+        [
+          {
+            "node": "Build Refresh Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Refresh Response": {
+      "main": [
+        [
+          {
+            "node": "Respond - Refresh Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [
+    {
+      "name": "retell"
+    },
+    {
+      "name": "voice-agent"
+    },
+    {
+      "name": "function-calling"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "brandedflow"
+  }
+}

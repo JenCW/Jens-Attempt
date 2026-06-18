@@ -1,0 +1,8 @@
+{
+  "channels": [
+    { "channel": "email", "connected": false, "provider": "Instantly" },
+    { "channel": "linkedin", "connected": false, "provider": "LinkedIn outreach worker" },
+    { "channel": "sms", "connected": false, "provider": "Twilio (via BF MCP)" },
+    { "channel": "voice", "connected": false, "provider": "Retell AI" }
+  ]
+}

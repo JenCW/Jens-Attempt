@@ -1,0 +1,24 @@
+{
+  "agent": "marketing",
+  "updatedAt": "2026-05-21T10:06:11.802Z",
+  "ok": true,
+  "summary": {
+    "intakeLive": false,
+    "goLiveAt": null,
+    "scheduledGoLiveAt": null,
+    "lastDailyPulseAt": "2026-05-21T10:06:11.803Z",
+    "signalsScanned": 20,
+    "lastScanAt": "2026-05-21T10:06:13.693Z",
+    "synthesizeSkipped": false,
+    "synthesizeReason": null,
+    "draftsProduced": 0,
+    "draftsEnqueued": 0,
+    "intakeMode": "paused",
+    "pendingApprovals": 0,
+    "heartbeatAt": "2026-05-18T22:03:20.199Z",
+    "mondayTopicCheckIn": null
+  },
+  "signal": "Daily pulse OK (intake paused) — 20 signals scanned, queue untouched",
+  "severity": "ok",
+  "doThisToday": []
+}

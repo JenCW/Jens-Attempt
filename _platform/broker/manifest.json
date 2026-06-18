@@ -1,0 +1,37 @@
+{
+  "comment": "Broker manifest. vendors: vendor -> the secret env-var names it owns (config vars stay in service env). automations: automation -> vendors it may receive. Enforced server-side: an automation can never be issued a vendor not listed here.",
+  "vendors": {
+    "airtable": ["AIRTABLE_API_KEY"],
+    "anthropic": ["ANTHROPIC_API_KEY"],
+    "azure-outlook": ["AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET", "AZURE_TENANT_ID"],
+    "gmail": ["GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"],
+    "bf-signal": ["BF_SIGNAL_API_KEY"],
+    "linkedin": ["LINKEDIN_ACCESS_TOKEN"],
+    "meta": ["META_PAGE_ACCESS_TOKEN"],
+    "youtube": ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"],
+    "tiktok": ["TIKTOK_ACCESS_TOKEN"],
+    "twilio": ["TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN"],
+    "resend": ["RESEND_API_KEY"],
+    "smtp": ["SMTP_USER", "SMTP_PASS"],
+    "retell": ["RETELL_API_KEY"],
+    "n8n": ["N8N_API_KEY"],
+    "hub": ["HUB_WRITE_KEY"]
+  },
+  "automations": {
+    "dual-write-lead-to-airtable": ["airtable"],
+    "ensure-airtable-fields": ["airtable"],
+    "upsert-lead-from-retell-call": ["airtable"],
+    "generate-lead-brief": ["airtable", "anthropic", "resend", "smtp"],
+    "qualify-lead-with-claude": ["anthropic"],
+    "build-retell-knowledge-package": ["anthropic"],
+    "daily-video-post": ["airtable", "anthropic", "linkedin", "meta", "youtube", "tiktok"],
+    "fetch-and-triage-outlook-inbox": ["azure-outlook", "gmail"],
+    "send-email-notification": ["resend", "smtp"],
+    "send-sms-notification": ["twilio"],
+    "trigger-retell-call": ["retell"],
+    "refresh-receptionist-knowledge": ["retell", "hub"],
+    "receptionist-activity-digest": ["hub", "twilio", "resend"],
+    "search-knowledge": ["bf-signal"],
+    "import-n8n-workflows": ["n8n"]
+  }
+}

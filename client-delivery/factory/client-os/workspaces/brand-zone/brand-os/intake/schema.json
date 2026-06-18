@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "description": "Brand OS 11-topic intake contract. Airtable primary, markdown fallback at clients/{client_id}/brand/intake.md.",
+  "required_topics": [
+    "business_facts",
+    "ideal_client",
+    "project_type",
+    "price_point",
+    "geography",
+    "reputation",
+    "proof_points",
+    "founder_story",
+    "aesthetic_preferences",
+    "competitors",
+    "red_flags"
+  ],
+  "airtable": {
+    "base_id_env": "AIRTABLE_BASE_ID_MASTER",
+    "table": "Clients",
+    "record_lookup_field": "client_id",
+    "design_proposal": true,
+    "design_proposal_note": "AIRTABLE_SCHEMA_IS_LIVE-FIRST. The field names below are a design proposal — they do NOT exist in the master base yet. collect-intake MUST run the discovery_protocol below before reading any of these fields; real field names come from the Airtable meta schema API, not from this file.",
+    "discovery_protocol": {
+      "step_1": "Call GET https://api.airtable.com/v0/meta/bases/appYXzdeB0MUlwqFN/tables with AIRTABLE_API_KEY to fetch live schema.",
+      "step_2": "Locate the Clients table id + field ids.",
+      "step_3": "If the 11 intake fields are NOT present, route to the airtable-schema-designer skill (.claude/skills-library/airtable-schema-designer/SKILL.md) to design + create them.",
+      "step_4": "Once created, update proposed_field_names in this file from design_proposal → live, and drop the design_proposal flag."
+    },
+    "proposed_field_names": {
+      "business_facts": "brand_intake_business_facts",
+      "ideal_client": "brand_intake_ideal_client",
+      "project_type": "brand_intake_project_type",
+      "price_point": "brand_intake_price_point",
+      "geography": "brand_intake_geography",
+      "reputation": "brand_intake_reputation",
+      "proof_points": "brand_intake_proof_points",
+      "founder_story": "brand_intake_founder_story",
+      "aesthetic_preferences": "brand_intake_aesthetic_preferences",
+      "competitors": "brand_intake_competitors",
+      "red_flags": "brand_intake_red_flags"
+    }
+  },
+  "markdown_fallback": {
+    "path": "clients/{client_id}/brand/intake.md",
+    "format": "Top-level ## heading per topic; heading text matches the required_topics id with words capitalized (e.g. '## Business Facts').",
+    "parser": "tools/collect-intake.js :: parseMarkdown()"
+  },
+  "output_shape": {
+    "version": 1,
+    "client_id": "string",
+    "collected_at": "iso8601",
+    "source": "airtable | markdown | merged",
+    "topics": {
+      "business_facts": "string|object",
+      "ideal_client": "string|object",
+      "project_type": "string|object",
+      "price_point": "string|object",
+      "geography": "string|object",
+      "reputation": "string|object",
+      "proof_points": "string|object",
+      "founder_story": "string|object",
+      "aesthetic_preferences": "string|object",
+      "competitors": "string|object",
+      "red_flags": "string|object"
+    },
+    "missing": "string[]",
+    "parse_warnings": "string[]"
+  }
+}

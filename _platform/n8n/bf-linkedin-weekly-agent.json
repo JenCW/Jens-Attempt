@@ -1,0 +1,221 @@
+{
+  "name": "📣 BF: LinkedIn Weekly Content Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 16 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every Monday 8AM PT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300],
+      "notes": "Fires every Monday at 8:00 AM PT. n8n runs in UTC. Current setting uses 16:00 UTC."
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "week_context",
+              "value": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-context",
+      "name": "Set Week Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300],
+      "notes": "Optional weekly steering context. Leave blank for default."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.MCP_SERVER_URL }}/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $vars.MCP_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ automation: 'linkedin-content-flywheel', params: { week_context: $json.week_context || '', dry_run: false }, dryRun: false }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "call-mcp-flywheel",
+      "name": "Run LinkedIn Content Flywheel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300],
+      "notes": "Runs MCP automation. When Airtable env exists, posts are written to your LinkedIn table."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "check-ok",
+              "leftValue": "={{ $json.result.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-success",
+      "name": "Posts Generated?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($vars.HUB_API_URL ? $vars.HUB_API_URL.replace(/\\/$/, '') : 'https://brandedflow-hub-api.onrender.com') + '/linkedin/drafts' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ week_of: $json.result.week_of, posts: $json.result.posts, warning: $json.result.warning || null, source: 'n8n-linkedin-weekly-agent' }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "save-to-hub",
+      "name": "Save Drafts to Hub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1140, 220],
+      "notes": "Writes generated LinkedIn drafts to BrandedFlow Hub API."
+    },
+    {
+      "parameters": {
+        "jsCode": "const hubResp = $input.first().json || {};\nconst original = $item(0).$node['Run LinkedIn Content Flywheel'].json.result || {};\nconst summary = {\n  status: 'success',\n  week_of: original.week_of,\n  posts_generated: Array.isArray(original.posts) ? original.posts.length : 0,\n  posts_saved_to_airtable: original.posts_saved ?? 0,\n  warning: original.warning || null,\n  hub_record_id: hubResp.id || null\n};\nreturn [{ json: summary }];"
+      },
+      "id": "success-summary",
+      "name": "Success Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1360, 220],
+      "notes": "Execution output summary for logs."
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json.result || {};\nreturn [{ json: { status: 'error', error: r.error || 'unknown', raw_output: r.raw_output || null } }];"
+      },
+      "id": "error-summary",
+      "name": "Error Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1140, 400],
+      "notes": "Execution output summary for failures."
+    }
+  ],
+  "connections": {
+    "Every Monday 8AM PT": {
+      "main": [
+        [
+          {
+            "node": "Set Week Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Week Context": {
+      "main": [
+        [
+          {
+            "node": "Run LinkedIn Content Flywheel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run LinkedIn Content Flywheel": {
+      "main": [
+        [
+          {
+            "node": "Posts Generated?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Posts Generated?": {
+      "main": [
+        [
+          {
+            "node": "Save Drafts to Hub",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Drafts to Hub": {
+      "main": [
+        [
+          {
+            "node": "Success Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  }
+}

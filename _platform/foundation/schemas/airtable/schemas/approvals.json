@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "table": "Approvals",
+  "airtable_base": "appYXzdeB0MUlwqFN",
+  "version": "1.0.0",
+  "last_updated": "2026-03-13",
+  "description": "One record per approval gate. Tracks decisions required from Jennifer or the client before a stage or track can advance.",
+  "required_fields": ["client", "item_name", "status"],
+  "fields": [
+    {
+      "name": "client",
+      "type": "link",
+      "linked_table": "Clients",
+      "required": true,
+      "description": "Link to the Clients table record this approval belongs to"
+    },
+    {
+      "name": "service_track",
+      "type": "link",
+      "linked_table": "ServiceTracks",
+      "required": false,
+      "description": "Link to the ServiceTracks record this approval is blocking"
+    },
+    {
+      "name": "stage",
+      "type": "link",
+      "linked_table": "Stages",
+      "required": false,
+      "description": "Link to the specific Stage record this approval is blocking"
+    },
+    {
+      "name": "item_name",
+      "type": "single_line_text",
+      "required": true,
+      "description": "What is being approved (e.g. 'Brand Style Guide', 'Website Design Direction', 'Logo Concept A')"
+    },
+    {
+      "name": "status",
+      "type": "single_select",
+      "required": true,
+      "options": ["pending", "approved", "rejected"],
+      "default": "pending",
+      "description": "Current approval state. Blocked stages wait for pending → approved."
+    },
+    {
+      "name": "requested_at",
+      "type": "date_time",
+      "required": false,
+      "description": "When this approval was requested"
+    },
+    {
+      "name": "resolved_at",
+      "type": "date_time",
+      "required": false,
+      "description": "When this approval was decided (approved or rejected)"
+    },
+    {
+      "name": "decision_by",
+      "type": "single_line_text",
+      "required": false,
+      "description": "Who made the approval decision"
+    },
+    {
+      "name": "notes",
+      "type": "long_text",
+      "required": false,
+      "description": "Context, feedback, or rejection reason"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "name": "FieldFlow \u2014 Dispatch Fanout (SMS + Email)",
+  "nodes": [
+    {
+      "id": "66dbf43b-082c-47fa-9cfe-c094f9766029",
+      "name": "Dispatch Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fieldflow-dispatch",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": {
+            "values": {
+              "responseCode": 200
+            }
+          }
+        }
+      },
+      "webhookId": "522ac144-49bd-4196-8f25-448d8d05068e"
+    },
+    {
+      "id": "ebc17b1e-c084-4651-8b72-9ff20c762755",
+      "name": "Split Recipients",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "fieldToSplitOut": "body.recipients",
+        "include": "allOtherFields"
+      }
+    },
+    {
+      "id": "71ba4f8b-e2aa-401d-b00a-662b59b7e372",
+      "name": "Send SMS",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "resource": "sms",
+        "operation": "send",
+        "from": "={{ $env.TWILIO_FROM_NUMBER }}",
+        "to": "={{ $json.phone }}",
+        "message": "={{ $json.trade_name }} \u2014 {{ $json.body.project_name }}:\n{{ $json.body.message }}\n\nTap to confirm: {{ $json.confirm_url }}"
+      },
+      "credentials": {
+        "twilioApi": {
+          "id": "9K5VZzsZLFRE9Hrb",
+          "name": "Twilio"
+        }
+      }
+    },
+    {
+      "id": "21d68ba5-9991-4c33-ab47-6d71b6a903d9",
+      "name": "Send Email (Resend)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        720,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from: \"jen@brandedandflow.com\", to: $json.email, subject: $json.body.project_name + \" \u2014 from the super\", html: \"<p>Hi \" + $json.trade_name + \",</p><p>\" + $json.body.message + \"</p><p><a href=\\\"\" + $json.confirm_url + \"\\\" style=\\\"display:inline-block;padding:14px 28px;background:#1C1C1A;color:#fff;border-radius:999px;text-decoration:none\\\">Got it / Can't do it</a></p>\" }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "0NV8gGhrhP425caV",
+          "name": "Resend"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Dispatch Webhook": {
+      "main": [
+        [
+          {
+            "node": "Split Recipients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Recipients": {
+      "main": [
+        [
+          {
+            "node": "Send SMS",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email (Resend)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "meta": {
+    "aiBuilderAssisted": true
+  },
+  "pinData": null
+}

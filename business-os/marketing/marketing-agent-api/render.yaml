@@ -1,0 +1,48 @@
+# Render blueprint for Marketing OS — API + daily intake pulse (pre-go-live safe).
+#
+# Apply: Render Dashboard → New → Blueprint, or link repo and sync.
+# Link BrandedFlow_Environment_Group on BOTH services.
+#
+# Intake gate: drafts do NOT enter the approval queue until go-live.
+#   POST /autonomy/go-live  body: { "confirm": "go-live" }
+#   or MARKETING_INTAKE_LIVE=true on the env group.
+
+services:
+  - type: web
+    name: marketing-agent-api
+    runtime: node
+    rootDir: business-os/marketing/marketing-agent-api
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: LINKEDIN_CLIENT_ID
+        sync: false
+      - key: LINKEDIN_CLIENT_SECRET
+        sync: false
+      - key: TWITTER_CLIENT_ID
+        sync: false
+      - key: TWITTER_CLIENT_SECRET
+        sync: false
+      - key: META_APP_ID
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+
+  - type: cron
+    name: business-os-marketing-daily
+    runtime: node
+    rootDir: business-os/marketing/marketing-agent-api
+    # 13:00 UTC ≈ 6am Pacific (PDT). Use 14:00 UTC Nov–Mar (PST).
+    schedule: "0 13 * * *"
+    buildCommand: npm install
+    startCommand: node ../run-daily.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MARKETING_AGENT_API_URL
+        value: https://marketing-agent-api.onrender.com
+      - fromGroup: BrandedFlow_Environment_Group

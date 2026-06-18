@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AQ Remodeling</title>
+    <meta name="description" content="Get in touch with AQ Remodeling for your free consultation. Serving Orange County with quality remodeling services.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    </head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AQ Remodeling</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="commercial.html">Commercial</a></li>
+                <li><a href="residential.html">Residential</a></li>
+                <li><a href="trade-services.html">Trade Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero hero-simple" style="background-image: url('images/Work-pics-and-vids/IMG_0479.webp');">
+        <h1>Let's build something<br>extraordinary together</h1>
+        <p>Start your transformation with a free consultation</p>
+        <a href="#contact-form" class="cta-button">Get Started</a>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="section section-dark" id="contact-form">
+        <div class="grid-2">
+            <!-- Contact Info -->
+            <article>
+                <h2 class="heading-medium">Get in touch</h2>
+                <p class="text-large margin-bottom-large">
+                    Ready to transform your space? Fill out the form and we'll get back to you within 24 hours to schedule your free consultation. We're here to bring your vision to life.
+                </p>
+
+                <div class="contact-info-container">
+                    <div class="contact-info-item">
+                        <div class="contact-icon contact-icon-inline">👤</div>
+                        <div>
+                            <h3 class="contact-info-title">Project Manager</h3>
+                            <p class="contact-info-text"><strong>Nia Prinia</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon contact-icon-inline">📧</div>
+                        <div>
+                            <h3 class="contact-info-title">Email</h3>
+                            <p class="contact-info-text"><a href="mailto:Nia@AQRRemodelingInc.com" style="color: var(--luxury-gold);">Nia@AQRRemodelingInc.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon contact-icon-inline">📞</div>
+                        <div>
+                            <h3 class="contact-info-title">Phone</h3>
+                            <p class="contact-info-text-large"><a href="tel:7147512222" style="color: var(--luxury-gold);">714.751.2222</a></p>
+                            <p class="contact-info-text-small">Available 7 days a week, by appointment only</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon contact-icon-inline">📍</div>
+                        <div>
+                            <h3 class="contact-info-title">Office</h3>
+                            <p class="contact-info-text">18952 MacArthur Blvd, Suite 100, Office 115<br>Irvine, CA 92612</p>
+                            <p class="contact-info-text-small">Serving all of Orange County</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expect-box">
+                    <h3 class="expect-title">What to expect</h3>
+                    <ul class="expect-list">
+                        <li>✓ Free initial consultation</li>
+                        <li>✓ Detailed project assessment</li>
+                        <li>✓ Transparent pricing estimate</li>
+                        <li>✓ No obligation or pressure</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Contact Form -->
+            <article>
+                <form class="contact-form" id="contactForm">
+                    <!-- Bot protection via JavaScript validation -->
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="John Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="714.751.2222">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectType">Project Type *</label>
+                        <select id="projectType" name="projectType" required>
+                            <option value="">Select project type</option>
+                            <option value="residential-kitchen">Residential - Kitchen</option>
+                            <option value="residential-bathroom">Residential - Bathroom</option>
+                            <option value="residential-whole-home">Residential - Whole Home</option>
+                            <option value="residential-addition">Residential - Addition</option>
+                            <option value="residential-other">Residential - Other</option>
+                            <option value="commercial-office">Commercial - Office</option>
+                            <option value="commercial-retail">Commercial - Retail</option>
+                            <option value="commercial-restaurant">Commercial - Restaurant</option>
+                            <option value="commercial-other">Commercial - Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Budget Range</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select budget range (optional)</option>
+                            <option value="under-25k">Under $25,000</option>
+                            <option value="25k-50k">$25,000 - $50,000</option>
+                            <option value="50k-100k">$50,000 - $100,000</option>
+                            <option value="100k-200k">$100,000 - $200,000</option>
+                            <option value="over-200k">Over $200,000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline">Desired Timeline</label>
+                        <select id="timeline" name="timeline">
+                            <option value="">Select timeline (optional)</option>
+                            <option value="asap">As soon as possible</option>
+                            <option value="1-3-months">1-3 months</option>
+                            <option value="3-6-months">3-6 months</option>
+                            <option value="6-12-months">6-12 months</option>
+                            <option value="planning">Just planning/exploring</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Project Details *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your project vision, specific requirements, or any questions you have..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Send Message</button>
+
+                    <p class="form-privacy">
+                        We respect your privacy and will never share your information.
+                    </p>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <!-- Map/Service Area Section -->
+    <section class="section section-image-bg" style="background-image: url('images/Work-pics-and-vids/IMG_0481.webp');">
+        <div class="section-header">
+            <h2>Serving Orange County</h2>
+            <p>Proudly serving homeowners and businesses throughout Orange County, CA</p>
+        </div>
+        <div class="map-placeholder">
+            🗺️
+        </div>
+        <div class="service-areas-container">
+            <p class="service-areas-title">Service Areas Include:</p>
+            <p class="service-areas-list">
+                Irvine • Newport Beach • Costa Mesa • Huntington Beach • Anaheim • Santa Ana • Tustin • Orange •
+                Fullerton • Mission Viejo • Laguna Beach • Yorba Linda • And surrounding areas
+            </p>
+        </div>
+    </section>
+
+    <!-- Questions Section -->
+    <section class="section">
+        <div class="grid-2">
+            <article>
+                <h2 class="heading-medium">Questions?</h2>
+                <p class="text-large margin-bottom-large">
+                    Before reaching out, you might find answers to common questions on our FAQ page. We've compiled comprehensive information about our process, pricing, timelines, and more.
+                </p>
+                <a href="faq.html" class="cta-button">View FAQ</a>
+            </article>
+            <div class="info-card">
+                <h3 class="info-card-title">Ready to begin?</h3>
+                <p class="info-card-text">
+                    Whether you have a clear vision or need guidance, we're here to help. Our team will work with you to understand your needs, provide expert recommendations, and create a plan that brings your dream space to life.
+                </p>
+                <ul class="info-card-list">
+                    <li>✓ Free consultation and estimate</li>
+                    <li>✓ Licensed and insured professionals</li>
+                    <li>✓ 20+ years of experience</li>
+                    <li>✓ Quality workmanship guaranteed</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section section-dark">
+        <div class="text-center cta-gradient">
+            <h2>Have questions<br>or ready to get started?</h2>
+            <p class="cta-text">We're here to help bring your vision to life</p>
+            <div class="button-group">
+                <a href="tel:7147512222" class="cta-button">Call Nia: 714.751.2222</a>
+                <a href="mailto:Nia@AQRRemodelingInc.com" class="cta-button cta-button-secondary">Email Nia</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AQ Remodeling</h3>
+                <p>Transforming spaces with quality craftsmanship and exceptional service since 2005.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="commercial.html">Commercial Remodeling</a>
+                <a href="residential.html">Residential Remodeling</a>
+                <a href="trade-services.html">Trade Services</a>
+                <a href="portfolio.html">Portfolio</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="about.html">About Us</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><strong>Nia Prinia, Project Manager</strong></p>
+                <p>📧 <a href="mailto:Nia@AQRRemodelingInc.com" style="color: var(--luxury-gold);">Nia@AQRRemodelingInc.com</a></p>
+                <p>📞 <a href="tel:7147512222" style="color: var(--luxury-gold);">714.751.2222</a></p>
+                <p>📍 18952 MacArthur Blvd, Suite 100, Office 115<br>Irvine, CA 92612</p>
+                <p style="margin-top: 1rem; color: var(--luxury-gold);"><strong>📅 Available 7 days a week, by appointment only in the Irvine Office</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AQ Remodeling. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      // Unified lead intake submission
+      const CLIENT_ID = 'aq-remodeling';
+      
+      document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        
+        const formData = new FormData(form);
+        
+        try {
+          const response = await fetch('/api/lead/intake', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              source: 'contact_form',
+              lead_type: 'inquiry',
+              payload: {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                message: formData.get('message'),
+                projectType: formData.get('projectType'),
+                budget: formData.get('budget'),
+                timeline: formData.get('timeline'),
+                client_id: CLIENT_ID
+              }
+            })
+          });
+          
+          const result = await response.json();
+          if (result.success) {
+            form.innerHTML = '<div style="text-align: center; padding: 40px;"><h3 style="color: #b8860b;">Thank you!</h3><p>We\'ll be in touch within 24 hours.</p></div>';
+          } else {
+            alert('Something went wrong. Please try calling us at 714.751.2222');
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        } catch (error) {
+          console.error('Form error:', error);
+          alert('Network error. Please try calling us at 714.751.2222');
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    </script>
+</body>
+</html>

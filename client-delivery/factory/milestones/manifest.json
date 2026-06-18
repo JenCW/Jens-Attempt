@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "description": "Company operations milestones (branded+flow internal). Folder client-delivery/factory/ is historical name.",
+  "phases": [
+    {
+      "id": "brand-os",
+      "title": "Brand OS \u2014 guided strategy + creative direction",
+      "skill_slot": "client-delivery/factory/workspaces/brand-os",
+      "milestones": [
+        {
+          "id": "cdf.brand.intake",
+          "title": "Intake \u2014 11-topic brief collected",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/brand/intake.json"
+        },
+        {
+          "id": "cdf.brand.strategy-synthesized",
+          "title": "Strategy synthesized from intake + research",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/brand/strategy-draft.json"
+        },
+        {
+          "id": "cdf.brand.strategy-approved",
+          "title": "Brand strategy approved (human gate)",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/strategy-approved.*"
+        },
+        {
+          "id": "cdf.brand.positioning-snapshot",
+          "title": "Positioning snapshot derived from approved strategy",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/positioning-snapshot.*"
+        },
+        {
+          "id": "cdf.brand.directions-generated",
+          "title": "Creative Direction Engine \u2014 3\u20135 internal directions",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/brand/direction-cards.json"
+        },
+        {
+          "id": "cdf.brand.jen-review",
+          "title": "Jen review \u2014 hits/push/kill/combine/notes per direction",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/brand/jen-review.json"
+        },
+        {
+          "id": "cdf.brand.client-presentation",
+          "title": "Client presentation \u2014 narrowed \u22643 with Jen's recommendation",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/brand/client-presentation.json"
+        },
+        {
+          "id": "cdf.brand.direction-locked",
+          "title": "Direction locked (human gate \u2014 client selects)",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/direction-locked.json"
+        },
+        {
+          "id": "cdf.brand.voice-personality",
+          "title": "Voice + personality spec derived from locked direction",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/voice-personality.*"
+        },
+        {
+          "id": "cdf.brand.color-system",
+          "title": "Color system + usage rules derived from locked direction",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/color-system.*"
+        },
+        {
+          "id": "cdf.brand.typography",
+          "title": "Typography stack + licensing notes derived from locked direction",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/typography.*"
+        },
+        {
+          "id": "cdf.brand.imagery-direction",
+          "title": "Imagery / photography direction derived from locked direction",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/imagery-direction.*"
+        },
+        {
+          "id": "cdf.brand.logo-delivered",
+          "title": "Logo deliverables (brief \u2192 render \u2192 delivered)",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/logo-delivered.*"
+        },
+        {
+          "id": "cdf.brand.guidelines-v1",
+          "title": "Brand guidelines v1 (compiles derived artifacts)",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/guidelines-v1.*"
+        },
+        {
+          "id": "cdf.brand.quality-gate-passed",
+          "title": "Quality gate \u2014 3 deterministic + 5 human-gated checks",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/brand/quality-gate.json"
+        },
+        {
+          "id": "cdf.brand.sign-off",
+          "title": "Formal brand sign-off before handoff (human gate)",
+          "hardening": "active",
+          "artifact_kind": "flexible",
+          "outputs": "clients/{client_id}/brand/sign-off.*"
+        },
+        {
+          "id": "cdf.brand.asset-package",
+          "title": "Brand asset package export (optional)",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "optional": true,
+          "outputs": "clients/{client_id}/brand/asset-package.*"
+        },
+        {
+          "id": "cdf.brand.handoff-to-design-production",
+          "title": "Handoff to Design Production (one locked direction)",
+          "hardening": "active",
+          "artifact_kind": "runner",
+          "outputs": "clients/{client_id}/07_delivery/brand-os-handoff.json"
+        }
+      ],
+      "zone": "brand-zone"
+    },
+    {
+      "id": "crm",
+      "title": "CRM & lead capture",
+      "skill_slot": "client-delivery/factory/workspaces/crm",
+      "milestones": [
+        {
+          "id": "cdf.crm.airtable-field-map",
+          "title": "Airtable field map + dual-write alignment",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/crm/airtable-field-map.md"
+        },
+        {
+          "id": "cdf.crm.form-spec",
+          "title": "Form spec \u2014 fields, consent, thank-you path",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/crm/form-spec.md"
+        },
+        {
+          "id": "cdf.crm.go-live",
+          "title": "CRM capture go-live on production site",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/crm/go-live.md"
+        },
+        {
+          "id": "cdf.crm.qualification-rubric",
+          "title": "Qualification rubric aligned to profile",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/crm/qualification-rubric.md"
+        },
+        {
+          "id": "cdf.crm.routing-rules",
+          "title": "Routing rules \u2014 owner, notifications, SLA",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/crm/routing-rules.md"
+        },
+        {
+          "id": "cdf.crm.test-leads",
+          "title": "Test leads pass \u2014 end-to-end verification",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/crm/test-leads.md"
+        }
+      ],
+      "zone": "systems-zone"
+    },
+    {
+      "id": "design-production",
+      "title": "Design production",
+      "skill_slot": "client-delivery/factory/workspaces/design-production",
+      "milestones": [
+        {
+          "id": "cdf.design.asset-plan-approved",
+          "title": "Asset plan approved \u2014 list, specs, formats, quantities",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/design-production/asset-plan-approved.md"
+        },
+        {
+          "id": "cdf.design.variant-batch-generated",
+          "title": "Variant batch generated \u2014 3\u20136 distinct directions rendered",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/design-production/variant-batch-generated.md"
+        },
+        {
+          "id": "cdf.design.creative-review-loop",
+          "title": "Creative review loop \u2014 iterative generation + refinement, may repeat",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/design-production/creative-review-loop.md"
+        },
+        {
+          "id": "cdf.design.direction-locked",
+          "title": "Direction locked \u2014 human (Jen) selects winning direction (no auto-advance)",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/design-production/direction-locked.md"
+        },
+        {
+          "id": "cdf.design.revisions-complete",
+          "title": "Revision cycles closed \u2014 every asset matches locked direction + Brand OS",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/design-production/revisions-complete.md"
+        },
+        {
+          "id": "cdf.design.final-assets-exported",
+          "title": "Final assets exported in required formats \u2014 breadcrumb recorded",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/design-production/final-assets-exported.md"
+        }
+      ],
+      "zone": "brand-zone"
+    },
+    {
+      "id": "elevate-optional",
+      "title": "Elevate / optional packages",
+      "skill_slot": "client-delivery/factory/workspaces/elevate-optional",
+      "milestones": [
+        {
+          "id": "cdf.opt.ai-receptionist",
+          "title": "Optional \u2014 AI phone / chat receptionist",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/elevate-optional/ai-receptionist.md"
+        },
+        {
+          "id": "cdf.opt.brand-templates",
+          "title": "Optional \u2014 brand templates pack",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/elevate-optional/brand-templates.md"
+        },
+        {
+          "id": "cdf.opt.landing-lead-magnet",
+          "title": "Optional \u2014 landing pages / lead magnets",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/elevate-optional/landing-lead-magnet.md"
+        },
+        {
+          "id": "cdf.opt.social-marketing",
+          "title": "Optional \u2014 social media marketing package",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/elevate-optional/social-marketing.md"
+        }
+      ],
+      "zone": null
+    },
+    {
+      "id": "email-marketing",
+      "title": "Email marketing",
+      "skill_slot": "client-delivery/factory/workspaces/email-marketing",
+      "milestones": [
+        {
+          "id": "cdf.email.content-calendar",
+          "title": "Quarter content calendar (broadcasts)",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/email-marketing/content-calendar.md"
+        },
+        {
+          "id": "cdf.email.esp-connected",
+          "title": "ESP connected + compliance (unsubscribe, address)",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/email-marketing/esp-connected.md"
+        },
+        {
+          "id": "cdf.email.segmentation",
+          "title": "Segmentation rules tied to CRM",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/email-marketing/segmentation.md"
+        },
+        {
+          "id": "cdf.email.welcome-sequence",
+          "title": "Welcome / onboarding sequence spec",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/email-marketing/welcome-sequence.md"
+        }
+      ],
+      "zone": "systems-zone"
+    },
+    {
+      "id": "nurture",
+      "title": "Client nurture program",
+      "skill_slot": "client-delivery/factory/workspaces/nurture",
+      "milestones": [
+        {
+          "id": "cdf.nurture.automation-wired",
+          "title": "n8n / MCP wiring verified",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/nurture/automation-wired.md"
+        },
+        {
+          "id": "cdf.nurture.content-slots",
+          "title": "Content slots + brand voice checks",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/nurture/content-slots.md"
+        },
+        {
+          "id": "cdf.nurture.program-graph",
+          "title": "Program graph \u2014 stages and goals",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/nurture/program-graph.md"
+        },
+        {
+          "id": "cdf.nurture.triggers",
+          "title": "Triggers \u2014 entry/exit, CRM hooks",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/nurture/triggers.md"
+        }
+      ],
+      "zone": "systems-zone"
+    },
+    {
+      "id": "onboarding",
+      "title": "Onboarding",
+      "skill_slot": "client-delivery/factory/workspaces/onboarding",
+      "milestones": [
+        {
+          "id": "cdf.onboarding.access-asset-inventory",
+          "title": "Access & asset inventory \u2014 DNS, analytics, brand files, logins",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/access-asset-inventory.md"
+        },
+        {
+          "id": "cdf.onboarding.automation-rails",
+          "title": "Automation rails \u2014 MCP/n8n/env verified for this client (no secrets in repo)",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/automation-rails.md"
+        },
+        {
+          "id": "cdf.onboarding.client-profile-foundation",
+          "title": "Client profile + Airtable IDs in clients/{client_id}/",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/client-profile-foundation.md"
+        },
+        {
+          "id": "cdf.onboarding.commercial-lock",
+          "title": "Commercial lock \u2014 SOW, boundaries, signatures on file",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/commercial-lock.md"
+        },
+        {
+          "id": "cdf.onboarding.handoff-research",
+          "title": "Handoff \u2014 agreed research scope string + client_id for factory",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/handoff-research.md"
+        },
+        {
+          "id": "cdf.onboarding.kickoff-complete",
+          "title": "Kickoff held \u2014 calendar, agenda, outcomes captured",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/kickoff-complete.md"
+        },
+        {
+          "id": "cdf.onboarding.research-questionnaire",
+          "title": "Research questionnaire \u2014 builder's story, differentiator inputs, ideal client captured",
+          "hardening": "planned",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/research-questionnaire.md"
+        },
+        {
+          "id": "cdf.onboarding.sku-tracks-recorded",
+          "title": "SKU / tracks purchased recorded in profile + directive alignment",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/sku-tracks-recorded.md"
+        },
+        {
+          "id": "cdf.onboarding.stakeholder-map",
+          "title": "Stakeholder map \u2014 decision makers, comms channel, approval path",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/onboarding/stakeholder-map.md"
+        }
+      ],
+      "zone": "onboarding zone"
+    },
+    {
+      "id": "portal",
+      "title": "Client portal",
+      "skill_slot": "client-delivery/factory/workspaces/portal",
+      "milestones": [
+        {
+          "id": "cdf.portal.auth-model",
+          "title": "Auth model + roles",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/portal/auth-model.md"
+        },
+        {
+          "id": "cdf.portal.copy-blocks",
+          "title": "Copy blocks + approvals flow",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/portal/copy-blocks.md"
+        },
+        {
+          "id": "cdf.portal.hub-handoff",
+          "title": "Handoff to hub / implementation repo",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/portal/hub-handoff.md"
+        },
+        {
+          "id": "cdf.portal.ia-spec",
+          "title": "Portal IA + page list",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/portal/ia-spec.md"
+        }
+      ],
+      "zone": null
+    },
+    {
+      "id": "reporting",
+      "title": "KPI reporting",
+      "skill_slot": "client-delivery/factory/workspaces/reporting",
+      "milestones": [
+        {
+          "id": "cdf.reporting.kpi-definition",
+          "title": "KPI definitions agreed (per SKU)",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/reporting/kpi-definition.md"
+        },
+        {
+          "id": "cdf.reporting.schedule-live",
+          "title": "Scheduled report live (manual or n8n)",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/reporting/schedule-live.md"
+        },
+        {
+          "id": "cdf.reporting.source-map",
+          "title": "Data source map \u2014 Airtable, site, ads",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/reporting/source-map.md"
+        },
+        {
+          "id": "cdf.reporting.template",
+          "title": "Report template + period cadence",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/reporting/template.md"
+        }
+      ],
+      "zone": "status-zone"
+    },
+    {
+      "id": "research",
+      "title": "Differentiation research",
+      "skill_slot": "business-os/sales/research",
+      "milestones": [
+        {
+          "id": "cdf.research.differentiation-synthesis",
+          "title": "Differentiation synthesis \u2014 single narrative from initiation + ICP",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/research/differentiation-synthesis.md"
+        },
+        {
+          "id": "cdf.research.icp-locked",
+          "title": "ICP segment locked for builder niche",
+          "hardening": "stub",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/research/icp-locked.md",
+          "workspace_id": "factory.research.icp"
+        },
+        {
+          "id": "cdf.research.initiation-bundle",
+          "title": "Initiation bundle run (marketing \u2192 niche \u2192 competitive)",
+          "hardening": "stub",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/research/initiation-bundle.md",
+          "workspace_id": "factory.research.initiation"
+        },
+        {
+          "id": "cdf.research.stakeholder-readout",
+          "title": "Stakeholder readout \u2014 approval or revision loop closed",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/clients/{client_id}/research/stakeholder-readout.md"
+        },
+        {
+          "id": "cdf.research.target-list-v1",
+          "title": "Target list v1 generated / refined",
+          "hardening": "stub",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/research/target-list-v1.md",
+          "workspace_id": "factory.target-list"
+        },
+        {
+          "id": "cdf.research.umbrella-rollup",
+          "title": "Optional umbrella research.json rollup",
+          "hardening": "stub",
+          "artifact_kind": "machine_json",
+          "outputs": "hub/outputs/company/clients/{client_id}/research/umbrella-rollup.md",
+          "workspace_id": "factory.research.umbrella"
+        }
+      ],
+      "zone": "research-zone"
+    },
+    {
+      "id": "fieldflow",
+      "title": "Field Flow",
+      "skill_slot": "client-delivery/factory/workspaces/fieldflow",
+      "milestones": [
+        {
+          "id": "cdf.fieldflow.basic-spec",
+          "title": "Basic package \u2014 instrumentation spec",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/fieldflow/basic-spec.md"
+        },
+        {
+          "id": "cdf.fieldflow.dashboard-handoff",
+          "title": "Dashboard / readout handoff",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/fieldflow/dashboard-handoff.md"
+        },
+        {
+          "id": "cdf.fieldflow.elevate",
+          "title": "Elevate add-ons \u2014 depth agreed vs Basic",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/fieldflow/elevate.md"
+        },
+        {
+          "id": "cdf.fieldflow.events-schema",
+          "title": "Event schema + naming convention",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/fieldflow/events-schema.md"
+        }
+      ],
+      "zone": "systems-zone"
+    },
+    {
+      "id": "website",
+      "title": "Website",
+      "skill_slot": "client-delivery/factory/workspaces/website",
+      "milestones": [
+        {
+          "id": "cdf.web.build-implementation",
+          "title": "Build implementation milestone",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/build-implementation.md"
+        },
+        {
+          "id": "cdf.web.cms-wiring",
+          "title": "CMS / content wiring + editor training draft",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/cms-wiring.md"
+        },
+        {
+          "id": "cdf.web.copy-deck",
+          "title": "Copy deck + SEO targets per page",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/copy-deck.md"
+        },
+        {
+          "id": "cdf.web.design-guide",
+          "title": "Website design guide tied to brand",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/design-guide.md"
+        },
+        {
+          "id": "cdf.web.dev-environment",
+          "title": "Dev environment + repo/branch strategy",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/dev-environment.md"
+        },
+        {
+          "id": "cdf.web.launch-checklist",
+          "title": "Launch checklist \u2014 DNS, SSL, redirects, analytics",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/launch-checklist.md"
+        },
+        {
+          "id": "cdf.web.post-launch-48h",
+          "title": "Post-launch 48h monitoring + hotfix window",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/post-launch-48h.md"
+        },
+        {
+          "id": "cdf.web.qa-a11y-perf",
+          "title": "QA \u2014 accessibility + performance + forms",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/qa-a11y-perf.md"
+        },
+        {
+          "id": "cdf.web.sitemap-ia",
+          "title": "Sitemap + information architecture",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/sitemap-ia.md"
+        },
+        {
+          "id": "cdf.web.training-handoff",
+          "title": "Client training + handoff recording / doc",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/training-handoff.md"
+        },
+        {
+          "id": "cdf.web.wireframes-layout",
+          "title": "Layout / wireframes approved",
+          "hardening": "planned",
+          "artifact_kind": "flexible",
+          "outputs": "hub/outputs/company/website/wireframes-layout.md"
+        }
+      ],
+      "zone": "web-zone"
+    }
+  ]
+}

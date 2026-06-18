@@ -1,0 +1,84 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Builds
+dist/
+build/
+.next/
+out/
+.turbo/
+.cache/
+
+# Python bytecode (regenerated locally; never commit)
+__pycache__/
+*.pyc
+
+# Environment + secrets
+.env
+.env.local
+.env.*.local
+.env.bak.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.code-search
+*.swp
+*~
+
+# Session-local artifacts
+.bf-hooks-off
+.session-topic.txt
+# Cursor continual-learning: local agent memory (not repo documentation; see CLAUDE.md)
+AGENTS.md
+# Hook runtime state (precommit markers, task-completion turns, etc. — see .claude/rules/10-precommit-quality-gate.md)
+.claude/hook-state/
+.cursor/hooks/state/
+.session-pivots.json
+.session-path.json
+.session-approval.json
+.session/
+triage-log.md
+
+# Claude Code scheduler artifact
+.claude/scheduled_tasks.lock
+
+# Claude Code agent scratch (per-task worktrees + AI prompt snapshots)
+.claude/worktrees/
+.claude/agents/
+.snapshots/
+
+# Reference downloads (kept on disk only — don't ship to GitHub)
+docs/Reference Files from Video Transcripts/ruflo-main.zip
+docs/Reference Files from Video Transcripts/*.zip
+docs/Reference Files from Video Transcripts/*.vsix
+
+# Logs
+*.log
+logs/
+
+# Temp / scratch
+tmp/
+.tmp/
+*.bak
+docs/Untitled
+
+# Local Netlify folder
+.netlify
+
+# Playwright MCP browser-automation logs (regenerated every run, never read after)
+.playwright-mcp/
+
+# Superpowers brainstorming session mockups (local-only, regenerated per session)
+.superpowers/
+
+# Graphify knowledge-graph output (generated artifacts, regenerated per run)
+graphify-out/

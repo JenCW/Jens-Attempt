@@ -1,0 +1,89 @@
+{
+  "agent": "operations",
+  "updatedAt": "2026-05-18T20:03:50.431Z",
+  "ok": false,
+  "summary": {
+    "systems": {
+      "MCP Server": "live",
+      "n8n": "live",
+      "Hub API": "down",
+      "Airtable": "live",
+      "AI Receptionist": "down"
+    },
+    "renderServices": {
+      "brandedflow-hub-engine": {
+        "status": "live",
+        "id": "srv-d6ge2h1aae7s73bab7q0"
+      },
+      "n8n-automation": {
+        "status": "live",
+        "id": "srv-d6akmkpr0fns73f8pbbg"
+      },
+      "client-portal-api": {
+        "status": "live",
+        "id": "srv-d6kd18vkijhs73ffokk0"
+      },
+      "brandedflow-MCP": {
+        "status": "live",
+        "id": "srv-d5n7c4dactks73cajt10"
+      },
+      "bf-Signal": {
+        "status": "live",
+        "id": "srv-d6kcm72li9vc73f4l910"
+      }
+    },
+    "n8nHealth": {
+      "ok": false,
+      "successRate": 60,
+      "failedCount": 20,
+      "recentErrors": [
+        {
+          "workflow": "6W71wYuOConG5546",
+          "error": "Unknown"
+        },
+        {
+          "workflow": "pHEK5VIqDjsYsXhG",
+          "error": "Unknown"
+        },
+        {
+          "workflow": "Ij7coPtMd4nDq6I6",
+          "error": "Unknown"
+        }
+      ]
+    },
+    "retellStatus": {
+      "live": false,
+      "error": "404"
+    },
+    "airtableOk": true,
+    "issues": [
+      {
+        "service": "Hub API",
+        "issue": "Down",
+        "severity": "error"
+      },
+      {
+        "service": "n8n",
+        "issue": "20 failed workflows",
+        "severity": "warn"
+      }
+    ],
+    "autoRestarted": [],
+    "liveCount": 3,
+    "totalCount": 5
+  },
+  "signal": "2 issues: Hub API, n8n",
+  "severity": "error",
+  "doThisToday": [
+    {
+      "severity": "error",
+      "text": "Hub API is down — check Render immediately",
+      "dept": "Operations"
+    },
+    {
+      "severity": "warn",
+      "text": "20 n8n workflows failed — review automation logs",
+      "dept": "Operations"
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+/* ══════════════════════════════════════════════════════════════
+   branded+Flow — Design System Bundle
+   Colors, Type, Spacing, Motion (v3 dark editorial)
+
+   This file is the bundle copy of the canonical token set that
+   ships in the brandedflow monorepo at:
+     foundation/brand/tokens.css
+
+   Display: Poppins. Body: Poppins. Mono: JetBrains Mono.
+   Palette:         dark editorial surface + teal accent.
+
+   If a value here disagrees with the live marketing site
+   (5-build/websites/brandedflow/), the live site wins and this
+   file gets re-synced from foundation/brand/tokens.css.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Open-source fonts: Poppins for display/wordmark, Poppins for body, JetBrains Mono for labels. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ── FONTS — tall editorial display + readable body ─────────── */
+  --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-accent: var(--font-display);
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── COLORS — dark editorial surface ────────────────────────── */
+  --bg-primary:  #141414;
+  --bg-elevated: #1C1C1A;
+  --bg-soft:     #242422;
+  --bg-deep:     #0E0E0E;
+  --footer-bg:   #0A0A0A;
+
+  /* ── TEXT ───────────────────────────────────────────────────── */
+  --fg1: rgba(255,255,255,.98);
+  --fg2: rgba(255,255,255,.82);
+  --fg3: rgba(255,255,255,.60);
+  --fg4: rgba(255,255,255,.40);
+  --text-primary:   var(--fg1);
+  --text-secondary: var(--fg2);
+  --text-muted:     var(--fg3);
+  --text-faint:     var(--fg4);
+
+  /* ── ACCENT — teal ──────────────────────────────────────────── */
+  --accent:        #21B9B2;
+  --accent-hover:  #1CA19E;
+  --accent-bright: #2BE9D9;
+  --accent-light:  #80F2E8;
+  --accent-deep:   #094856;
+  --accent-muted:  rgba(43,233,217,.6);
+  --accent-border: rgba(43,233,217,.4);
+  --accent-subtle: rgba(43,233,217,.12);
+  --accent-glow:   rgba(43,233,217,.32);
+  --accent-gradient:        linear-gradient(315deg,#094856 0%,#147D81 22%,#2BE9D9 50%,#20B4AE 78%,#094856 100%); /* @kind color */
+  --accent-gradient-hover:  linear-gradient(315deg,#073A45 0%,#116B6F 22%,#25CDBF 50%,#1B9E98 78%,#073A45 100%); /* @kind color */
+
+  /* ── GRADIENT STOPS — explicitly documented for color specs ───── */
+  --grad-deep-a: #094856;
+  --grad-mid-a:  #147D81;
+  --grad-bright: #2BE9D9;
+  --grad-mid-b:  #20B4AE;
+  --grad-deep-b: #094856;
+  --grad-hover-deep-a: #073A45;
+  --grad-hover-mid-a:  #116B6F;
+  --grad-hover-bright: #25CDBF;
+  --grad-hover-mid-b:  #1B9E98;
+  --grad-hover-deep-b: #073A45;
+
+  /* ── VISUAL LANGUAGE — icons, image treatment, wireframes ─────── */
+  --icon-stroke: 2.25px;
+  --icon-size-sm: 24px;
+  --icon-size-md: 40px;
+  --icon-size-lg: 64px;
+  --image-radius: 6px;
+  --image-border: rgba(255,255,255,.14);
+  --image-filter: saturate(.82) contrast(1.08) brightness(.88); /* @kind other */
+  --image-overlay: linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,.58) 100%); /* @kind color */
+
+  /* ── BORDERS ────────────────────────────────────────────────── */
+  --border:        rgba(255,255,255,.10);
+  --border-strong: rgba(255,255,255,.18);
+
+  /* ── TYPE SCALE ─────────────────────────────────────────────── */
+  --text-display: clamp(72px, 9vw, 132px);
+  --text-h1: clamp(56px, 7vw, 104px);
+  --text-h2: clamp(40px, 5vw, 70px);
+  --text-h3: clamp(30px, 3vw, 44px);
+  --text-h4: clamp(23px, 2vw, 30px);
+  --text-body: clamp(18px, 1.35vw, 21px);
+  --text-pull:    clamp(30px, 2.8vw, 42px);
+  --text-small: clamp(15px, 1vw, 17px);
+  --text-label:   clamp(13px, 1vw, 15px);
+
+  /* ── TRACKING ───────────────────────────────────────────────── */
+  --tracking-display: -0.06em;
+  --tracking-tightest:-0.055em;
+  --tracking-tighter: -0.045em;
+  --tracking-tight:   -0.03em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-pill:    0.18em;
+  --tracking-mono:    0.14em;
+
+  /* ── SPACING ────────────────────────────────────────────────── */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+  --space-12:48px;--space-14:56px;--space-16:64px;--space-20:80px;
+  --space-24:96px;--space-30:120px;--space-40:160px;
+
+  /* ── SECTION RHYTHM ─────────────────────────────────────────── */
+  --section-lg:        clamp(96px, 12vw, 180px); /* @kind spacing */
+  --section-md:        clamp(72px, 8vw, 120px); /* @kind spacing */
+  --section-sm:        clamp(48px, 5vw, 80px); /* @kind spacing */
+  --section-padding-x: clamp(32px, 6vw, 80px); /* @kind spacing */
+  --section-gap:       clamp(64px, 10vw, 140px); /* @kind spacing */
+
+  /* ── LAYOUT ─────────────────────────────────────────────────── */
+  --content-max:1100px;
+  --content-wide:1320px;
+  --content-narrow:720px;
+  --grid-gap:clamp(32px,4vw,64px); /* @kind spacing */
+
+  /* ── RADIUS ─────────────────────────────────────────────────── */
+  --radius-sm:2px;
+  --radius-md:6px;
+  --radius-lg:12px;
+  --radius-pill:999px;
+
+  /* ── SHADOWS ────────────────────────────────────────────────── */
+  --shadow-subtle:0 2px 12px rgba(0,0,0,.04);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,.08);
+  --shadow-card:  0 20px 48px rgba(0,0,0,.40);
+
+  /* ── MOTION ─────────────────────────────────────────────────── */
+  --ease-primary:cubic-bezier(0.16,1,0.3,1); /* @kind other */
+  --ease-reveal: cubic-bezier(0.25,0.46,0.45,0.94); /* @kind other */
+  --ease-brand:  cubic-bezier(0.22,1,0.36,1); /* @kind other */
+  --dur-micro:200ms; /* @kind other */
+  --dur-short:350ms; /* @kind other */
+  --dur-medium:700ms; /* @kind other */
+  --dur-long:1200ms; /* @kind other */
+
+  /* ── LEGACY ALIASES ─────────────────────────────────────────────
+     Keep older section/UI CSS modules working under the new system.
+     Maps retired v1/v2 token names → current v3 tokens.            */
+  --cream:             var(--bg-elevated);
+  --cream-on-dark:     var(--fg1);
+  --cream-on-dark-muted: var(--fg2);
+  --dark:              var(--bg-primary);
+  --light:             var(--border);
+  --mid:               var(--text-muted);
+  --white:             var(--bg-elevated);
+  --gold:              var(--accent);
+  --gold-hover:        var(--accent-hover);
+  --font-editorial:    var(--font-display);
+  --font-inter:        var(--font-sans);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SEMANTIC TYPE ROLES — v3 weight rule
+   All headings cap at weight 400. Body weight 300. No italic.
+   Emphasis = flat teal (accent-bright), no weight bump.
+   ══════════════════════════════════════════════════════════════ */
+
+html, body {
+  background: var(--bg-primary);
+  color: var(--fg1);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.t-display, h1.display{
+  font-family:var(--font-display);font-size:var(--text-display);
+  font-weight:300;line-height:.98;letter-spacing:var(--tracking-display);
+  color:var(--text-primary);
+}
+
+.t-h1, h1{
+  font-family:var(--font-display);font-size:var(--text-h1);
+  font-weight:300;line-height:1.02;letter-spacing:var(--tracking-tighter);
+  color:var(--text-primary);
+}
+
+.t-h2, h2{
+  font-family:var(--font-display);font-size:var(--text-h2);
+  font-weight:300;line-height:1.04;letter-spacing:var(--tracking-tighter);
+  color:var(--text-primary);
+}
+
+.t-h3, h3{
+  font-family:var(--font-display);font-size:var(--text-h3);
+  font-weight:400;line-height:1.08;letter-spacing:var(--tracking-tight);
+  color:var(--text-primary);
+}
+
+.t-h4, h4{
+  font-family:var(--font-display);font-size:var(--text-h4);
+  font-weight:400;line-height:1.16;letter-spacing:-.02em;color:var(--text-primary);
+}
+
+.t-body, p, .p{
+  font-family:var(--font-sans);font-size:var(--text-body);
+  font-weight:300;line-height:1.75;color:var(--text-secondary);
+  letter-spacing:-.005em;
+}
+
+.t-pull{
+  font-family:var(--font-display);font-size:var(--text-pull);
+  font-weight:400;line-height:1.32;color:var(--text-primary);
+  letter-spacing:-.015em;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   EMPHASIS — flat teal. NEVER italic. NEVER weight bump on words.
+   Single-glyph gradient is reserved for the `+` in branded+flow.
+   ══════════════════════════════════════════════════════════════ */
+.t-em, em{
+  font-style:normal;
+  color:var(--accent-bright);
+  font-weight:inherit;
+}
+
+.t-plus{
+  display:inline-block;
+  background:var(--accent-gradient);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  font-weight:400;
+}
+
+/* Eyebrow — readable mono, never bitmap/pixel */
+.t-eyebrow, .eyebrow{
+  font-family:var(--font-mono);font-size:13px;font-weight:500;
+  letter-spacing:.14em;text-transform:none;
+  color:var(--accent-bright);display:inline-flex;align-items:center;gap:16px;
+}
+.t-eyebrow::before, .eyebrow::before{
+  content:'';display:inline-block;width:32px;height:1px;background:var(--accent);flex-shrink:0;
+}
+
+.t-label{
+  font-family:var(--font-mono);font-size:11px;
+  letter-spacing:var(--tracking-mono);text-transform:none;color:var(--text-muted);
+}
+
+.t-mono{font-family:var(--font-mono);letter-spacing:.08em}
+
+code, .t-code{
+  font-family:var(--font-mono);font-size:.85em;color:var(--accent);
+  background:var(--accent-subtle);padding:2px 6px;border-radius:var(--radius-sm);
+}
+
+
+/* ── WORDMARK LOCKUP ───────────────────────────────────────────
+   Logo lockup: proper-case, tight, no spaces.
+   Branded = thinner/smaller. + = cyan/tucked. Flow = thicker/larger.
+   Use: <span class="bf-wordmark"><span class="bf-branded">branded</span><span class="bf-plus">+</span><span class="bf-flow">Flow</span></span>
+*/
+.bf-wordmark{
+  font-family:var(--font-display);
+  display:inline-flex;align-items:baseline;gap:0;
+  line-height:.78;white-space:nowrap;text-transform:none;
+  letter-spacing:-.115em;color:inherit;
+  font-variant-ligatures:normal;
+}
+.bf-wordmark .bf-branded{font-weight:400;font-size:.94em;letter-spacing:-.12em;color:inherit;}
+.bf-wordmark .bf-plus{color:var(--accent-bright);font-weight:500;font-size:.82em;margin:0 -.105em;transform:translateY(-.045em);position:relative;z-index:1;}
+.bf-wordmark .bf-flow{font-weight:700;font-size:1.08em;letter-spacing:-.105em;color:inherit;}
+
+
+/* ══════════════════════════════════════════════════════════════
+   WORDMARK — corrected none lockup
+   Use: <span class="bf-wordmark"><span class="bf-branded">branded</span><span class="bf-plus">+</span><span class="bf-flow">Flow</span></span>
+   Branded = lighter/slightly smaller. + = cyan/tucked. Flow = thicker/larger.
+   No spaces between the word, plus, and word.
+   ══════════════════════════════════════════════════════════════ */
+.bf-wordmark,
+.wordmark,
+.logo {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  display:inline-flex;
+  align-items:baseline;
+  white-space:nowrap;
+  line-height:1;
+  letter-spacing:-.06em;
+  font-kerning:normal;
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.bf-branded,.wordmark .branded,.logo .branded{
+  font-weight:300;
+  font-size:.96em;
+  letter-spacing:-.065em;
+  margin-right:-.085em;
+}
+.bf-plus,.wordmark .plus,.logo .plus{
+  color:var(--accent-bright,#2BE9D9);
+  font-weight:500;
+  font-size:.92em;
+  letter-spacing:-.08em;
+  margin-left:-.03em;
+  margin-right:-.055em;
+  transform:translateY(-.015em);
+}
+.bf-flow,.wordmark .flow,.logo .flow{
+  font-weight:700;
+  font-size:1.075em;
+  letter-spacing:-.07em;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   FINAL WORDMARK CORRECTION — Poppins, branded+Flow
+   Logo text is branded+Flow: lowercase b, capital F.
+   Spacing is tightened by one-third of the prior adjustment:
+   current - ((current - previous_round) / 3).
+   Plus stays off the d; Flow drops one weight step; F is optically raised to match l height.
+   ═══════════════════════════════════════════════════════ */
+.bf-wordmark,
+.wordmark,
+.logo,
+.brand {
+  font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+  display:inline-flex;
+  align-items:baseline;
+  gap:0;
+  white-space:nowrap;
+  line-height:1;
+  letter-spacing:-.0516em!important;
+  text-transform:none!important;
+  font-kerning:normal;
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.bf-branded,
+.wordmark .branded,
+.logo .branded,
+.brand .brand-small {
+  font-weight:300!important;
+  font-size:.965em!important;
+  letter-spacing:-.0564em!important;
+  margin-right:-.058em!important;
+  color:inherit;
+}
+.bf-plus,
+.wordmark .plus,
+.logo .plus,
+.brand .plus {
+  color:var(--accent-bright,#2BE9D9)!important;
+  font-weight:500!important;
+  font-size:.90em!important;
+  letter-spacing:-.048em!important;
+  margin-left:-.046em!important;
+  margin-right:-.058em!important;
+  transform:translateY(-.01em)!important;
+  position:relative;
+  z-index:1;
+}
+.bf-flow,
+.wordmark .flow,
+.logo .flow,
+.brand em,
+.brand .flow {
+  font-style:normal!important;
+  font-weight:600!important;
+  font-size:1.06em!important;
+  letter-spacing:-.0636em!important;
+  color:inherit;
+}
+.bf-flow::first-letter,
+.wordmark .flow::first-letter,
+.logo .flow::first-letter,
+.brand em::first-letter,
+.brand .flow::first-letter {
+  font-size:1em;
+  line-height:inherit;
+}
+
+/* Header/button correction — ghost/outline treatment matches component button surface. */
+.nav-cta,
+.nav .cta,
+.btn-ghost,
+.btn.outline,
+.btn.ghost {
+  background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.045))!important;
+  border-color:rgba(255,255,255,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.nav-cta:hover,
+.nav .cta:hover,
+.btn-ghost:hover,
+.btn.outline:hover,
+.btn.ghost:hover {
+  background:linear-gradient(180deg,rgba(43,233,217,.20),rgba(255,255,255,.07))!important;
+  border-color:var(--accent-bright,#2BE9D9)!important;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   FINAL BUTTON SYNC — copied from approved component-buttons
+   Applies the approved button rendering to header CTAs and card CTAs.
+   Does not change the approved brand logo lockup.
+   ═══════════════════════════════════════════════════════ */
+.btn,
+.nav-cta,
+.cta{
+  
+  
+  
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.7em;
+  font-family:var(--font-sans);
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:-.01em;
+  padding:16px 32px;
+  border-radius:999px;
+  text-decoration:none;
+  cursor:pointer;
+  white-space:nowrap;
+  transform:translateY(var(--y));
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1),background-position .6s cubic-bezier(.16,1,.3,1),filter .3s ease,color .2s ease,border-color .2s ease,background .2s ease;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:geometricPrecision;
+}
+.btn svg,.cta svg,.nav-cta svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg,.cta:hover svg,.nav-cta:hover svg{transform:translateX(4px)}
+.btn:active,.cta:active,.nav-cta:active{transition-duration:.08s}
+
+.btn.primary,
+.cta{
+  color:#E8FFFC;
+  border:0;
+  background:linear-gradient(105deg,#052B33 0%,#094856 14%,#147D81 30%,#2BE9D9 50%,#20B4AE 70%,#094856 86%,#052B33 100%);
+  background-size:220% 100%;
+  background-position:var(--pos);
+  box-shadow:inset 0 1px 0 0 rgba(255,255,255,.45),inset 1px 0 0 0 rgba(128,242,232,.25),inset -1px 0 0 0 rgba(9,72,86,.4),inset 0 -1px 0 0 rgba(5,43,51,.7),0 var(--sy) 0 0 rgba(20,125,129,.55),0 calc(var(--sy) + 2px) 0 0 rgba(20,125,129,.22);
+}
+.btn.primary:hover,
+.cta:hover{
+  
+  
+  
+  color:#E8FFFC;
+  background-position:100% 50%;
+  box-shadow:inset 0 1px 0 0 rgba(255,255,255,.45),inset 1px 0 0 0 rgba(128,242,232,.25),inset -1px 0 0 0 rgba(9,72,86,.4),inset 0 -1px 0 0 rgba(5,43,51,.7),0 9px 0 0 rgba(20,125,129,.55),0 11px 0 0 rgba(20,125,129,.22)!important;
+}
+
+.btn.ghost,
+.nav-cta{
+  color:var(--fg1);
+  background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+  border:1.25px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 0 rgba(255,255,255,.08),0 14px 28px rgba(0,0,0,.18);
+  backdrop-filter:saturate(120%);
+}
+.btn.ghost:hover,
+.nav-cta:hover{
+  
+  color:#E8FFFC;
+  border-color:rgba(43,233,217,.55);
+  background:linear-gradient(105deg,#073A45 0%,#116B6F 30%,#25CDBF 58%,#1B9E98 100%);
+  background-size:180% 100%;
+  background-position:100% 50%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 0 rgba(20,125,129,.42),0 18px 34px rgba(0,0,0,.22)!important;
+}
+
+.btn.outline{
+  color:var(--accent-bright);
+  background:linear-gradient(180deg,rgba(43,233,217,.12),rgba(43,233,217,.045));
+  border:1.25px solid rgba(43,233,217,.58);
+  box-shadow:inset 0 1px 0 rgba(128,242,232,.22),0 5px 0 rgba(43,233,217,.18),0 14px 28px rgba(0,0,0,.16);
+}
+.btn.outline:hover{
+  
+  color:#E8FFFC;
+  border-color:rgba(43,233,217,.75);
+  background:linear-gradient(105deg,#073A45 0%,#116B6F 30%,#25CDBF 58%,#1B9E98 100%);
+  background-size:180% 100%;
+  background-position:100% 50%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 0 rgba(20,125,129,.42),0 18px 34px rgba(0,0,0,.22)!important;
+}
+
+
+/* Component microcopy readability rule
+   Use for eyebrow/kicker text above a component headline and supporting/helper text below it. */
+.component-eyebrow,
+.kicker {
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  font-weight: 600;
+}
+
+.component-subheadline,
+.supporting-text,
+.helper-text {
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 400;
+  max-width: 62ch;
+}
+
+
+/* FINAL MICROFIX — Flow lowercase l optical height.
+   The approved lockup stays intact; only the l is reduced by half of the overshoot. */
+.bf-flow .flow-l,
+.wordmark .flow .flow-l,
+.logo .flow .flow-l,
+.brand .flow .flow-l {
+  display:inline-block;
+  font-size:.965em;
+  line-height:1;
+  transform:translateY(.002em);
+}
+
+/* ============================================================
+   BUTTON SYSTEM v2 — approved surfaces, brighter options
+   - Primary uses exact brand colors: Ink #052229 + Accent #21B9B2 + Bright #2BE9D9
+   - Every button uses the same face-shading + hard-shadow logic
+   - Header CTA uses the approved OUTLINE button
+   - Pricing/component CTAs use the approved PRIMARY button
+   ============================================================ */
+:root{
+  --btn-ink:#052229;
+  --btn-ink-2:#094856;
+  --btn-teal:#21B9B2;
+  --btn-teal-deep:#1CA19E;
+  --btn-cyan:#2BE9D9;
+  --btn-cyan-light:#80F2E8;
+  --btn-text-light:#E8FFFC;
+  --btn-shadow-teal:rgba(20,125,129,.54);
+  --btn-shadow-cyan:rgba(43,233,217,.28);
+  --btn-shadow-dark:rgba(0,0,0,.24);
+  --btn-top-glint:rgba(255,255,255,.42);
+  --btn-bottom-shade:rgba(5,34,41,.72);
+}
+.btn,.nav-cta,.cta{
+  
+  
+  
+  position:relative!important;
+  isolation:isolate;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:.7em!important;
+  font-family:var(--font-sans)!important;
+  font-size:16px!important;
+  font-weight:500!important;
+  letter-spacing:-.01em!important;
+  line-height:1!important;
+  padding:16px 32px!important;
+  border-radius:999px!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  white-space:nowrap!important;
+  transform:translateY(var(--y))!important;
+  transition:
+    transform .3s cubic-bezier(.16,1,.3,1),
+    box-shadow .3s cubic-bezier(.16,1,.3,1),
+    background-position .58s cubic-bezier(.16,1,.3,1),
+    filter .25s ease,
+    color .2s ease,
+    border-color .2s ease!important;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:geometricPrecision;
+}
+.btn svg,.nav-cta svg,.cta svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg,.nav-cta:hover svg,.cta:hover svg{transform:translateX(4px)}
+.btn:active,.nav-cta:active,.cta:active{filter:brightness(.97)}
+.btn.lg{font-size:17px!important;padding:18px 38px!important}
+.btn.sm{font-size:14px!important;padding:11px 22px!important}
+
+/* Approved PRIMARY — exact brand ink/teal/cyan gradient. */
+.btn.primary,.cta{
+  color:var(--btn-text-light)!important;
+  border:0!important;
+  background:linear-gradient(105deg,
+    var(--btn-ink) 0%,
+    var(--btn-ink-2) 14%,
+    var(--btn-teal) 31%,
+    var(--btn-cyan) 52%,
+    var(--btn-cyan-light) 61%,
+    var(--btn-teal-deep) 76%,
+    var(--btn-ink) 100%)!important;
+  background-size:230% 100%!important;
+  background-position:var(--pos)!important;
+  box-shadow:
+    inset 0 1px 0 0 var(--btn-top-glint),
+    inset 1px 0 0 0 rgba(128,242,232,.26),
+    inset -1px 0 0 0 rgba(9,72,86,.44),
+    inset 0 -1px 0 0 var(--btn-bottom-shade),
+    0 var(--sy) 0 0 var(--btn-shadow-teal),
+    0 calc(var(--sy) + 2px) 0 0 rgba(20,125,129,.22)!important;
+}
+.btn.primary:hover,.cta:hover,.pCard:hover .cta{}
+
+/* Approved BRIGHT — louder cyan option, still using the same surface/shadow model. */
+.btn.bright,.btn.cyan{
+  color:var(--btn-ink)!important;
+  border:0!important;
+  background:linear-gradient(105deg,
+    #17B8AF 0%,
+    var(--btn-cyan) 34%,
+    var(--btn-cyan-light) 55%,
+    #B9FFF8 68%,
+    var(--btn-cyan) 100%)!important;
+  background-size:220% 100%!important;
+  background-position:var(--pos)!important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,.64),
+    inset 1px 0 0 0 rgba(255,255,255,.26),
+    inset -1px 0 0 0 rgba(28,161,158,.34),
+    inset 0 -1px 0 0 rgba(9,72,86,.34),
+    0 var(--sy) 0 0 rgba(43,233,217,.42),
+    0 calc(var(--sy) + 2px) 0 0 rgba(43,233,217,.18)!important;
+}
+.btn.bright:hover,.btn.cyan:hover{}
+
+/* Approved MINT — softer bright secondary option. */
+.btn.mint{
+  color:var(--btn-ink)!important;
+  border:1.25px solid rgba(128,242,232,.55)!important;
+  background:linear-gradient(180deg,rgba(185,255,248,.96),rgba(43,233,217,.76))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.70),
+    inset 0 -1px 0 rgba(9,72,86,.26),
+    0 var(--sy) 0 rgba(43,233,217,.32),
+    0 calc(var(--sy) + 2px) 0 rgba(43,233,217,.14)!important;
+}
+.btn.mint:hover{filter:saturate(1.05)}
+
+/* Approved GHOST — shaded face, same shadow structure. */
+.btn.ghost{
+  color:var(--fg1)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;
+  border:1.25px solid rgba(255,255,255,.30)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    0 var(--sy) 0 rgba(255,255,255,.075),
+    0 calc(var(--sy) + 9px) 24px var(--btn-shadow-dark)!important;
+  backdrop-filter:saturate(120%);
+}
+.btn.ghost:hover{
+  
+  
+  color:var(--btn-text-light)!important;
+  border-color:rgba(43,233,217,.60)!important;
+  background:linear-gradient(105deg,var(--btn-ink-2) 0%,#116B6F 35%,var(--btn-teal) 64%,var(--btn-teal-deep) 100%)!important;
+  background-size:180% 100%!important;
+  background-position:100% 50%!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(5,34,41,.56),
+    0 var(--sy) 0 rgba(20,125,129,.42),
+    0 calc(var(--sy) + 10px) 26px rgba(0,0,0,.24)!important;
+}
+
+/* Approved OUTLINE — header CTA uses this exact button. */
+.btn.outline,.nav-cta{
+  color:var(--btn-cyan)!important;
+  background:linear-gradient(180deg,rgba(43,233,217,.16),rgba(43,233,217,.055))!important;
+  border:1.25px solid rgba(43,233,217,.62)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(128,242,232,.28),
+    inset 0 -1px 0 rgba(5,34,41,.28),
+    0 var(--sy) 0 rgba(43,233,217,.18),
+    0 calc(var(--sy) + 9px) 24px rgba(0,0,0,.18)!important;
+}
+.btn.outline:hover,.nav-cta:hover{
+  
+  
+  color:var(--btn-text-light)!important;
+  border-color:rgba(128,242,232,.78)!important;
+  background:linear-gradient(105deg,var(--btn-ink) 0%,var(--btn-ink-2) 28%,var(--btn-teal) 60%,var(--btn-teal-deep) 100%)!important;
+  background-size:180% 100%!important;
+  background-position:100% 50%!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(5,34,41,.60),
+    0 var(--sy) 0 rgba(20,125,129,.42),
+    0 calc(var(--sy) + 10px) 26px rgba(0,0,0,.22)!important;
+}
+.btn.quiet{color:var(--fg2)!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 4px!important;font-weight:400!important;letter-spacing:.01em!important}
+
+
+
+/* REQUEST FIX — directional 45-degree shadow system + readable microcopy */
+:root{
+  --bf-cast-x:10px;
+  --bf-cast-y:11px;
+  --bf-cast-x-hover:15px;
+  --bf-cast-y-hover:17px;
+  --bf-cast-dark:rgba(0,0,0,.48);
+  --bf-cast-teal:rgba(20,125,129,.50);
+  --bf-face-top:rgba(255,255,255,.18);
+  --bf-face-bottom:rgba(0,0,0,.22);
+}
+.btn,.cta,.nav-cta,.header-cta{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(0,0,0,.32),
+    var(--bf-cast-x) var(--bf-cast-y) 0 var(--bf-cast-teal),
+    calc(var(--bf-cast-x) + 4px) calc(var(--bf-cast-y) + 5px) 22px var(--bf-cast-dark)!important;
+}
+.btn:hover,.cta:hover,.nav-cta:hover,.header-cta:hover{
+  transform:translate(-4px,-4px)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(0,0,0,.36),
+    var(--bf-cast-x-hover) var(--bf-cast-y-hover) 0 var(--bf-cast-teal),
+    calc(var(--bf-cast-x-hover) + 5px) calc(var(--bf-cast-y-hover) + 7px) 28px var(--bf-cast-dark)!important;
+}
+.component-eyebrow,.kicker{
+  font-size:16px!important;
+  line-height:1.45!important;
+  letter-spacing:.075em!important;
+  font-weight:600!important;
+  color:var(--accent-bright)!important;
+  text-shadow:4px 5px 0 rgba(43,233,217,.10), 10px 10px 22px rgba(0,0,0,.45)!important;
+}
+.component-subheadline,.supporting-text,.helper-text{
+  font-size:clamp(20px,1.8vw,24px)!important;
+  line-height:1.58!important;
+  font-weight:300!important;
+  letter-spacing:-.006em!important;
+  color:var(--fg2)!important;
+  max-width:64ch!important;
+}
+.accent-shadow,.rot,strong em,.hero-headline .rot,.triad .dot{
+  color:var(--accent-bright)!important;
+  -webkit-text-fill-color:var(--accent-bright)!important;
+  text-shadow:5px 6px 0 rgba(43,233,217,.13), 14px 14px 26px rgba(0,0,0,.55)!important;
+}
+
+
+/* ============================================================
+   FINAL BUTTON SYSTEM v3 — bright options + 45° hard-shadow
+   Applies to every approved button surface: page buttons, header CTA,
+   component cards, and pricing CTAs.
+   ============================================================ */
+:root{
+  --btn-ink:#052229;
+  --btn-ink-2:#094856;
+  --btn-teal:#21B9B2;
+  --btn-teal-deep:#1CA19E;
+  --btn-cyan:#2BE9D9;
+  --btn-cyan-light:#80F2E8;
+  --btn-cyan-hot:#B9FFF8;
+  --btn-text-light:#E8FFFC;
+  --btn-shadow-teal:rgba(20,125,129,.58);
+  --btn-shadow-cyan:rgba(43,233,217,.42);
+  --btn-shadow-dark:rgba(0,0,0,.38);
+  --btn-top-glint:rgba(255,255,255,.48);
+  --btn-bottom-shade:rgba(5,34,41,.72);
+}
+.btn,.nav-cta,.cta,.card-cta,.price-cta{
+  
+  
+  
+  
+  position:relative!important;isolation:isolate;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.7em!important;
+  font-family:var(--font-sans)!important;font-size:16px!important;font-weight:500!important;letter-spacing:-.01em!important;line-height:1!important;
+  padding:16px 32px!important;border-radius:999px!important;text-decoration:none!important;cursor:pointer!important;white-space:nowrap!important;
+  transform:translateY(var(--btn-y))!important;
+  transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s cubic-bezier(.16,1,.3,1),background-position .58s cubic-bezier(.16,1,.3,1),filter .24s ease,color .2s ease,border-color .2s ease!important;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;
+}
+.btn:hover,.nav-cta:hover,.cta:hover,.card-cta:hover,.price-cta:hover{}
+.btn:active,.nav-cta:active,.cta:active,.card-cta:active,.price-cta:active{filter:brightness(.97)}
+.btn svg,.nav-cta svg,.cta svg,.card-cta svg,.price-cta svg{width:14px;height:14px;transition:transform .28s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg,.nav-cta:hover svg,.cta:hover svg,.card-cta:hover svg,.price-cta:hover svg{transform:translateX(4px)}
+.btn.lg{font-size:17px!important;padding:18px 38px!important}.btn.sm{font-size:14px!important;padding:11px 22px!important}
+
+.btn.primary,.cta,.card-cta,.price-cta{
+  color:var(--btn-text-light)!important;border:0!important;
+  background:linear-gradient(112deg,var(--btn-ink) 0%,var(--btn-ink-2) 14%,var(--btn-teal) 31%,var(--btn-cyan) 52%,var(--btn-cyan-light) 62%,var(--btn-teal-deep) 78%,var(--btn-ink) 100%)!important;
+  background-size:240% 100%!important;background-position:var(--btn-pos)!important;
+  box-shadow:inset 0 1px 0 var(--btn-top-glint),inset 1px 0 0 rgba(128,242,232,.28),inset -1px 0 0 rgba(9,72,86,.44),inset 0 -1px 0 var(--btn-bottom-shade),var(--btn-x) var(--btn-drop) 0 var(--btn-shadow-teal),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px var(--btn-shadow-dark)!important;
+}
+.btn.bright,.btn.cyan{
+  color:var(--btn-ink)!important;border:0!important;
+  background:linear-gradient(112deg,#18BFB6 0%,var(--btn-cyan) 28%,var(--btn-cyan-light) 48%,var(--btn-cyan-hot) 62%,var(--btn-cyan) 100%)!important;
+  background-size:230% 100%!important;background-position:var(--btn-pos)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 1px 0 0 rgba(255,255,255,.34),inset -1px 0 0 rgba(28,161,158,.36),inset 0 -1px 0 rgba(9,72,86,.34),var(--btn-x) var(--btn-drop) 0 var(--btn-shadow-cyan),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.32)!important;
+}
+.btn.flash{
+  color:#041D22!important;border:0!important;
+  background:linear-gradient(112deg,#E8FFFC 0%,var(--btn-cyan-hot) 24%,var(--btn-cyan-light) 48%,var(--btn-cyan) 76%,#E8FFFC 100%)!important;
+  background-size:230% 100%!important;background-position:var(--btn-pos)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),inset 0 -1px 0 rgba(9,72,86,.28),var(--btn-x) var(--btn-drop) 0 rgba(128,242,232,.46),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.30)!important;
+}
+.btn.mint{
+  color:var(--btn-ink)!important;border:1.25px solid rgba(128,242,232,.68)!important;
+  background:linear-gradient(180deg,rgba(232,255,252,.98),rgba(128,242,232,.86) 44%,rgba(43,233,217,.78))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.76),inset 0 -1px 0 rgba(9,72,86,.28),var(--btn-x) var(--btn-drop) 0 rgba(43,233,217,.35),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.30)!important;
+}
+.btn.ghost{
+  color:var(--fg1)!important;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.065))!important;border:1.25px solid rgba(255,255,255,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.24),var(--btn-x) var(--btn-drop) 0 rgba(255,255,255,.08),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px var(--btn-shadow-dark)!important;
+}
+.btn.ghost:hover{color:var(--btn-text-light)!important;border-color:rgba(43,233,217,.66)!important;background:linear-gradient(112deg,var(--btn-ink-2) 0%,#116B6F 35%,var(--btn-teal) 64%,var(--btn-teal-deep) 100%)!important;background-size:190% 100%!important;}
+.btn.outline,.nav-cta{
+  color:var(--btn-cyan)!important;background:linear-gradient(180deg,rgba(43,233,217,.20),rgba(43,233,217,.07))!important;border:1.25px solid rgba(43,233,217,.68)!important;
+  box-shadow:inset 0 1px 0 rgba(128,242,232,.32),inset 0 -1px 0 rgba(5,34,41,.30),var(--btn-x) var(--btn-drop) 0 rgba(43,233,217,.22),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.30)!important;
+}
+.btn.outline:hover,.nav-cta:hover{color:var(--btn-text-light)!important;border-color:rgba(128,242,232,.82)!important;background:linear-gradient(112deg,var(--btn-ink) 0%,var(--btn-ink-2) 28%,var(--btn-teal) 60%,var(--btn-teal-deep) 100%)!important;background-size:190% 100%!important;}
+.btn.quiet{color:var(--fg2)!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 4px!important;font-weight:400!important;letter-spacing:.01em!important}
+
+
+/* USER UPDATE (live direction) — emphasis is now BOLD + flat teal across the
+   whole system. Overrides the earlier "no weight bump" rule by request. */
+.t-em, em, .emph, .accent-word{
+  font-style:normal!important;
+  color:var(--accent-bright)!important;
+  font-weight:700!important;
+}
+/* ...but the wordmark "Flow" is an <em> — keep it inherit-colored, not teal. */
+.brand em, .bf-flow, .wordmark .flow, .logo .flow{ color:inherit!important; }
+.name-display .flow{ color:var(--accent-bright)!important; }
+
+/* FINAL TYPE READABILITY FIX — body is bigger across the system */
+:root{--body-readable:22px;--body-small-readable:18px;--body-line:1.68; /* @kind other */}
+body{font-size:var(--body-readable)!important;line-height:var(--body-line)!important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;}
+p,.de,.sub,.desc,.caption,.component-subheadline,.helper-text,.supporting-text,.anatomy p,.card p,li{font-size:var(--body-readable)!important;line-height:var(--body-line)!important;font-weight:300!important;letter-spacing:-.004em!important;}
+.small,.fine,.meta-small,.per,.note{font-size:var(--body-small-readable)!important;line-height:1.6!important;}
+.meta,.eyebrow,.kicker,.component-eyebrow{font-size:14px!important;line-height:1.4!important;letter-spacing:.08em!important;font-weight:600!important;}
+.display,.hero{font-size:clamp(64px,6.4vw,96px)!important;line-height:1!important;letter-spacing:-.036em!important;}
+.h1{font-size:clamp(54px,5.4vw,78px)!important}.h2{font-size:clamp(40px,4.1vw,58px)!important}.h3{font-size:clamp(30px,3vw,42px)!important}
+
+
+/* BUTTON ANIM TOKENS — base values promoted to :root (registered tokens). */
+:root{
+  --btn-y:0px; /* @kind spacing */
+  --btn-x:8px; /* @kind spacing */
+  --btn-drop:9px; /* @kind spacing */
+  --btn-pos:0% 50%; /* @kind other */
+  --y:0px; /* @kind spacing */
+  --sy:5px; /* @kind spacing */
+  --pos:0% 50%; /* @kind other */
+}
+/* state effects re-expressed as literal properties (no custom props in component selectors) */
+.btn:hover,.nav-cta:hover,.cta:hover,.card-cta:hover,.price-cta:hover,
+.btn.primary:hover,.btn.bright:hover,.btn.cyan:hover,.btn.flash:hover,.btn.mint:hover,.btn.outline:hover,.btn.ghost:hover{
+  background-position:100% 50%!important;
+}
+.btn:active,.nav-cta:active,.cta:active,.card-cta:active,.price-cta:active{
+  transform:translate(-2px,-2px)!important;
+}

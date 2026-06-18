@@ -1,0 +1,13 @@
+{
+  "plugins": {
+    "continual-learning": {
+      "enabled": false
+    },
+    "twilio-developer-kit": {
+      "enabled": true
+    },
+    "runlayer": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!-- @dsCard group="Templates" viewport="1000x640" name="Business card" subtitle="3.5×2in front & back — dark editorial with teal edge" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0E0E0E;color:var(--fg1);font-family:var(--font-sans);font-weight:300;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-12);padding:var(--space-14) var(--space-6)}
+  .row{display:flex;gap:var(--space-10);flex-wrap:wrap;justify-content:center}
+  .meta{font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--fg4);margin-bottom:var(--space-4);text-align:center}
+
+  /* 3.5 x 2 in at 180px/in */
+  .card{width:630px;height:360px;border-radius:14px;position:relative;overflow:hidden;
+    box-shadow:18px 20px 0 rgba(20,125,129,.16),28px 30px 48px rgba(0,0,0,.55)}
+
+  /* FRONT — light ground, all the info */
+  .front{background:#F6F5F1;color:#141414;border:1px solid rgba(16,34,42,.12);padding:42px 46px;display:flex;flex-direction:column;justify-content:space-between}
+  .front::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent-gradient)}
+  .front .wm{font-size:40px}
+  .front .wm .branded,.front .wm .flow{color:#141414}
+  .front .wm .plus{color:#147D81}
+  .front .tagline{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#127d81;margin-top:14px}
+  .front .role{font-size:15px;color:#6a5f57;line-height:1.5}
+  .front .role b{display:block;color:#141414;font-weight:500;font-size:20px;letter-spacing:-.01em;margin-bottom:2px}
+
+  /* BACK — black ground, logo side */
+  .back{background:#000;color:#fff;border:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:48px;text-align:center}
+  .back::before{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--accent-gradient)}
+  .back .wm{font-size:40px}
+  .back .wm .branded,.back .wm .flow{color:#fff}
+  .back .wm .plus{color:var(--accent-bright)}
+  .back .tagline{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-bright)}
+  .back .url{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.18em;color:rgba(255,255,255,.5);margin-top:6px}
+
+  .contact{display:flex;flex-direction:column;gap:6px}
+  .contact .line{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:300;color:#3a3a3a}
+  .contact .k{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.18em;color:#147D81;width:54px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div>
+    <div class="meta">Front · 3.5 × 2 in</div>
+    <div class="card front">
+      <div>
+        <span class="wm wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+        <div class="tagline">Brand · Automate · Nurture</div>
+      </div>
+      <div class="role"><b>Jennifer Cortez-Walters</b>Founder</div>
+      <div class="contact">
+        <div class="line"><span class="k">Call</span> (619) 555-0148</div>
+        <div class="line"><span class="k">Mail</span> hello@brandedandflow.com</div>
+        <div class="line"><span class="k">Web</span> brandedandflow.com</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="meta">Back · black</div>
+    <div class="card back">
+      <span class="wm wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+      <div class="tagline">Brand · Automate · Nurture</div>
+      <div class="url">brandedandflow.com</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "agent": "business-os",
+  "startedAt": "2026-04-25T03:41:34.716Z",
+  "endedAt": "2026-04-25T03:46:07.226Z",
+  "ok": false,
+  "severity": "error",
+  "summary": {
+    "totalAgents": 5,
+    "failed": [
+      "finance"
+    ],
+    "warnings": [
+      "administration",
+      "operations",
+      "sales"
+    ]
+  },
+  "signal": "Business OS run finished with 1 failing agent(s): finance",
+  "results": [
+    {
+      "id": "administration",
+      "exitCode": 0,
+      "ok": true,
+      "severity": "warn",
+      "signal": "2 urgent · 2 drafts saved · 24 cleaned · receptionist live · 0 calls · 0 SMS sent"
+    },
+    {
+      "id": "finance",
+      "exitCode": 0,
+      "ok": false,
+      "severity": "error",
+      "signal": "Stripe not connected — add STRIPE_SECRET_KEY to Render env group"
+    },
+    {
+      "id": "marketing",
+      "exitCode": 0,
+      "ok": true,
+      "severity": "ok",
+      "signal": "0 posts generated · 0 awaiting approval · 0 scheduled"
+    },
+    {
+      "id": "operations",
+      "exitCode": 0,
+      "ok": true,
+      "severity": "warn",
+      "signal": "1 issue: n8n"
+    },
+    {
+      "id": "sales",
+      "exitCode": 0,
+      "ok": true,
+      "severity": "warn",
+      "signal": "Sales ran with 15 error(s) — 0 emails sent, 0 new leads added"
+    }
+  ]
+}

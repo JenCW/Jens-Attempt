@@ -1,0 +1,10 @@
+---
+description: CLAUDE.md is the single rulebook for this repo. Read and obey it.
+alwaysApply: true
+---
+
+# The rules live in CLAUDE.md
+
+This repo has one source of truth for AI behavior: `CLAUDE.md` at the repo
+root. Read it and follow it. Do not keep a separate copy of the rules here —
+that is what caused the drift. `AGENTS.md` is local scratch, not rules.

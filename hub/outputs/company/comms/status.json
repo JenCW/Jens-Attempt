@@ -1,0 +1,5 @@
+{
+  "last_run": "2026-06-11T22:29:59.493Z",
+  "status": "audit-complete",
+  "summary": "32 checks: 25 pass / 4 fail / 0 skip. Confirmed: CIPA missing both directions; line bound to drafts (inbound v58/outbound v29, latest v59 unpublished); call-to-Hub pipeline broken at MCP-to-n8n hop; nothing can auto-dial today."
+}

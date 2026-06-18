@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "title": "Spend & Costs",
+    "owner": "AI Finance Agent",
+    "sourceAudit": "business-os/finance/subscription-audit-2026-06-07.xlsx",
+    "lastReviewed": "2026-06-08",
+    "method": "Swept jencortezwalters@gmail.com (Gmail) + jen@brandedandflow.com (Outlook) for receipts, invoices, renewals, failed-payment notices.",
+    "knownGaps": [
+      "Microsoft 365 billing account not located (invoices in neither mailbox).",
+      "brandedandflow.com domain registrar not located.",
+      "Several recurring amounts unknown \u2014 receipts don't show digits (Colab card, Twilio, Claude Max card).",
+      "Day-to-day card spend only appears when a receipt emails; bank statements catch the rest."
+    ]
+  },
+  "totals": {
+    "recurringMonthly": 1619.24,
+    "workMonthly": 1388.66,
+    "personalMonthly": 230.58,
+    "aiToolsMonthly": 450.58,
+    "instantKillSavingsMonthly": 188.68,
+    "oneTimeFoundMarToJun": 3378.71,
+    "feesAndWasteMarToJun": 692.36
+  },
+  "urgent": [
+    {
+      "what": "CubeSmart $314 due Jun 12 \u2014 lien fee threatened",
+      "action": "Pay or set ACH before 6/12",
+      "severity": "error"
+    },
+    {
+      "what": "Twilio auto-recharge failing (May 27)",
+      "action": "Fix card \u2014 if balance hits $0 the AI receptionist numbers go dark",
+      "severity": "error"
+    },
+    {
+      "what": "Colab Space June $650 unpaid \u2014 2nd overdue reminder",
+      "action": "Decide: keep & pay, or cancel",
+      "severity": "warn"
+    },
+    {
+      "what": "~10 subscriptions failing across 6 payment methods",
+      "action": "One card-update session",
+      "severity": "warn"
+    }
+  ],
+  "cards": [
+    {
+      "label": "Visa",
+      "last4": "0974",
+      "note": "CubeSmart receipt calls it 'Visa 0974 (Cash App Card)'",
+      "health": "failing",
+      "account": ""
+    },
+    {
+      "label": "Visa",
+      "last4": "8142",
+      "note": "ChatGPT Business #2",
+      "health": "failing",
+      "account": ""
+    },
+    {
+      "label": "Mastercard",
+      "last4": "2986",
+      "note": "Workhorse \u2014 Canva, Adobe, Uber, Apple ID, more",
+      "health": "mixed",
+      "account": ""
+    },
+    {
+      "label": "Visa",
+      "last4": "2615",
+      "note": "Old \u2014 GitHub Copilot (ended)",
+      "health": "inactive",
+      "account": ""
+    },
+    {
+      "label": "Card",
+      "last4": "2978",
+      "note": "Older receipts",
+      "health": "unknown",
+      "account": ""
+    },
+    {
+      "label": "Card",
+      "last4": "2960",
+      "note": "Older receipts",
+      "health": "unknown",
+      "account": ""
+    },
+    {
+      "label": "Method",
+      "last4": "4721",
+      "note": "Saved Claude API access 6/1",
+      "health": "working",
+      "account": ""
+    },
+    {
+      "label": "Cash App Pay/Card",
+      "last4": "jencw1",
+      "note": "Google AI, Retell, Zoom, daily spend",
+      "health": "mixed",
+      "account": ""
+    }
+  ],
+  "subscriptions": [
+    {
+      "company": "Colab Space",
+      "desc": "Coworking membership, Irvine",
+      "type": "Work",
+      "monthly": 650.0,
+      "chargedOn": "1st",
+      "standing": "JUNE UNPAID \u2014 2nd reminder",
+      "card": "failing",
+      "rec": "DECIDE",
+      "notes": "Biggest line, $7,800/yr. Use it or cancel it."
+    },
+    {
+      "company": "Anthropic \u2014 Claude Max",
+      "desc": "Claude Max AI plan",
+      "type": "Work",
+      "monthly": 200.0,
+      "chargedOn": "~16th",
+      "standing": "Active (1 failed 5/16)",
+      "card": "Visa",
+      "rec": "KEEP",
+      "notes": "Core tool. Check claude.ai for duplicate subs."
+    },
+    {
+      "company": "CubeSmart",
+      "desc": "Storage unit rent",
+      "type": "Personal",
+      "monthly": 147.0,
+      "chargedOn": "12th (autopay)",
+      "standing": "MAY FAILED \u2014 $314 due 6/12 + LIEN WARNING",
+      "card": "Visa 0974 (Cash App)",
+      "rec": "KEEP \u2014 fix card",
+      "notes": "April cost $592.54 vs $147 base \u2014 fees are eating you. Pay by 6/12."
+    },
+    {
+      "company": "OpenAI \u2014 ChatGPT Business #1",
+      "desc": "'branded+Flow' workspace, 2 seats",
+      "type": "Work",
+      "monthly": 50.0,
+      "chargedOn": "1st",
+      "standing": "FAILING since 6/1",
+      "card": "MC 2986 / Visa 0974",
+      "rec": "REDUCE",
+      "notes": "You're solo \u2014 drop to 1 seat or kill."
+    },
+    {
+      "company": "OpenAI \u2014 ChatGPT Business #2",
+      "desc": "Duplicate workspace, 2 seats",
+      "type": "Work",
+      "monthly": 50.0,
+      "chargedOn": "4th",
+      "standing": "FAILING 6/5 & 6/7",
+      "card": "Visa 8142",
+      "rec": "KILL",
+      "notes": "Exact duplicate of #1, created 5/5."
+    },
+    {
+      "company": "Manus Pro",
+      "desc": "AI agent app",
+      "type": "Work",
+      "monthly": 40.0,
+      "chargedOn": "~3rd",
+      "standing": "Payment issue 5/18",
+      "card": "Apple (MC 2986)",
+      "rec": "KILL",
+      "notes": "Kill unless used weekly."
+    },
+    {
+      "company": "Apify",
+      "desc": "Web scraping, Starter (lead intel)",
+      "type": "Work",
+      "monthly": 29.0,
+      "chargedOn": "17th",
+      "standing": "FAILING since 5/17",
+      "card": "failing",
+      "rec": "DECIDE",
+      "notes": "Near suspension."
+    },
+    {
+      "company": "Apple One Family",
+      "desc": "Music+TV+Arcade+iCloud 50GB",
+      "type": "Personal",
+      "monthly": 25.95,
+      "chargedOn": "~7th",
+      "standing": "Billing problem 6/5",
+      "card": "Apple",
+      "rec": "KEEP",
+      "notes": "Fix Apple ID card."
+    },
+    {
+      "company": "Anthropic \u2014 API credits",
+      "desc": "Claude API (the product)",
+      "type": "Work",
+      "monthly": 25.0,
+      "chargedOn": "auto-recharge",
+      "standing": "Recovered 6/1",
+      "card": "Visa 0974 \u2192 4721",
+      "rec": "KEEP",
+      "notes": "Product-critical. Keep card healthy."
+    },
+    {
+      "company": "Canva Pro",
+      "desc": "Design tool",
+      "type": "Work",
+      "monthly": 25.0,
+      "chargedOn": "~3rd",
+      "standing": "Active",
+      "card": "MC 2986",
+      "rec": "KEEP",
+      "notes": "Verify only ONE sub (old $30 charge seen)."
+    },
+    {
+      "company": "Airtable \u2014 Company",
+      "desc": "BnF Workspace \u2013 Company",
+      "type": "Work",
+      "monthly": 24.0,
+      "chargedOn": "23rd",
+      "standing": "Active",
+      "card": "on file",
+      "rec": "CONSOLIDATE",
+      "notes": "Merge Clients workspace in."
+    },
+    {
+      "company": "Airtable \u2014 Clients",
+      "desc": "2nd paid workspace",
+      "type": "Work",
+      "monthly": 24.0,
+      "chargedOn": "2nd",
+      "standing": "DECLINED 5/2 & 6/2",
+      "card": "failing",
+      "rec": "KILL",
+      "notes": "Paying twice for one product."
+    },
+    {
+      "company": "n8n Cloud",
+      "desc": "Workflow automation (cloud)",
+      "type": "Work",
+      "monthly": 24.0,
+      "chargedOn": "monthly",
+      "standing": "Lapsed; NEW signup 6/6",
+      "card": "\u2014",
+      "rec": "KILL",
+      "notes": "You self-host on Render. Don't let trial convert."
+    },
+    {
+      "company": "Neon",
+      "desc": "Postgres database, Launch",
+      "type": "Work",
+      "monthly": 20.28,
+      "chargedOn": "1st",
+      "standing": "Active \u2014 pays cleanly",
+      "card": "on file",
+      "rec": "KEEP",
+      "notes": "Billed under 'Patricia Long' \u2014 verify."
+    },
+    {
+      "company": "Netlify",
+      "desc": "Hosting, 3,000 credits/mo",
+      "type": "Work",
+      "monthly": 20.0,
+      "chargedOn": "~14th",
+      "standing": "Active",
+      "card": "on file",
+      "rec": "VERIFY",
+      "notes": "Two hosts (also Render). What runs here?"
+    },
+    {
+      "company": "Resend",
+      "desc": "Email-sending API",
+      "type": "Work",
+      "monthly": 20.0,
+      "chargedOn": "~13th",
+      "standing": "Active",
+      "card": "Mastercard",
+      "rec": "KEEP",
+      "notes": "In your SPF \u2014 product email depends on it."
+    },
+    {
+      "company": "Piebald Pro",
+      "desc": "Unknown SaaS (Paddle)",
+      "type": "Work",
+      "monthly": 20.0,
+      "chargedOn": "~28th",
+      "standing": "Active \u2014 started 5/28",
+      "card": "2986",
+      "rec": "DECIDE",
+      "notes": "Can't name it? Kill it."
+    },
+    {
+      "company": "Adobe \u2014 Acrobat Pro",
+      "desc": "PDF tools, ANNUAL paid monthly",
+      "type": "Work",
+      "monthly": 19.99,
+      "chargedOn": "~15th",
+      "standing": "3rd billing failure 4/29",
+      "card": "MC 2986",
+      "rec": "DECIDE",
+      "notes": "Annual = early-cancel fee. Decide deliberately."
+    },
+    {
+      "company": "OpenAI \u2014 ChatGPT Plus",
+      "desc": "Personal Plus (3rd OpenAI sub)",
+      "type": "Work",
+      "monthly": 19.99,
+      "chargedOn": "~4th",
+      "standing": "Active",
+      "card": "Apple",
+      "rec": "KILL",
+      "notes": "Redundant with Business seat."
+    },
+    {
+      "company": "Google \u2014 AI Pro (5TB)",
+      "desc": "Google One + Gemini",
+      "type": "Work",
+      "monthly": 19.99,
+      "chargedOn": "~28th",
+      "standing": "Active",
+      "card": "Cash App",
+      "rec": "DECIDE",
+      "notes": "4th AI chat sub. Is 5TB the real reason?"
+    },
+    {
+      "company": "Render",
+      "desc": "Hosting \u2014 all live services",
+      "type": "Work",
+      "monthly": 17.06,
+      "chargedOn": "~4th",
+      "standing": "Active",
+      "card": "Mastercard",
+      "rec": "KEEP",
+      "notes": "Hosts MCP server, Hub, n8n, agent APIs."
+    },
+    {
+      "company": "Zoom",
+      "desc": "Video meetings",
+      "type": "Work",
+      "monthly": 16.99,
+      "chargedOn": "~5th",
+      "standing": "Active \u2014 paid 6/5",
+      "card": "Cash App",
+      "rec": "DECIDE",
+      "notes": "Free plan covers 40-min calls."
+    },
+    {
+      "company": "OpenAI / OpenRouter",
+      "desc": "API usage top-ups",
+      "type": "Work",
+      "monthly": 15.0,
+      "chargedOn": "as-needed",
+      "standing": "Active",
+      "card": "2986",
+      "rec": "WATCH",
+      "notes": "Variable ~$10-16/mo."
+    },
+    {
+      "company": "Life360 Gold",
+      "desc": "Family locator",
+      "type": "Personal",
+      "monthly": 14.99,
+      "chargedOn": "~6th",
+      "standing": "Active",
+      "card": "Apple",
+      "rec": "DECIDE",
+      "notes": ""
+    },
+    {
+      "company": "Creao AI",
+      "desc": "AI app subscription",
+      "type": "Work",
+      "monthly": 12.5,
+      "chargedOn": "~19th",
+      "standing": "FAILED 5/19 & 5/21",
+      "card": "Visa 0974",
+      "rec": "KILL",
+      "notes": "Already dying \u2014 make it official."
+    },
+    {
+      "company": "Crunchyroll Mega Fan",
+      "desc": "Anime \u2014 Kaeden (Family)",
+      "type": "Personal",
+      "monthly": 11.99,
+      "chargedOn": "~10th",
+      "standing": "Active (renews 6/10)",
+      "card": "Apple",
+      "rec": "DECIDE",
+      "notes": "Decide with Kaeden."
+    },
+    {
+      "company": "Twilio",
+      "desc": "Phone/SMS for the product",
+      "type": "Work",
+      "monthly": 10.02,
+      "chargedOn": "auto-recharge",
+      "standing": "RECHARGE FAILED 5/27",
+      "card": "failing",
+      "rec": "KEEP \u2014 fix card",
+      "notes": "Balance $0 = receptionist numbers go dark."
+    },
+    {
+      "company": "Abacus.AI",
+      "desc": "ChatLLM Teams",
+      "type": "Work",
+      "monthly": 10.0,
+      "chargedOn": "~8th",
+      "standing": "FAILED 3/8 & 4/28",
+      "card": "declined",
+      "rec": "KILL",
+      "notes": "5th overlapping AI chat tool."
+    },
+    {
+      "company": "iCloud+ 2TB",
+      "desc": "Storage (separate)",
+      "type": "Personal",
+      "monthly": 9.99,
+      "chargedOn": "~7th",
+      "standing": "Payment problems",
+      "card": "Apple",
+      "rec": "KEEP",
+      "notes": "Cheaper than Apple One Premier. Fix card."
+    },
+    {
+      "company": "zai (Z.ai)",
+      "desc": "GLM Coding Lite",
+      "type": "Work",
+      "monthly": 8.1,
+      "chargedOn": "~16th",
+      "standing": "Silent since 12/2025",
+      "card": "\u2014",
+      "rec": "VERIFY/KILL",
+      "notes": "Check if still charging."
+    },
+    {
+      "company": "Uber One",
+      "desc": "Membership (annual)",
+      "type": "Personal",
+      "monthly": 8.0,
+      "chargedOn": "annual (May)",
+      "standing": "Active thru 5/2027",
+      "card": "MC 2986",
+      "rec": "DECIDE",
+      "notes": "Revisit Apr 2027."
+    },
+    {
+      "company": "Instantly",
+      "desc": "Cold-email tool (discounted)",
+      "type": "Work",
+      "monthly": 7.2,
+      "chargedOn": "~25th",
+      "standing": "Active",
+      "card": "Visa",
+      "rec": "DECIDE",
+      "notes": "Getting used? Outreach is 1-to-1."
+    },
+    {
+      "company": "Namecheap \u2014 Relate Ads",
+      "desc": "Marketplace upsell add-on",
+      "type": "Work",
+      "monthly": 4.94,
+      "chargedOn": "13th",
+      "standing": "Active, auto-renew ON",
+      "card": "MC 2986",
+      "rec": "KILL",
+      "notes": ""
+    },
+    {
+      "company": "iMazing Personal",
+      "desc": "iPhone backup, 5 devices",
+      "type": "Personal",
+      "monthly": 4.17,
+      "chargedOn": "annual (May)",
+      "standing": "Active",
+      "card": "2986",
+      "rec": "KEEP",
+      "notes": "Revisit Apr 2027."
+    },
+    {
+      "company": "Apple \u2014 CoinSnap",
+      "desc": "Coin Identifier, annual",
+      "type": "Personal",
+      "monthly": 3.33,
+      "chargedOn": "annual (Apr)",
+      "standing": "Renewed 4/7",
+      "card": "Apple",
+      "rec": "DECIDE",
+      "notes": "Kill if not identifying coins."
+    },
+    {
+      "company": "No Code \u2014 Image Sharpener",
+      "desc": "Canva app, 1-yr license",
+      "type": "Work",
+      "monthly": 3.25,
+      "chargedOn": "annual (Oct)",
+      "standing": "Active",
+      "card": "2986",
+      "rec": "KILL",
+      "notes": "Kill before 10/23 renewal."
+    },
+    {
+      "company": "True Surf",
+      "desc": "Game \u2014 Kaeden",
+      "type": "Personal",
+      "monthly": 2.99,
+      "chargedOn": "~7th",
+      "standing": "Active (renews 7/7)",
+      "card": "Apple",
+      "rec": "DECIDE",
+      "notes": "Decide with Kaeden."
+    },
+    {
+      "company": "Retell AI",
+      "desc": "AI phone-agent (receptionist engine)",
+      "type": "Work",
+      "monthly": 2.35,
+      "chargedOn": "16th",
+      "standing": "Active",
+      "card": "Cash App",
+      "rec": "KEEP",
+      "notes": "Product-critical."
+    },
+    {
+      "company": "Apple Cash \u2192 Kaeden",
+      "desc": "$1 allowance every 2 weeks",
+      "type": "Personal",
+      "monthly": 2.17,
+      "chargedOn": "biweekly",
+      "standing": "FAILING since ~April",
+      "card": "Cash App",
+      "rec": "FIX/STOP",
+      "notes": ""
+    },
+    {
+      "company": "Namecheap \u2014 domains",
+      "desc": "Domain auto-renewals",
+      "type": "Work",
+      "monthly": 0,
+      "chargedOn": "annual (~Sep)",
+      "standing": "Active",
+      "card": "on file",
+      "rec": "VERIFY",
+      "notes": "Confirm brandedandflow.com registrar \u2014 renewal emails appear nowhere. Lapse = email + site down."
+    },
+    {
+      "company": "Microsoft 365",
+      "desc": "Hosts jen@brandedandflow.com",
+      "type": "Work",
+      "monthly": 0,
+      "chargedOn": "unknown",
+      "standing": "Active \u2014 invoices unlocated",
+      "card": "unknown",
+      "rec": "LOCATE",
+      "notes": "Find the billing account before a surprise."
+    },
+    {
+      "company": "AAA Auto Club",
+      "desc": "Membership",
+      "type": "Personal",
+      "monthly": 0,
+      "chargedOn": "annual (~Jan)",
+      "standing": "Auto-renews, amount unknown",
+      "card": "\u2014",
+      "rec": "NOTE",
+      "notes": "Check amount before January."
+    }
+  ],
+  "actionItems": [
+    {
+      "id": "fin-1",
+      "when": "TODAY",
+      "text": "Pick ONE healthy card; update on Twilio, Anthropic API, Airtable, Apple ID, CubeSmart, Colab (or cancel).",
+      "why": "6 cards, most failing \u2014 subs dying at random + late fees. Twilio failure kills receptionist numbers.",
+      "done": false
+    },
+    {
+      "id": "fin-2",
+      "when": "By Jun 12",
+      "text": "Pay CubeSmart $314 (due 6/12) or set ACH.",
+      "why": "Lien fee threatened. April cost ~$450 extra in fees.",
+      "done": false
+    },
+    {
+      "id": "fin-3",
+      "when": "TODAY",
+      "text": "Cancel duplicate ChatGPT Business #2 + ChatGPT Plus on Apple.",
+      "why": "Saves $70/mo. Both failing anyway.",
+      "done": false
+    },
+    {
+      "id": "fin-4",
+      "when": "This week",
+      "text": "Cancel Manus, Creao, Abacus, Namecheap Relate; verify zai dead.",
+      "why": "Saves ~$75/mo.",
+      "done": false
+    },
+    {
+      "id": "fin-5",
+      "when": "This week",
+      "text": "Airtable: merge Clients into Company, kill 2nd sub.",
+      "why": "Saves ~$24/mo.",
+      "done": false
+    },
+    {
+      "id": "fin-6",
+      "when": "This week",
+      "text": "DECISION: Colab Space $650 \u2014 use weekly or cancel.",
+      "why": "$7,800/yr. Biggest line.",
+      "done": false
+    },
+    {
+      "id": "fin-7",
+      "when": "Next week",
+      "text": "Cancel n8n Cloud trial (6/6) before it converts.",
+      "why": "You self-host on Render. Avoids $24/mo.",
+      "done": false
+    },
+    {
+      "id": "fin-8",
+      "when": "Next week",
+      "text": "Locate Microsoft 365 billing + brandedandflow.com registrar.",
+      "why": "Invisible invoices on two critical services.",
+      "done": false
+    },
+    {
+      "id": "fin-9",
+      "when": "Phone, 5 min",
+      "text": "iPhone \u2192 Settings \u2192 your name \u2192 Subscriptions \u2192 screenshot to finance agent.",
+      "why": "Authoritative Apple list; closes the Apple book.",
+      "done": false
+    },
+    {
+      "id": "fin-10",
+      "when": "Fill in",
+      "text": "Map each card last-4 to its bank account (Cards tab).",
+      "why": "Then every charge maps to an account.",
+      "done": false
+    }
+  ]
+}

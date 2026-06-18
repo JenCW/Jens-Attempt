@@ -1,0 +1,17 @@
+# Blueprint: create Web Service from repo root with root directory `brand-os`
+services:
+  - type: web
+    name: brand-os
+    runtime: node
+    rootDir: brand-os
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MCP_SERVER_URL
+        value: https://brandedflow.onrender.com
+      - key: MCP_API_KEY
+        sync: false
+      - key: BRAND_OS_PROXY_KEY
+        sync: false

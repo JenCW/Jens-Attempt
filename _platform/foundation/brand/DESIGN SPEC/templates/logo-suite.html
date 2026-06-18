@@ -1,0 +1,114 @@
+<!-- @dsCard group="Templates" viewport="1000x720" name="Logo suite" subtitle="Wordmark + monogram on dark, light, teal, transparent — with clearspace" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0A0A0A;color:var(--fg1);font-family:var(--font-sans);font-weight:300;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .wrap{max-width:var(--content-max);margin:0 auto}
+  .head{padding:var(--section-sm) var(--section-padding-x) var(--space-10);border-bottom:1px solid rgba(255,255,255,.12)}
+  .kicker{font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-pill);text-transform:uppercase;color:var(--accent-bright);margin:0 0 var(--space-5)}
+  .title{font-family:var(--font-display);font-size:var(--text-h2);font-weight:400;letter-spacing:var(--tracking-tighter);margin:0;line-height:1.02}
+  .sub{font-size:var(--text-body);color:var(--fg3);margin:var(--space-6) 0 0;max-width:60ch;line-height:1.7;font-weight:300}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  .cell{padding:var(--space-20) var(--space-12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-6);min-height:clamp(220px,26vw,280px);position:relative}
+  .cell .tag{position:absolute;top:var(--space-5);left:var(--space-5);font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  .on-dark{background:#141414}
+  .on-deep{background:#0A0A0A}
+  .on-light{background:#F6F5F1;color:#141414}
+  .on-teal{background:#094856;color:#EAFBF9}
+  .on-grid{background:
+    linear-gradient(45deg,rgba(255,255,255,.05) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.05) 75%) 0 0/22px 22px,
+    linear-gradient(45deg,rgba(255,255,255,.05) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.05) 75%) 11px 11px/22px 22px,
+    #181818}
+
+  .wordmark{font-size:58px}
+  .on-light .wordmark .branded,.on-light .wordmark .flow{color:#141414}
+  .on-light .wordmark .plus{color:#147D81}
+  .on-teal .wordmark .branded,.on-teal .wordmark .flow{color:#EAFBF9}
+  .on-teal .wordmark .plus{color:#2BE9D9}
+
+  /* monogram */
+  .mono{display:inline-flex;align-items:baseline;font-family:var(--font-display);line-height:1;letter-spacing:-.05em;
+    font-size:72px}
+  .mono .b{font-weight:300}
+  .mono .p{color:var(--accent-bright);font-weight:500;font-size:.78em;margin:0 -.06em;transform:translateY(-.04em)}
+  .mono .f{font-weight:600}
+  .on-light .mono .b,.on-light .mono .f{color:#141414}
+  .on-light .mono .p{color:#147D81}
+  .on-teal .mono .b,.on-teal .mono .f{color:#EAFBF9}
+  .on-teal .mono .p{color:#2BE9D9}
+  .badge{width:104px;height:104px;border-radius:22px;display:grid;place-items:center;background:var(--accent-gradient);
+    box-shadow:12px 13px 0 rgba(20,125,129,.30),20px 21px 30px rgba(0,0,0,.45)}
+  .badge .mono{font-size:52px;color:#052229}
+  .badge .mono .b,.badge .mono .f{color:#052229}
+  .badge .mono .p{color:#063B47}
+
+  .clearspace{padding:var(--space-12) var(--section-padding-x);border-bottom:1px solid rgba(255,255,255,.12)}
+  .clearspace h4{font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:var(--tracking-pill);text-transform:uppercase;color:var(--accent-bright);margin:0 0 var(--space-6);font-weight:500}
+  .cs-stage{display:inline-block;position:relative;padding:48px}
+  .cs-stage::before{content:"";position:absolute;inset:0;border:1px dashed rgba(43,233,217,.4)}
+  .cs-stage::after{content:"clearspace = cap-height of F";position:absolute;bottom:-26px;left:0;font-family:var(--font-mono);font-size:12px;color:var(--fg4)}
+  .cs-stage .wordmark{font-size:48px}
+  .lbl{font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.08em;color:var(--fg3)}
+
+  .foot{padding:var(--space-10) var(--section-padding-x) var(--space-16);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-10)}
+  .foot p{font-size:var(--text-small);line-height:1.65;color:var(--fg3);margin:0;font-weight:300}
+  .foot b{color:var(--fg1);font-weight:500;display:block;margin-bottom:var(--space-2);font-size:var(--text-label);font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <p class="kicker">Logo suite</p>
+    <h1 class="title">branded+Flow logo set</h1>
+    <p class="sub">The primary wordmark and the monogram mark, shown on every approved ground. The wordmark is type, not an image — render it with the system CSS so spacing stays locked.</p>
+  </div>
+
+  <div class="grid">
+    <div class="cell on-dark"><span class="tag" style="color:var(--fg3)">Wordmark · on #141414</span>
+      <span class="wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+    </div>
+    <div class="cell on-light"><span class="tag" style="color:#6b6b6b">Wordmark · on #F6F5F1</span>
+      <span class="wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+    </div>
+    <div class="cell on-teal"><span class="tag" style="color:#8fded6">Wordmark · on #094856</span>
+      <span class="wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+    </div>
+    <div class="cell on-grid"><span class="tag" style="color:var(--fg3)">Wordmark · transparent</span>
+      <span class="wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="cell on-deep"><span class="tag" style="color:var(--fg3)">Monogram · reversed</span>
+      <span class="mono"><span class="b">b</span><span class="p">+</span><span class="f">F</span></span>
+    </div>
+    <div class="cell on-light"><span class="tag" style="color:#6b6b6b">Monogram · on light</span>
+      <span class="mono"><span class="b">b</span><span class="p">+</span><span class="f">F</span></span>
+    </div>
+    <div class="cell on-teal"><span class="tag" style="color:#8fded6">Monogram · on teal</span>
+      <span class="mono"><span class="b">b</span><span class="p">+</span><span class="f">F</span></span>
+    </div>
+    <div class="cell on-deep"><span class="tag" style="color:var(--fg3)">App badge · gradient</span>
+      <span class="badge"><span class="mono"><span class="b">b</span><span class="p">+</span><span class="f">F</span></span></span>
+    </div>
+  </div>
+
+  <div class="clearspace">
+    <h4>Clearspace &amp; minimum size</h4>
+    <span class="cs-stage"><span class="wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span></span>
+    <p class="lbl" style="margin-top:40px">Minimum wordmark width 96px on screen · 0.9in in print. Monogram minimum 24px.</p>
+  </div>
+
+  <div class="foot">
+    <p><b>Do</b>Keep the cyan + tucked tight between the words. Use the reversed wordmark on dark, the dark wordmark on light, the teal-ground version on #094856.</p>
+    <p><b>Don't</b>Don't recolor the words, add a gradient across the text, space out the +, set it all-caps, or rebuild it in another typeface.</p>
+  </div>
+</div>
+</body>
+</html>

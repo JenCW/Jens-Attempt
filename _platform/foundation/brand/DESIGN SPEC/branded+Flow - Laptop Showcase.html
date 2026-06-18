@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>branded+Flow — Laptop Showcase</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<style>
+  :root{
+    --deck:#2a2b2e; --deck-2:#1b1c1f; --deck-edge:#3a3c40;
+    --bezel:#0c0d0f; --hinge:#16171a;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, rgba(43,233,217,.10), transparent 60%),
+      var(--bg-primary,#141414);
+    color:var(--fg1,#fff); font-family:var(--font-sans,'Poppins',sans-serif);
+    min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden; padding:40px 20px;
+  }
+
+  .stage{ perspective:2200px; perspective-origin:50% 24%; width:min(960px,92vw); }
+
+  .eyebrow-row{ text-align:center; margin-bottom:30px; }
+  .eyebrow-row .eyebrow{
+    font-family:var(--font-mono,'JetBrains Mono',monospace); font-size:12px; font-weight:500;
+    letter-spacing:.32em; text-transform:uppercase; color:var(--accent,#21B9B2);
+    display:inline-flex; align-items:center; gap:14px;
+  }
+  .eyebrow-row .eyebrow::before{content:'';width:30px;height:1px;background:currentColor;opacity:.7}
+
+  /* ── Laptop ─────────────────────────────────────────────── */
+  .laptop{ position:relative; width:100%; transform-style:preserve-3d; transform:rotateX(26deg); }
+
+  .lid{
+    position:relative; width:100%; aspect-ratio:16/10;
+    transform-style:preserve-3d; transform-origin:50% 100%;
+    transform:rotateX(0deg);
+    border-radius:18px 18px 6px 6px;
+    background:linear-gradient(160deg,#1a1b1e,#0c0d0f);
+    padding:14px 14px 16px;
+    box-shadow:0 2px 0 #303236, inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  /* CLOSED — lid folds back flat (−88°, not −90 which the browser collapses) */
+  /* CLOSED — lid sleeps: site fades to the closed-lid logo panel */
+  .laptop.closed .lid{ transform:scale(.992); }
+  .lid{ transition:transform .55s cubic-bezier(0.22,1,0.36,1); }
+
+  .screen{
+    position:relative; width:100%; height:100%; border-radius:8px; overflow:hidden;
+    background:#000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  /* camera notch */
+  .screen::before{
+    content:''; position:absolute; top:7px; left:50%; transform:translateX(-50%);
+    width:7px; height:7px; border-radius:50%; background:#1a1d1f;
+    box-shadow:inset 0 0 0 1.5px #2b2f31; z-index:4;
+  }
+
+  /* live website, scaled into the screen */
+  .screen-frame{ position:absolute; inset:0; overflow:hidden; }
+  .screen-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; transition:opacity .55s cubic-bezier(0.22,1,0.36,1); }
+  .laptop.closed .screen-img{ opacity:0; }
+  /* sheen */
+  .screen::after{
+    content:''; position:absolute; inset:0; z-index:3; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,.05) 100%);
+    opacity:.7; transition:opacity .6s ease;
+  }
+  /* lid back (logo) — only visible when closed */
+  .lid-back{
+    position:absolute; inset:0; border-radius:18px 18px 6px 6px;
+    background:linear-gradient(160deg,#202225,#0e0f11);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .5s cubic-bezier(0.22,1,0.36,1); z-index:6;
+  }
+  .laptop.closed .lid-back{ opacity:1; }
+  .lid-back .mark{ font-family:var(--font-display,'Poppins',sans-serif); font-size:34px; letter-spacing:-.05em; opacity:.9; }
+  .lid-back .mark .plus{ color:var(--accent-bright,#2BE9D9); font-weight:500; }
+  .lid-back .mark .flow{ font-weight:700; }
+  .lid-back .mark .b{ font-weight:300; }
+  .lid-back::after{ content:''; position:absolute; width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle, rgba(43,233,217,.14), transparent 70%); }
+
+  /* ── Deck / keyboard base ───────────────────────────────── */
+  .deck{
+    position:relative; width:104%; left:-2%;
+    height:26px; margin-top:-2px;
+    transform-origin:50% 0%; transform:rotateX(78deg);
+    background:linear-gradient(180deg,var(--deck) 0%,var(--deck-2) 100%);
+    border-radius:6px 6px 14px 14px;
+    box-shadow:0 30px 50px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .deck::before{ /* hinge lip */
+    content:''; position:absolute; top:-6px; left:8%; right:8%; height:7px;
+    background:var(--hinge); border-radius:4px 4px 0 0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .deck::after{ /* trackpad notch */
+    content:''; position:absolute; bottom:5px; left:50%; transform:translateX(-50%);
+    width:120px; height:6px; background:rgba(255,255,255,.05); border-radius:3px;
+  }
+  /* floor shadow */
+  .floor{ width:64%; height:34px; margin:18px auto 0;
+    background:radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); filter:blur(8px);
+    transition:opacity .6s ease, transform 1.15s cubic-bezier(0.22,1,0.36,1); }
+
+  /* ── Hint ───────────────────────────────────────────────── */
+  .hint{
+    margin-top:30px; text-align:center; font-family:var(--font-mono,monospace);
+    font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--fg3,rgba(255,255,255,.55));
+    display:flex; align-items:center; justify-content:center; gap:12px; user-select:none;
+  }
+  .hint .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent-bright,#2BE9D9);
+    box-shadow:0 0 0 0 rgba(43,233,217,.5); animation:pulse 2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(43,233,217,.45)} 70%,100%{box-shadow:0 0 0 12px rgba(43,233,217,0)} }
+
+  .laptop{ cursor:pointer; }
+  .laptop:hover .screen::after{ opacity:1; }
+
+  @media (prefers-reduced-motion:reduce){
+    .lid,.floor{ transition:none; }
+    .hint .dot{ animation:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="eyebrow-row"><span class="eyebrow">The work, on screen</span></div>
+
+    <div class="laptop" id="laptop" role="button" tabindex="0" aria-label="Toggle laptop open or closed">
+      <div class="lid">
+        <div class="screen">
+          <div class="screen-frame" id="screenFrame">
+            <img class="screen-img" src="assets/site-hero.png" alt="branded+Flow website on screen" />
+          </div>
+        </div>
+        <div class="lid-back" aria-hidden="true">
+          <span class="mark"><span class="b">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+        </div>
+      </div>
+      <div class="deck"></div>
+    </div>
+    <div class="floor" id="floor"></div>
+
+    <div class="hint"><span class="dot"></span><span id="hintText">Click the laptop to open</span></div>
+  </div>
+
+  <script>
+    var laptop = document.getElementById('laptop');
+    var hint = document.getElementById('hintText');
+
+    // Start OPEN — the site on screen is the hero shot; click folds it closed/open.
+    var open = true;
+    var img = document.querySelector('.screen-img');
+    var back = document.querySelector('.lid-back');
+    hint.textContent = 'Click to close';
+    function toggle(){
+      open = !open;
+      laptop.classList.toggle('closed', !open);
+      img.style.opacity = open ? '1' : '0';
+      back.style.opacity = open ? '0' : '1';
+      hint.textContent = open ? 'Click to close' : 'Click to open';
+    }
+    laptop.addEventListener('click', toggle);
+    laptop.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  </script>
+</body>
+</html>

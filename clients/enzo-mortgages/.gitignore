@@ -1,0 +1,40 @@
+# Environment variables - NEVER commit these!
+.env
+.env.local
+.env.*.local
+
+# Next.js build output
+.next/
+out/
+
+# Production build
+dist/
+build/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local development
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Documentation with secrets - keep local only
+NETLIFY_ENV_VARS.md
+
+# Cursor IDE logs and compliance files
+.cursor/
+.cursor/**
+*.cursor.log
+compliance-log.json
+
+
+
+
+
+
+

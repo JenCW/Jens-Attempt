@@ -1,0 +1,2307 @@
+{
+  "runs": [
+    {
+      "ranAt": "2026-04-30T10:45:58.296Z",
+      "action": "published-blog-hoxjyptx",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 63,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 12,
+        "publishedItems": 4,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 16,
+          "approved": 0,
+          "published": 4,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 15,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.278Z",
+      "action": "blocked-facebook-e5kuvda8",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 63,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 12,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 16,
+          "approved": 1,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 15,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.266Z",
+      "action": "blocked-instagram-ygqtu197",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 63,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 11,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 16,
+          "approved": 1,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.255Z",
+      "action": "blocked-linkedin-43boaij9",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 63,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 10,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 16,
+          "approved": 1,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 4,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.241Z",
+      "action": "approve-hoxjyptx",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 63,
+        "approvedWaitingToPublish": 4,
+        "blockedPublishes": 9,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 16,
+          "approved": 1,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.229Z",
+      "action": "approve-e5kuvda8",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 64,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 9,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 17,
+          "approved": 0,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.212Z",
+      "action": "approve-ygqtu197",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 65,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 9,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 17,
+          "approved": 0,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 15,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.198Z",
+      "action": "approve-43boaij9",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 66,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 9,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 17,
+          "approved": 0,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 16,
+          "approved": 1,
+          "published": 0,
+          "blocked": 3,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:58.167Z",
+      "action": "monthly-run-16-drafts-via-weekly-endpoint",
+      "runType": "monthly-operating-flow",
+      "summary": {
+        "pendingApprovals": 67,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 9,
+        "publishedItems": 3,
+        "totalItems": 79
+      },
+      "channels": {
+        "blog": {
+          "pending": 17,
+          "approved": 0,
+          "published": 3,
+          "blocked": 0,
+          "total": 20
+        },
+        "linkedin": {
+          "pending": 17,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 20
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        },
+        "facebook": {
+          "pending": 16,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 19
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.961Z",
+      "action": "published-blog-z6irvd39",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 51,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 9,
+        "publishedItems": 3,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 13,
+          "approved": 0,
+          "published": 3,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 12,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.945Z",
+      "action": "blocked-facebook-dq5vxpz9",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 51,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 9,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 13,
+          "approved": 1,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 12,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.934Z",
+      "action": "blocked-instagram-9qfjaqqj",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 51,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 8,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 13,
+          "approved": 1,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.923Z",
+      "action": "blocked-linkedin-e651yxu1",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 51,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 7,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 13,
+          "approved": 1,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 3,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.906Z",
+      "action": "approve-z6irvd39",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 51,
+        "approvedWaitingToPublish": 4,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 13,
+          "approved": 1,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.894Z",
+      "action": "approve-dq5vxpz9",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 52,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 14,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.877Z",
+      "action": "approve-9qfjaqqj",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 53,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 14,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 12,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.863Z",
+      "action": "approve-e651yxu1",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 54,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 14,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 13,
+          "approved": 1,
+          "published": 0,
+          "blocked": 2,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:45:57.829Z",
+      "action": "monthly-run-16-drafts-via-weekly-endpoint",
+      "runType": "monthly-operating-flow",
+      "summary": {
+        "pendingApprovals": 55,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 63
+      },
+      "channels": {
+        "blog": {
+          "pending": 14,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 16
+        },
+        "linkedin": {
+          "pending": 14,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 16
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        },
+        "facebook": {
+          "pending": 13,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 15
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:44:51.467Z",
+      "action": "monthly-run-16-drafts-via-weekly-endpoint",
+      "runType": "monthly-operating-flow",
+      "summary": {
+        "pendingApprovals": 39,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 47
+      },
+      "channels": {
+        "blog": {
+          "pending": 10,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 12
+        },
+        "linkedin": {
+          "pending": 10,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 12
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 9,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 11
+        },
+        "facebook": {
+          "pending": 9,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 11
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-30T10:44:51.239Z",
+      "action": "monthly-run-16-drafts-via-weekly-endpoint",
+      "runType": "monthly-operating-flow",
+      "summary": {
+        "pendingApprovals": 23,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 31
+      },
+      "channels": {
+        "blog": {
+          "pending": 6,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 8
+        },
+        "linkedin": {
+          "pending": 6,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 8
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 5,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 7
+        },
+        "facebook": {
+          "pending": 5,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 7
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.597Z",
+      "action": "published-blog-jcf624nc",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 6,
+        "publishedItems": 2,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 2,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.584Z",
+      "action": "blocked-facebook-1p4f0k1k",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 6,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.574Z",
+      "action": "blocked-instagram-vyjab6oz",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 5,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.565Z",
+      "action": "blocked-linkedin-ph92b8vy",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 4,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 2,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.552Z",
+      "action": "approve-jcf624nc",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 4,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.541Z",
+      "action": "approve-1p4f0k1k",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 8,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 3,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.529Z",
+      "action": "approve-vyjab6oz",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 9,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 3,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.488Z",
+      "action": "approve-ph92b8vy",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 10,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 3,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 1,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:45.425Z",
+      "action": "weekly-run-4-drafts",
+      "runType": "weekly-operating-flow",
+      "summary": {
+        "pendingApprovals": 11,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 15
+      },
+      "channels": {
+        "blog": {
+          "pending": 3,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 4
+        },
+        "linkedin": {
+          "pending": 3,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 4
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "facebook": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:31.064Z",
+      "action": "published-blog-f72djeoy",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:31.046Z",
+      "action": "blocked-facebook-ky1wliww",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 3,
+        "publishedItems": 0,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:31.038Z",
+      "action": "blocked-instagram-f2ohygb8",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 2,
+        "publishedItems": 0,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:31.028Z",
+      "action": "blocked-linkedin-u6ewqg2j",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 1,
+        "publishedItems": 0,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:31.002Z",
+      "action": "approve-f72djeoy",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 4,
+        "blockedPublishes": 0,
+        "publishedItems": 0,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:30.988Z",
+      "action": "approve-ky1wliww",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 0,
+        "publishedItems": 1,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:30.952Z",
+      "action": "approve-f2ohygb8",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 1,
+        "publishedItems": 1,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:30.845Z",
+      "action": "approve-u6ewqg2j",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 2,
+        "publishedItems": 1,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:30.765Z",
+      "action": "weekly-run-4-drafts",
+      "runType": "weekly-operating-flow",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 11
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 3
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 3
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:16.043Z",
+      "action": "published-blog-f72djeoy",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 3,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 3,
+        "publishedItems": 1,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 1,
+          "approved": 0,
+          "published": 1,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 0,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:16.030Z",
+      "action": "blocked-facebook-ky1wliww",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 3,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 3,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 0,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:16.024Z",
+      "action": "blocked-instagram-f2ohygb8",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 3,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 2,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:16.015Z",
+      "action": "blocked-linkedin-u6ewqg2j",
+      "runType": "publish",
+      "summary": {
+        "pendingApprovals": 3,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 1,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 1,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:16.007Z",
+      "action": "approve-f72djeoy",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 3,
+        "approvedWaitingToPublish": 4,
+        "blockedPublishes": 0,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:16.001Z",
+      "action": "approve-ky1wliww",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 4,
+        "approvedWaitingToPublish": 3,
+        "blockedPublishes": 0,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:15.989Z",
+      "action": "approve-f2ohygb8",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 5,
+        "approvedWaitingToPublish": 2,
+        "blockedPublishes": 0,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 0,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:15.975Z",
+      "action": "approve-u6ewqg2j",
+      "runType": "approval",
+      "summary": {
+        "pendingApprovals": 6,
+        "approvedWaitingToPublish": 1,
+        "blockedPublishes": 0,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 1,
+          "approved": 1,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    },
+    {
+      "ranAt": "2026-04-29T00:49:15.941Z",
+      "action": "weekly-run-4-drafts",
+      "runType": "weekly-operating-flow",
+      "summary": {
+        "pendingApprovals": 7,
+        "approvedWaitingToPublish": 0,
+        "blockedPublishes": 0,
+        "publishedItems": 0,
+        "totalItems": 7
+      },
+      "channels": {
+        "blog": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "linkedin": {
+          "pending": 2,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 2
+        },
+        "twitter": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "instagram": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        },
+        "facebook": {
+          "pending": 1,
+          "approved": 0,
+          "published": 0,
+          "blocked": 0,
+          "total": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+/* Public-facing questionnaire — dark editorial, Poppins, teal accent.
+   Tokens here mirror _platform/foundation/brand/BRAND_GUIDELINES.md.
+   Chunk 4 will refactor these onto shared brand tokens. */
+
+.shell {
+  min-height: 100vh;
+  background: #141414;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-poppins, "Poppins"), -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.55;
+  padding: 64px 24px 96px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.doc {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ────── Cover ────── */
+
+.cover {
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  margin-bottom: 56px;
+}
+
+.wordmark {
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 0 0 96px 0;
+}
+.plus {
+  color: #2BE9D9;
+  font-weight: 500;
+}
+
+.coverEyebrow {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2BE9D9;
+  margin: 0 0 18px 0;
+}
+
+.coverTitle {
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 32px 0;
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.titleEm {
+  color: #2BE9D9;
+}
+
+.coverLede {
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.55;
+  margin: 0 0 22px 0;
+  max-width: 580px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.coverMeta {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  padding-top: 18px;
+  margin-top: 40px;
+}
+
+/* ────── Section ────── */
+
+.section {
+  padding: 48px 0 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.section:first-of-type {
+  border-top: none;
+}
+
+.secEyebrow {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2BE9D9;
+  margin: 0 0 12px 0;
+}
+
+.secTitle {
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 38px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.secSubtitle {
+  color: rgba(255, 255, 255, 0.42);
+  font-weight: 300;
+}
+
+.secOpener {
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0 0 32px 0;
+  max-width: 580px;
+}
+
+/* ────── Question ────── */
+
+.question {
+  margin: 0 0 36px 0;
+}
+
+.qNum {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 0 0 4px 0;
+}
+
+.qText {
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.98);
+  margin: 0 0 4px 0;
+}
+
+.qHelp {
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0 0 14px 0;
+}
+
+/* ────── Inputs ────── */
+
+.input,
+.textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.025);
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 12px 14px;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.98);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:focus,
+.textarea:focus {
+  border-bottom-color: #2BE9D9;
+  background: rgba(43, 233, 217, 0.04);
+}
+
+.input {
+  height: 44px;
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.textareaTall {
+  min-height: 160px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(255, 255, 255, 0.30);
+}
+
+/* ────── Choice options ────── */
+
+.opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+
+.optsSingle {
+  grid-template-columns: 1fr;
+}
+
+.optsThree {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+@media (max-width: 600px) {
+  .opts,
+  .optsThree {
+    grid-template-columns: 1fr;
+  }
+}
+
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px 8px 0;
+  font-weight: 300;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.4;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.opt:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.opt input {
+  margin: 4px 0 0 0;
+  accent-color: #2BE9D9;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.optChecked {
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.otherLabel {
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 16px 0 6px 0;
+}
+
+/* ────── Honeypot ────── */
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ────── Submit area ────── */
+
+.submitArea {
+  padding: 56px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 24px;
+  text-align: center;
+}
+
+.submitNote {
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0 0 24px 0;
+}
+
+.submitBtn {
+  background: linear-gradient(180deg, #3DFFE4 0%, #00E5C4 45%, #00B8A0 100%);
+  color: #062621;
+  border: none;
+  padding: 18px 44px;
+  border-radius: 999px;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 32px -8px rgba(43, 233, 217, 0.32);
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -8px rgba(43, 233, 217, 0.5);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.errorBox {
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.4);
+  border-radius: 4px;
+  padding: 16px;
+  margin: 24px 0;
+  color: rgba(255, 200, 200, 0.95);
+  font-size: 14px;
+}
+
+.fieldError {
+  color: rgba(255, 150, 150, 0.95);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.savedNote {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  text-align: right;
+  margin: 0 0 24px 0;
+}

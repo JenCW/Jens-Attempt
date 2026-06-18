@@ -1,0 +1,90 @@
+@import url("../../../../_platform/foundation/brand/tokens.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-poppins: "Poppins";
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg-primary);
+    color: var(--fg1);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .client-view h1,
+  .client-view h2,
+  .client-view h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .admin-view {
+    background: var(--bg-deep);
+    color: var(--fg1);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .admin-input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #e8e6ea;
+    font-size: 14px;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .admin-input::placeholder { color: #888; }
+  .admin-input:focus { border-color: rgba(255,255,255,0.25); }
+
+  .admin-select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #e8e6ea;
+    font-size: 14px;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .admin-select:focus { border-color: rgba(255,255,255,0.25); }
+}
+
+@layer utilities {
+  .text-caps {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .gold-line {
+    border-top: 1px solid var(--gold);
+    opacity: 0.4;
+  }
+
+  .signature-canvas {
+    touch-action: none;
+    cursor: crosshair;
+    background: transparent;
+  }
+}

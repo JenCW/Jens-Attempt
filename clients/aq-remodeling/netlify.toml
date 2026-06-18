@@ -1,0 +1,35 @@
+[build]
+  publish = "."
+
+[build.environment]
+  # Client ID for unified lead intake
+  CLIENT_ID = "aq-remodeling"
+
+# Netlify Functions live under this directory in this repository.
+[functions]
+directory = "netlify/functions"
+
+# API route for lead intake (Netlify Function)
+[[redirects]]
+  from = "/api/lead/intake"
+  to = "/.netlify/functions/lead-intake"
+  status = 200
+
+# Force HTTPS
+[[redirects]]
+  from = "http://aqremodelinginc.com/*"
+  to = "https://aqremodelinginc.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.aqremodelinginc.com/*"
+  to = "https://aqremodelinginc.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.aqremodelinginc.com/*"
+  to = "https://aqremodelinginc.com/:splat"
+  status = 301
+  force = true

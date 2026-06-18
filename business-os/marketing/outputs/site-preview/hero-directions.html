@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>branded+Flow — Hero directions</title>
+<!--
+  Three bold hero directions for branded+Flow, all on the canonical brand
+  (dark editorial + teal, Poppins, exact approved button). Fixes the feedback:
+  not cramped, atmospheric (not flat black), matching button, type that grabs.
+  Toggle at top-left. Built 2026-06-13.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Poppins',sans-serif; --font-sans:'Poppins',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --bg:#141414; --bg-deep:#0E0E0E; --bg-elev:#1C1C1A;
+  --fg1:rgba(255,255,255,.98); --fg2:rgba(255,255,255,.82); --fg3:rgba(255,255,255,.60); --fg4:rgba(255,255,255,.40);
+  --accent:#21B9B2; --bright:#2BE9D9; --light:#80F2E8; --deep:#094856;
+  --grad:linear-gradient(112deg,#052229 0%,#094856 14%,#21B9B2 31%,#2BE9D9 52%,#80F2E8 62%,#1CA19E 78%,#052229 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg1);font-family:var(--font-sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(43,233,217,.3);color:#04221f}
+
+/* grain overlay for atmosphere (sits over everything, very subtle) */
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* exact approved button: full teal gradient face + 45° hard cast shadow */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-family:var(--font-sans);
+  font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1;padding:19px 40px;border-radius:999px;text-decoration:none;cursor:pointer;border:0;color:#E8FFFC;
+  background:var(--grad);background-size:240% 100%;background-position:0% 50%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(5,34,41,.72),8px 9px 0 rgba(20,125,129,.58),16px 17px 28px rgba(0,0,0,.38);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),background-position .58s var(--ease)}
+.btn:hover{transform:translate(-4px,-4px);background-position:100% 50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),15px 17px 0 rgba(20,125,129,.58),24px 26px 32px rgba(0,0,0,.42)}
+.btn svg{width:15px;height:15px;transition:transform .28s var(--ease)}.btn:hover svg{transform:translateX(5px)}
+.btn.ghost{color:var(--fg1);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1.25px solid rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),8px 9px 0 rgba(255,255,255,.06),16px 17px 26px rgba(0,0,0,.3)}
+.btn.ghost:hover{color:#E8FFFC;border-color:rgba(43,233,217,.6);background:linear-gradient(112deg,#094856,#147D81 40%,#21B9B2);transform:translate(-4px,-4px)}
+
+.eyebrow{font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.18em;color:var(--bright);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--accent)}
+.wordmark{font-family:var(--font-display);display:inline-flex;align-items:baseline;letter-spacing:-.052em}
+.wordmark .b{font-weight:300;font-size:.965em;margin-right:-.058em}.wordmark .plus{color:var(--bright);font-weight:500;font-size:.9em;margin:0 -.052em}.wordmark .f{font-weight:600;font-size:1.06em;letter-spacing:-.064em}
+.glow{color:var(--bright);text-shadow:0 0 28px rgba(43,233,217,.55),0 0 60px rgba(43,233,217,.25)}
+
+/* toggle */
+.toggle{position:fixed;top:18px;left:18px;z-index:80;display:flex;gap:6px;background:rgba(10,10,10,.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px}
+.toggle button{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--fg3);background:transparent;border:0;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.toggle button.on{color:#04221f;background:var(--bright)}
+.scene{display:none;min-height:100vh}.scene.on{display:block}
+
+/* ============ DIRECTION 1 — CINEMATIC SPOTLIGHT ============ */
+#s1{position:relative;display:grid;place-items:center;text-align:center;padding:120px 24px;overflow:hidden}
+#s1 .glow-bg{position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 50% 38%,rgba(33,185,178,.22),transparent 70%),
+  radial-gradient(40% 40% at 50% 30%,rgba(43,233,217,.18),transparent 65%),
+  radial-gradient(120% 90% at 50% 120%,rgba(9,72,86,.5),transparent 70%);
+  animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.85}50%{opacity:1;transform:scale(1.03)}}
+#s1 .ring{position:absolute;width:min(720px,92vw);aspect-ratio:1;border:1px dashed rgba(43,233,217,.18);border-radius:50%;top:8%;animation:spin 40s linear infinite}
+#s1 .ring.r2{width:min(520px,70vw);top:16%;border-color:rgba(43,233,217,.1);animation-duration:28s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s1 .in{position:relative;max-width:1000px;display:grid;gap:30px;justify-items:center}
+#s1 .eyebrow{justify-content:center}
+#s1 h1{font-family:var(--font-display);font-weight:300;font-size:clamp(46px,8vw,118px);line-height:.98;letter-spacing:-.05em}
+#s1 .lead{font-size:clamp(19px,1.9vw,24px);color:var(--fg2);max-width:60ch;line-height:1.6}
+#s1 .ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.fade>*{opacity:0;animation:fu 1s var(--ease) forwards}
+.fade>*:nth-child(1){animation-delay:.1s}.fade>*:nth-child(2){animation-delay:.28s}.fade>*:nth-child(3){animation-delay:.46s}.fade>*:nth-child(4){animation-delay:.64s}.fade>*:nth-child(5){animation-delay:.82s}
+@keyframes fu{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ============ DIRECTION 2 — KINETIC GRADIENT ============ */
+#s2{position:relative;min-height:100vh;display:grid;align-content:center;padding:140px 6vw 80px;overflow:hidden}
+#s2 .flowbg{position:absolute;inset:0;opacity:.5;background:linear-gradient(115deg,#052229 0%,#094856 20%,#147D81 38%,#2BE9D9 52%,#80F2E8 60%,#1CA19E 78%,#052229 100%);background-size:300% 300%;animation:flow 14s ease infinite;filter:blur(60px)}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#s2 .vign{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%,transparent 30%,rgba(20,20,20,.7) 70%,#141414 100%)}
+#s2 .in{position:relative;max-width:1280px;margin-inline:auto}
+#s2 h1{font-family:var(--font-display);font-weight:300;font-size:clamp(52px,10vw,150px);line-height:.92;letter-spacing:-.055em;margin:24px 0 26px}
+#s2 .kinetic{display:block;overflow:hidden}
+#s2 .kinetic span{display:inline-block;animation:rise 1s var(--ease) both}
+#s2 .kinetic:nth-child(2) span{animation-delay:.12s}#s2 .kinetic:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+#s2 .lead{font-size:clamp(20px,1.9vw,26px);color:var(--fg1);max-width:54ch;line-height:1.55;font-weight:300}
+#s2 .ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+#s2 .marquee{position:absolute;bottom:34px;left:0;width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#s2 .marquee div{display:inline-flex;gap:40px;white-space:nowrap;font-family:var(--font-mono);font-size:13px;letter-spacing:.2em;color:var(--fg3);animation:march 26s linear infinite}
+#s2 .marquee b{color:var(--bright);font-weight:500}
+@keyframes march{to{transform:translateX(-50%)}}
+
+/* ============ DIRECTION 3 — EDITORIAL OVERLAP + LIGHT BAND ============ */
+#s3{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;overflow:hidden}
+@media(max-width:920px){#s3{grid-template-columns:1fr}}
+#s3 .left{position:relative;padding:140px 5vw 80px clamp(24px,6vw,90px);display:grid;align-content:center;gap:26px;z-index:2}
+#s3 .left::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 0% 40%,rgba(33,185,178,.16),transparent 60%)}
+#s3 .left>*{position:relative}
+#s3 h1{font-family:var(--font-display);font-weight:300;font-size:clamp(48px,7vw,104px);line-height:.96;letter-spacing:-.05em}
+#s3 h1 em{font-style:normal;color:var(--bright);font-weight:400}
+#s3 .lead{font-size:clamp(19px,1.6vw,23px);color:var(--fg2);max-width:48ch;line-height:1.6}
+#s3 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+/* the light contrast band the brand calls for */
+#s3 .right{position:relative;background:linear-gradient(155deg,#F4F3EF 0%,#E8E7E1 100%);display:grid;place-items:center;padding:60px 5vw;overflow:hidden}
+#s3 .right::after{content:'';position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 20%,rgba(33,185,178,.16),transparent 60%)}
+#s3 .panel{position:relative;width:100%;max-width:380px;background:#141414;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:24px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(-2deg);transition:transform .5s var(--ease)}
+#s3 .panel:hover{transform:rotate(0deg) translateY(-6px)}
+#s3 .panel .ph{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+#s3 .panel .live{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--bright);display:inline-flex;gap:8px;align-items:center}
+#s3 .panel .live i{width:8px;height:8px;border-radius:50%;background:var(--bright);animation:pl 2s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(43,233,217,.5)}70%{box-shadow:0 0 0 8px rgba(43,233,217,0)}}
+#s3 .panel .row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+#s3 .panel .row:last-child{border:0}
+#s3 .panel .row .ic{width:30px;height:30px;border-radius:6px;background:rgba(43,233,217,.12);border:1px solid rgba(43,233,217,.35);display:grid;place-items:center;color:var(--bright);flex-shrink:0}
+#s3 .panel .row b{display:block;font-weight:500;color:var(--fg1)}#s3 .panel .row span{color:var(--fg3);font-size:12.5px}
+#s3 .badge{position:absolute;top:40px;left:-14px;background:var(--bright);color:#04221f;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;padding:8px 16px;border-radius:6px;z-index:3;box-shadow:6px 7px 0 rgba(9,72,86,.5)}
+
+/* note bar */
+.note{position:fixed;bottom:0;left:0;width:100%;z-index:70;background:rgba(10,10,10,.82);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);padding:12px 20px;text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--fg3)}
+.note b{color:var(--bright);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fade>*{opacity:1!important;transform:none!important}#s2 .kinetic span{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="toggle">
+  <button class="on" data-s="1">01 · CINEMATIC</button>
+  <button data-s="2">02 · KINETIC</button>
+  <button data-s="3">03 · EDITORIAL</button>
+</div>
+
+<!-- DIRECTION 1 — CINEMATIC SPOTLIGHT (centered, atmospheric, the recognition jolt big) -->
+<section class="scene on" id="s1">
+  <div class="glow-bg"></div>
+  <span class="ring"></span><span class="ring r2"></span>
+  <div class="in fade">
+    <span class="eyebrow">branded+Flow · remodelers first</span>
+    <h1>It is 9:40 at night.<br>You are still the one <span class="glow">answering the phone.</span></h1>
+    <p class="lead">A done-for-you AI front office for residential remodelers. Every call answered, every follow-up handled, every next step visible in one Hub — so you are not the only one holding it.</p>
+    <div class="ctas">
+      <a class="btn" href="#">Thirty minutes on Zoom <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn ghost" href="#">See the five pillars</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTION 2 — KINETIC GRADIENT (huge moving atmosphere, type rises in) -->
+<section class="scene" id="s2">
+  <div class="flowbg"></div><div class="vign"></div>
+  <div class="in">
+    <span class="eyebrow">Brand. Automate. Nurture.</span>
+    <h1>
+      <span class="kinetic"><span>Your whole front</span></span>
+      <span class="kinetic"><span>office — <em class="glow" style="font-style:normal;font-weight:400">handled.</em></span></span>
+    </h1>
+    <p class="lead">While you are on the job, someone else is answering your phone, chasing the quote, and booking the estimate. Built for residential remodelers. Run end to end.</p>
+    <div class="ctas">
+      <a class="btn" href="#">Thirty minutes on Zoom <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn ghost" href="#">See how it works</a>
+    </div>
+  </div>
+  <div class="marquee"><div><span>ANSWER</span><span>·</span><span>TRIAGE</span><span>·</span><span>FOLLOW-UP</span><span>·</span><span>VISIBILITY</span><span>·</span><b>THE HUB</b><span>·</span><span>ANSWER</span><span>·</span><span>TRIAGE</span><span>·</span><span>FOLLOW-UP</span><span>·</span><span>VISIBILITY</span><span>·</span><b>THE HUB</b><span>·</span></div></div>
+</section>
+
+<!-- DIRECTION 3 — EDITORIAL OVERLAP + LIGHT BAND (asymmetric, depth, the light contrast band) -->
+<section class="scene" id="s3">
+  <div class="left">
+    <span class="eyebrow">remodelers first · southern california</span>
+    <h1>The front office <em>shouldn't</em> fall on you.</h1>
+    <p class="lead">You answer calls between jobs. You follow up late, or never. branded+Flow is the AI front office that catches all of it — calls, follow-up, presence, and visibility — in one Hub.</p>
+    <div class="ctas">
+      <a class="btn" href="#">Thirty minutes on Zoom <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn ghost" href="#">See the five pillars</a>
+    </div>
+  </div>
+  <div class="right">
+    <span class="badge">LIVE · 9:41 PM</span>
+    <div class="panel">
+      <div class="ph"><span class="live"><i></i>FRONT OFFICE</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--fg4)">TODAY</span></div>
+      <div class="row"><span class="ic">↳</span><span><b>New inquiry answered</b><span>Kitchen remodel — Laguna Niguel</span></span></div>
+      <div class="row"><span class="ic">◷</span><span><b>Follow-up sent</b><span>While you were on site</span></span></div>
+      <div class="row"><span class="ic">✓</span><span><b>Estimate booked</b><span>Tuesday, 9:00 AM</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="note">Three directions — same brand, same button. Flip <b>01 / 02 / 03</b> top-left. Tell me which vibe is right and I build the whole page in it.</div>
+
+<script>
+var btns=document.querySelectorAll('.toggle button'),scenes=document.querySelectorAll('.scene');
+btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  scenes.forEach(function(s){s.classList.remove('on')});
+  document.getElementById('s'+b.dataset.s).classList.add('on');
+  // retrigger entrance animations
+  var sc=document.getElementById('s'+b.dataset.s);sc.querySelectorAll('.fade,.kinetic').forEach(function(el){el.style.animation='none';el.offsetHeight;el.style.animation=''});
+});});
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+{
+  "activities": [
+    {
+      "agent": "Sales Agent Runtime",
+      "action": "API server started",
+      "timestamp": "2026-05-18T21:20:56.766Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Sales Agent Runtime",
+      "action": "API server started",
+      "timestamp": "2026-05-18T21:20:38.042Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to KB Home San Diego Design Studio",
+      "timestamp": "2026-05-18T20:41:57.134Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Century Bay Builders",
+      "timestamp": "2026-05-18T20:41:12.163Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Element Homes - Custom Home Builders",
+      "timestamp": "2026-05-18T20:40:48.829Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to CT Homes, LLC",
+      "timestamp": "2026-05-18T20:40:35.692Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Business Owner's company",
+      "timestamp": "2026-05-18T20:38:51.020Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Business Owner's company",
+      "timestamp": "2026-05-18T20:38:45.079Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Kara's company",
+      "timestamp": "2026-05-18T20:38:39.199Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Business Owner's company",
+      "timestamp": "2026-05-18T20:38:34.445Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Business Owner's company",
+      "timestamp": "2026-05-18T20:38:29.504Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Business Owner",
+      "timestamp": "2026-05-18T20:38:20.175Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Hhh Hhh",
+      "timestamp": "2026-05-18T20:38:17.010Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Outreach Writer",
+      "action": "added outreach to Business Owner",
+      "timestamp": "2026-05-18T20:38:14.121Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Sales Agent Runtime",
+      "action": "API server started",
+      "timestamp": "2026-05-18T20:38:04.295Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T15:55:43.014Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — Apify run status: RUNNING",
+      "timestamp": "2026-04-27T09:49:50.067Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "synthesized 5 prospect drafts",
+      "timestamp": "2026-04-27T09:48:50.226Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T09:47:56.470Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scanned 17 prospects in Orange County, California",
+      "timestamp": "2026-04-27T01:39:42.481Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:37:47.021Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — Apify run status: RUNNING",
+      "timestamp": "2026-04-27T01:37:39.056Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "synthesized 5 prospect drafts",
+      "timestamp": "2026-04-27T01:37:31.740Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:36:28.881Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — APIFY_API_TOKEN not set",
+      "timestamp": "2026-04-27T01:26:35.355Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:26:10.010Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — APIFY_API_TOKEN not set",
+      "timestamp": "2026-04-27T01:26:00.223Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:25:49.035Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — APIFY_API_TOKEN not set",
+      "timestamp": "2026-04-27T01:23:49.725Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:23:43.662Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — Apify run status: RUNNING",
+      "timestamp": "2026-04-27T01:14:24.055Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:12:41.569Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scanned 18 prospects in Orange County, California",
+      "timestamp": "2026-04-27T01:12:15.129Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:09:05.936Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — Apify run status: RUNNING",
+      "timestamp": "2026-04-27T01:08:26.424Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — Apify run status: RUNNING",
+      "timestamp": "2026-04-27T01:05:58.776Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scan skipped — Apify run status: RUNNING",
+      "timestamp": "2026-04-27T01:04:12.574Z",
+      "status": "skipped"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T01:02:29.242Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Promotion",
+      "action": "promoted Superior ADUs - ADU Builders Orange County into lead pipeline",
+      "timestamp": "2026-04-27T00:32:25.291Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T00:32:16.695Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "synthesized 5 prospect drafts",
+      "timestamp": "2026-04-27T00:28:17.515Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "synthesized 5 prospect drafts",
+      "timestamp": "2026-04-27T00:27:18.454Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Prospect Radar",
+      "action": "scanned 15 prospects in Orange County, California",
+      "timestamp": "2026-04-27T00:26:34.723Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-27T00:23:52.657Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-26T20:20:27.215Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-04-20T18:37:48.752Z",
+      "status": "completed"
+    }
+  ]
+}

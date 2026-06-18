@@ -1,0 +1,78 @@
+{
+  "name": "🔥 Internal: Render Warm-Up Cron (Every 10 min)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 10 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://bf-context-stream.onrender.com/health",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "ping-bf-signal",
+      "name": "Ping BF-Signal (bf-signal)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://brandedflow.onrender.com/health",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "ping-mcp-server",
+      "name": "Ping MCP Server",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 380],
+      "continueOnFail": true
+    }
+  ],
+  "connections": {
+    "Every 10 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Ping BF-Signal (bf-signal)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ping MCP Server",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {}
+}

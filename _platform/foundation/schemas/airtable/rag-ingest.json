@@ -1,0 +1,38 @@
+[
+  {
+    "base_id": "appYXzdeB0MUlwqFN",
+    "table_name": "Leads",
+    "title_field": "First Name",
+    "content_fields": ["Last Name", "Email", "Phone", "Client ID", "Source", "Status", "Timeline", "City", "State", "Loan Purpose", "Pain Points", "Quality Assessment", "Recommended Services", "UTM CAMPAIGN", "Follow-up Status", "Custom Data"]
+  },
+  {
+    "base_id": "appYXzdeB0MUlwqFN",
+    "table_name": "Ad Campaigns",
+    "title_field": "Campaign Name",
+    "content_fields": ["Objective", "Platforms", "Original Content", "Ad Variation 1", "Ad Variation 2", "Ad Variation 3", "Headlines", "AB Test Plan", "Targeting Notes", "Status", "Results"]
+  },
+  {
+    "base_id": "appYXzdeB0MUlwqFN",
+    "table_name": "Content Calendar",
+    "title_field": "Hook",
+    "content_fields": ["Platform", "Content Type", "Full Copy", "Visual Direction", "CTA", "Status", "Engagement Notes"]
+  },
+  {
+    "base_id": "appYXzdeB0MUlwqFN",
+    "table_name": "Activity Log",
+    "title_field": "Action Type",
+    "content_fields": ["Agent", "Related Record", "Details", "Status", "Timestamp"]
+  },
+  {
+    "base_id": "appYXzdeB0MUlwqFN",
+    "table_name": "Owner Ideas",
+    "title_field": "Idea",
+    "content_fields": ["Category", "Summary", "Source", "Status"]
+  },
+  {
+    "base_id": "appYXzdeB0MUlwqFN",
+    "table_name": "FieldFlow Trades",
+    "title_field": "Name",
+    "content_fields": ["Contact Name", "Phone", "Email", "Trade Category", "Builder Slug", "Active", "Notes"]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "name": "fieldflow-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p ./tsconfig.json"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@radix-ui/react-checkbox": "^1.1.4",
+    "@radix-ui/react-dialog": "^1.1.4",
+    "@radix-ui/react-scroll-area": "^1.2.3",
+    "@tanstack/react-query": "^5.84.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "framer-motion": "^11.16.4",
+    "lucide-react": "^0.475.0",
+    "netlify-identity-widget": "^1.9.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.28.0",
+    "serialize-javascript": "^7.0.5",
+    "sharp": "^0.33.5",
+    "tailwind-merge": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/netlify-identity-widget": "^1.9.6",
+    "@types/node": "^25.3.0",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3",
+    "vite": "^6.1.0",
+    "vite-plugin-pwa": "^0.21.1"
+  }
+}

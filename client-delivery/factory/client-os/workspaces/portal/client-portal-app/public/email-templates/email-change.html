@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm email change</title>
+  <link rel="stylesheet" href="email-templates.css" />
+</head>
+<body class="email-body">
+  <div class="email-container">
+    <p class="email-brand">branded+flow</p>
+    <h1 class="email-heading">Confirm change of email</h1>
+    <p class="email-text">You requested to change your email from {{ .Email }} to {{ .NewEmail }}. Click the link below to confirm.</p>
+    <p class="email-cta-wrap"><a href="{{ .ConfirmationURL }}" class="email-cta">Confirm new email</a></p>
+    <p class="email-muted">If you didn't request this change, you can ignore this email.</p>
+    <p class="email-footer">Brand. Automate. Nurture. · brandedandflow.com</p>
+  </div>
+</body>
+</html>

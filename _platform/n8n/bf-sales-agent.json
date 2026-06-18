@@ -1,0 +1,188 @@
+{
+  "name": "BF Sales Agent",
+  "nodes": [
+    {
+      "id": "bc7ad9df-0916-46a3-b7d6-1c829d58675b",
+      "name": "Daily 8am PT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 16,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "50a5a997-1324-43f2-8f9f-d6ec0d7820cb",
+      "name": "Get Overdue Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tblgBfPe1cOgwnQHr?filterByFormula=' + encodeURIComponent('AND(OR({Follow-up Status}=\"Pending\", {Follow-up Status}=\"Overdue\"), {Email} != \"\")') + '&maxRecords=10' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "5fa56ddb-1b4b-4288-8a55-ce04ca0e73b3",
+      "name": "Get New Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        840,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tblgBfPe1cOgwnQHr?filterByFormula=' + encodeURIComponent('AND(OR({Follow-up Status}=\"\", {Follow-up Status}=\"New\"), {Email} != \"\")') + '&maxRecords=10' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2e2e5f1e-ce17-44ad-9b87-1d8785ea5865",
+      "name": "Summarize Pipeline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nconst data = items[0].json;\nconst records = data.records || [];\nconst newLeads = records.filter(r => r.fields && (r.fields['Follow-up Status'] === '' || r.fields['Follow-up Status'] === 'New')).length;\nconst overdue = records.filter(r => r.fields && (r.fields['Follow-up Status'] === 'Pending' || r.fields['Follow-up Status'] === 'Overdue')).length;\nreturn [{ json: { newLeads, overdue, total: records.length, timestamp: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "e50bbf79-a1d6-4d49-a0e8-157ed5786718",
+      "name": "Log to Airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tbl6XXOV3EStsgE8P",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ fields: { Timestamp: $json.timestamp, Agent: 'Sales', 'Action Type': 'Pipeline Check', Details: $json.newLeads + ' new leads, ' + $json.overdue + ' overdue follow-ups', Status: 'Success' } }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily 8am PT": {
+      "main": [
+        [
+          {
+            "node": "Get Overdue Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Overdue Leads": {
+      "main": [
+        [
+          {
+            "node": "Get New Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get New Leads": {
+      "main": [
+        [
+          {
+            "node": "Summarize Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Log to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Daily 8am PT": {
+      "recurrenceRules": []
+    }
+  },
+  "meta": {
+    "aiBuilderAssisted": true
+  },
+  "pinData": null
+}

@@ -1,0 +1,158 @@
+{
+  "runs": [
+    {
+      "startedAt": "2026-05-18T22:01:47.600Z",
+      "finishedAt": "2026-05-18T22:03:20.201Z",
+      "ok": true,
+      "artifact": {
+        "timestamp": "2026-05-18T22:03:20.199Z",
+        "runType": "monthly-operating-flow",
+        "approvalGateActive": true,
+        "generated": 3,
+        "plan": {
+          "linkedin": 12,
+          "instagram": 8,
+          "facebook": 8,
+          "blog": 4
+        },
+        "monthlyStrategyDraftStatus": "ready",
+        "monthlyCalendarDraftStatus": "pending",
+        "signalsScanned": 31,
+        "topicCheckIn": {
+          "created": true,
+          "status": "pending",
+          "id": null
+        },
+        "queueSummary": {
+          "pendingApprovals": 118,
+          "approvedWaitingToPublish": 0,
+          "blockedPublishes": 12,
+          "totalQueueItems": 138
+        },
+        "channels": {
+          "blog": {
+            "pending": 30,
+            "approved": 0,
+            "published": 8,
+            "blocked": 0,
+            "total": 38
+          },
+          "linkedin": {
+            "pending": 18,
+            "approved": 0,
+            "published": 0,
+            "blocked": 4,
+            "total": 22
+          },
+          "twitter": {
+            "pending": 3,
+            "approved": 0,
+            "published": 0,
+            "blocked": 0,
+            "total": 3
+          },
+          "instagram": {
+            "pending": 34,
+            "approved": 0,
+            "published": 0,
+            "blocked": 4,
+            "total": 38
+          },
+          "facebook": {
+            "pending": 33,
+            "approved": 0,
+            "published": 0,
+            "blocked": 4,
+            "total": 37
+          }
+        },
+        "source": {
+          "api": "http://localhost:4002",
+          "workflowStatusPath": "/workflow/status",
+          "cadence": "monthly strategy/calendar + weekly Monday topics check-in"
+        }
+      },
+      "heartbeatAt": "2026-05-18T22:03:20.199Z"
+    },
+    {
+      "startedAt": "2026-05-18T20:42:54.118Z",
+      "finishedAt": "2026-05-18T20:44:19.433Z",
+      "ok": true,
+      "artifact": {
+        "timestamp": "2026-05-18T20:44:19.432Z",
+        "runType": "monthly-operating-flow",
+        "approvalGateActive": true,
+        "generated": 3,
+        "plan": {
+          "linkedin": 12,
+          "instagram": 8,
+          "facebook": 8,
+          "blog": 4
+        },
+        "monthlyStrategyDraftStatus": "ready",
+        "monthlyCalendarDraftStatus": "pending",
+        "signalsScanned": 31,
+        "topicCheckIn": {
+          "created": true,
+          "status": "pending",
+          "id": null
+        },
+        "queueSummary": {
+          "pendingApprovals": 115,
+          "approvedWaitingToPublish": 0,
+          "blockedPublishes": 12,
+          "totalQueueItems": 135
+        },
+        "channels": {
+          "blog": {
+            "pending": 29,
+            "approved": 0,
+            "published": 8,
+            "blocked": 0,
+            "total": 37
+          },
+          "linkedin": {
+            "pending": 17,
+            "approved": 0,
+            "published": 0,
+            "blocked": 4,
+            "total": 21
+          },
+          "twitter": {
+            "pending": 2,
+            "approved": 0,
+            "published": 0,
+            "blocked": 0,
+            "total": 2
+          },
+          "instagram": {
+            "pending": 34,
+            "approved": 0,
+            "published": 0,
+            "blocked": 4,
+            "total": 38
+          },
+          "facebook": {
+            "pending": 33,
+            "approved": 0,
+            "published": 0,
+            "blocked": 4,
+            "total": 37
+          }
+        },
+        "source": {
+          "api": "http://localhost:4002",
+          "workflowStatusPath": "/workflow/status",
+          "cadence": "monthly strategy/calendar + weekly Monday topics check-in"
+        }
+      },
+      "heartbeatAt": "2026-05-18T20:44:19.432Z"
+    },
+    {
+      "startedAt": "2026-05-18T20:42:12.252Z",
+      "finishedAt": "2026-05-18T20:42:12.307Z",
+      "ok": false,
+      "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "intakeLive": false,
+  "intakePauseReason": "Pre-go-live: intake paused until Jen confirms go-live.",
+  "goLiveAt": null,
+  "scheduledGoLiveAt": null,
+  "lastDailyPulseAt": null,
+  "lastSummaryAt": null,
+  "lastSummaryOk": true,
+  "hardStops": {
+    "moneyMovementBlocked": true,
+    "productionDeployBlocked": true,
+    "unsanctionedOutboundBlocked": true
+  }
+}

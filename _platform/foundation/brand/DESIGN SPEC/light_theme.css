@@ -1,0 +1,156 @@
+/* ══════════════════════════════════════════════════════════════
+   branded+Flow — LIGHT THEME (the inverse half)
+   ──────────────────────────────────────────────────────────────
+   The approved system is dark-first. This is its complementary
+   light counterpart: SAME palette, SAME type, SAME spacing/motion
+   — only the SURFACE and TEXT roles are inverted (light paper where
+   it was dark; warm near-black ink where it was white). The teal
+   accent is untouched.
+
+   HOW IT WORKS — it remaps the existing semantic tokens inside a
+   `.bf-light` scope. Because every component reads those tokens
+   (--bg-*, --text-*, --border, --image-*, --shadow-*), wrapping any
+   existing dark component in `.bf-light` renders it in light with
+   ZERO new components and ZERO invented colors.
+
+       <body class="bf-light"> … existing markup … </body>
+   or  <section class="bf-light"> … panel … </section>
+
+   Accent stays identical. The ONLY accent nuance: bright cyan
+   (#2BE9D9) is too light to read as text on white, so on light
+   surfaces text-emphasis uses the deeper teal stop #147D81 (an
+   existing documented gradient stop — --grad-mid-a). Teal FILLS
+   (buttons, bars, ticks) keep the bright cyan.
+   ══════════════════════════════════════════════════════════════ */
+
+.bf-light {
+  /* ── SURFACES — warm paper scale (inverse of the dark scale) ──
+     Canvas is warm off-white; cards lift to pure white above it. */
+  --bg-primary:  #F6F4EF;   /* canvas — was #141414 */
+  --bg-elevated: #FFFFFF;   /* lifted card — was #1C1C1A */
+  --bg-soft:     #EFEDE6;   /* soft panel / hover tint — was #242422 */
+  --bg-deep:     #E8E5DC;   /* inset well — was #0E0E0E */
+  --footer-bg:   #ECE9E1;   /* footer band — was #0A0A0A */
+
+  /* ── TEXT — warm near-black ink, mirroring the white opacity stops ── */
+  --fg1: rgba(23,22,18,.95);   /* was rgba(255,255,255,.98) */
+  --fg2: rgba(23,22,18,.72);   /* was .82 */
+  --fg3: rgba(23,22,18,.50);   /* was .60 */
+  --fg4: rgba(23,22,18,.34);   /* was .40 */
+  --text-primary:   var(--fg1);
+  --text-secondary: var(--fg2);
+  --text-muted:     var(--fg3);
+  --text-faint:     var(--fg4);
+
+  /* ── BORDERS — ink at low alpha (was white at low alpha) ── */
+  --border:        rgba(23,22,18,.12);
+  --border-strong: rgba(23,22,18,.20);
+
+  /* ── IMAGERY — light scrim + frame; lift brightness off white ── */
+  --image-border:  rgba(23,22,18,.14);
+  --image-filter:  saturate(.86) contrast(1.05) brightness(1.0); /* @kind other */
+  --image-overlay: linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,.30) 100%); /* @kind other */
+
+  /* ── SHADOWS — soft, for white cards on paper (was heavy black) ── */
+  --shadow-subtle: 0 1px 3px rgba(23,22,18,.05);
+  --shadow-hover:  0 8px 28px rgba(23,22,18,.09);
+  --shadow-card:   0 20px 48px rgba(23,22,18,.12);
+
+  /* ── LIGHT-ONLY: legible teal for text-emphasis on white ──
+     Existing gradient stop, not a new color. Used below for em / eyebrow. */
+  --accent-text-light: #147D81;
+
+  /* paint the scope */
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+}
+
+/* ── Emphasis: deep teal on light (bright cyan is too weak on white).
+   Must use !important + the .bf-light scope to beat the system's
+   `em { color: accent-bright !important }` live-direction override. ── */
+.bf-light em,
+.bf-light .t-em,
+.bf-light .emph,
+.bf-light .accent-word {
+  color: var(--accent-text-light) !important;
+  -webkit-text-fill-color: var(--accent-text-light) !important;
+}
+/* keep the wordmark "Flow" <em> ink-colored, never teal */
+.bf-light .brand em,
+.bf-light .bf-flow,
+.bf-light .wordmark .flow,
+.bf-light .logo .flow { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+
+/* ── Eyebrow: darken accent + tick so the kicker reads on paper ── */
+.bf-light .eyebrow,
+.bf-light .t-eyebrow,
+.bf-light .kicker,
+.bf-light .component-eyebrow { color: var(--accent-text-light) !important; }
+.bf-light .eyebrow::before,
+.bf-light .t-eyebrow::before { background: var(--accent-text-light); }
+
+/* ── Accent-shadow / rotating word helpers also deepen on light ── */
+.bf-light .accent-shadow,
+.bf-light .rot,
+.bf-light strong em,
+.bf-light .triad .dot {
+  color: var(--accent-text-light) !important;
+  -webkit-text-fill-color: var(--accent-text-light) !important;
+}
+
+/* ── Inline code: keep teal-on-tint, just deepen the text for contrast ── */
+.bf-light code,
+.bf-light .t-code { color: var(--accent-text-light) !important; }
+
+/* ── Selection — accent fill, ink text (mirror of dark rule) ── */
+.bf-light ::selection { background: var(--accent-bright); color: #141414; }
+
+/* ══════════════════════════════════════════════════════════════
+   BUTTONS on light
+   Teal-filled buttons (.primary / .flash / .mint) already pop on
+   white — left untouched. Only the white-GLASS variants need a
+   light remap (their rgba(255,255,255,…) glass assumes a dark bg).
+   ══════════════════════════════════════════════════════════════ */
+
+/* Soften the chunky 3D cast so it reads on paper, not muddy.
+   (cast value inlined below — kept off the selector so it isn't read as a token) */
+
+/* Ghost → ink-glass on light */
+.bf-light .btn.ghost {
+  color: var(--fg1) !important;
+  background: linear-gradient(180deg, rgba(23,22,18,.055), rgba(23,22,18,.02)) !important;
+  border: 1.25px solid rgba(23,22,18,.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -1px 0 rgba(23,22,18,.10),
+    var(--btn-x, 6px) var(--btn-drop, 7px) 0 rgba(23,22,18,.06),
+    calc(var(--btn-x, 6px) + 8px) calc(var(--btn-drop, 7px) + 8px) 24px rgba(23,22,18,.14) !important;
+}
+.bf-light .btn.ghost:hover {
+  color: var(--btn-text-light) !important;
+  border-color: rgba(20,125,129,.55) !important;
+}
+
+/* Outline / nav-cta teal-outline → deepen teal so it reads on white */
+.bf-light .btn.outline,
+.bf-light .nav-cta {
+  color: var(--accent-text-light) !important;
+  background: linear-gradient(180deg, rgba(43,233,217,.14), rgba(43,233,217,.05)) !important;
+  border: 1.25px solid rgba(20,125,129,.42) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SURFACE HELPERS — quick blocks that read the remapped tokens.
+   Use inside .bf-light to build light cards/panels fast.
+   ══════════════════════════════════════════════════════════════ */
+.bf-light .lt-canvas   { background: var(--bg-primary); }
+.bf-light .lt-card     { background: var(--bg-elevated); border: 1px solid var(--border); }
+.bf-light .lt-soft     { background: var(--bg-soft); }
+.bf-light .lt-well     { background: var(--bg-deep); }
+
+/* Plate accent bar — the 2px×32px teal mark, same as dark cards */
+.bf-light .lt-plate { position: relative; }
+.bf-light .lt-plate::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 2px; height: 32px; background: var(--accent-bright);
+}

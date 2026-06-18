@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>branded+Flow — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1C2E; --navy:#16304A; --teal:#12B5A6; --teal-dk:#0E8C82;
+    --amber:#F4A14A; --coral:#EF6B5E; --white:#FFFFFF; --tint:#EEF4F6; --tint2:#F6FAFB;
+    --text:#1E2A38; --muted:#667C8C; --line:#D8E2E8;
+    --sans:'Poppins',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-dk);font-weight:500}
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:30px;font-weight:700;color:var(--ink);margin:10px 0 6px;letter-spacing:-.01em}
+  .lead{font-size:16px;color:var(--muted);max-width:680px;margin-bottom:36px}
+  /* wordmark helper */
+  .wm{font-family:var(--sans);letter-spacing:-.01em}
+  .wm .b{font-weight:300}
+  .wm .p{font-weight:700;color:var(--teal)}
+  .wm .f{font-weight:700}
+
+  /* HERO */
+  .hero{background:var(--ink);color:var(--white);padding:96px 0 84px;border:none;position:relative;overflow:hidden}
+  .hero .blob{position:absolute;border-radius:50%;background:var(--navy);opacity:.55}
+  .hero .b1{width:420px;height:420px;top:-160px;right:-120px}
+  .hero .b2{width:300px;height:300px;bottom:-150px;right:160px;background:#12354F}
+  .hero .eyebrow{color:var(--teal)}
+  .hero-mark{font-size:84px;line-height:1;margin:18px 0 22px}
+  .hero-mark .f{color:var(--white)}
+  .hero-tag{font-size:21px;font-weight:300;color:#CFE0EA;max-width:620px}
+  .hero-tag b{font-weight:700;color:var(--white)}
+  .hero-sub{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7E98AC;margin-top:30px}
+
+  /* logo blocks */
+  .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+  .logo-card{border:1px solid var(--line);border-radius:14px;padding:38px;display:flex;align-items:center;justify-content:center;min-height:150px}
+  .logo-card.dark{background:var(--ink);border-color:var(--ink)}
+  .logo-card.dark .wm{color:#fff}
+  .logo-card .wm{font-size:40px}
+  .caption{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .construct{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .chip{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--tint2);min-width:150px}
+  .chip .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+  .chip .v{font-size:15px;color:var(--ink);font-weight:600}
+
+  /* motif */
+  .motif-row{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0 8px}
+  .motif{font-size:34px;background:var(--tint);border-radius:12px;padding:20px 26px}
+  .pushback{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+  .pb{border-radius:14px;padding:28px;border:1.5px solid var(--line)}
+  .pb.good{border-color:var(--teal);background:#E9F7F5}
+  .pb.bad{border-color:#F0C9C2;background:#FBEDEA}
+  .pb .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:14px;display:inline-block}
+  .pb.good .tag{color:var(--teal-dk)}
+  .pb.bad .tag{color:#B5483A}
+  .pb .demo{font-size:38px;margin:6px 0 14px}
+  .pb p{font-size:13.5px;color:var(--text)}
+  /* the "bad" demo: colored B and F */
+  .bad .wm .b-letter{color:var(--teal)}
+  .bad .wm .f-letter{color:var(--amber)}
+  .bad .wm .p{color:var(--muted)}
+
+  /* color palette */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .sw .chiparea{height:96px}
+  .sw .meta{padding:12px 14px}
+  .sw .nm{font-weight:600;font-size:14px;color:var(--ink)}
+  .sw .hex{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
+  .sw .use{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.35}
+  .palette-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:30px 0 14px}
+
+  /* type */
+  .type-row{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+  .type-row .spec{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);width:230px;flex-shrink:0}
+  .t-h1{font-size:44px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+  .t-h2{font-size:30px;font-weight:600;color:var(--ink)}
+  .t-h3{font-size:21px;font-weight:600;color:var(--ink)}
+  .t-body{font-size:16px;font-weight:400;color:var(--text)}
+  .t-eye{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-dk)}
+
+  /* buttons */
+  .btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .btn{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:14px 26px;border-radius:10px;border:none;cursor:default}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-amber{background:var(--amber);color:var(--ink)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+
+  /* voice */
+  .voice{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .vcard{border-radius:14px;padding:26px}
+  .vcard.do{background:#E9F7F5;border:1px solid var(--teal)}
+  .vcard.dont{background:var(--tint);border:1px solid var(--line)}
+  .vcard h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .vcard.do h4{color:var(--teal-dk)} .vcard.dont h4{color:var(--muted)}
+  .vcard li{list-style:none;font-size:14px;margin-bottom:10px;padding-left:22px;position:relative}
+  .vcard.do li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+  .vcard.dont li::before{content:"✕";position:absolute;left:0;color:var(--coral);font-weight:700}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:12px;font-family:var(--mono);letter-spacing:.1em}
+  @media(max-width:760px){
+    .logo-grid,.pushback,.swatches,.voice{grid-template-columns:1fr}
+    .hero-mark{font-size:56px}.type-row .spec{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow">Brand Guidelines · v1 · June 2026</div>
+    <div class="hero-mark wm"><span class="b">branded</span><span class="p">+</span><span class="f">Flow</span></div>
+    <div class="hero-tag"><b>"Done-For-You" AI Systems for Builders.</b> Not another app to learn. We build them. We run them. You forget them.</div>
+    <div class="hero-sub">Poppins · Ink Navy · Teal · Amber · the +mark</div>
+  </div>
+</header>
+
+<!-- WORDMARK -->
+<section><div class="wrap">
+  <div class="eyebrow">01 — The Wordmark</div>
+  <h2>branded+Flow</h2>
+  <p class="lead">Lowercase, light "branded" — a colored "+" — bold "Flow." No space. The light-to-bold shift carries the eye into the name; the "+" is the single colored accent. Never recolor the letters; let weight do the work.</p>
+  <div class="logo-grid">
+    <div><div class="logo-card"><span class="wm"><span class="b">branded</span><span class="p">+</span><span class="f" style="color:var(--ink)">Flow</span></span></div><div class="caption">On light — ink navy text, teal +</div></div>
+    <div><div class="logo-card dark"><span class="wm"><span class="b">branded</span><span class="p">+</span><span class="f">Flow</span></span></div><div class="caption">On dark — white text, teal +</div></div>
+  </div>
+  <div class="construct">
+    <div class="chip"><span class="k">"branded"</span><span class="v">Poppins Light · 300</span></div>
+    <div class="chip"><span class="k">the "+"</span><span class="v">Teal · bold accent</span></div>
+    <div class="chip"><span class="k">"Flow"</span><span class="v">Poppins Bold · 700</span></div>
+    <div class="chip"><span class="k">spacing</span><span class="v">No space, ever</span></div>
+  </div>
+</div></section>
+
+<!-- THE +MARK MOTIF -->
+<section><div class="wrap">
+  <div class="eyebrow">02 — The +mark (our signature device)</div>
+  <h2>The +mark</h2>
+  <p class="lead">Our identity device: a light lowercase word, a colored "+", a bold word — no space. It means "and." Use it to brand a few signature terms so they instantly read as ours.</p>
+  <div class="motif-row">
+    <div class="motif wm"><span class="b">done</span><span class="p">+</span><span class="f" style="color:var(--ink)">Right</span></div>
+    <div class="motif wm"><span class="b">no</span><span class="p">+</span><span class="f" style="color:var(--ink)">Apps</span></div>
+    <div class="motif wm"><span class="b">booked</span><span class="p">+</span><span class="f" style="color:var(--ink)">Solid</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--text);max-width:720px;margin-top:8px"><b>Discipline rule:</b> use the +mark for the logo and a small, fixed set of signature terms only — <b>one per section, max.</b> Stamp it on every important word and it turns to noise and loses its punch.</p>
+
+  <div class="pushback">
+    <div class="pb good">
+      <span class="tag">✓ Recommended — one accent</span>
+      <div class="demo wm"><span class="b">branded</span><span class="p">+</span><span class="f" style="color:var(--ink)">Flow</span></div>
+      <p>The "+" is the only colored element. Light-vs-bold weight separates the two words. Clean, premium, and it's already how your live marketing site treats the "+".</p>
+    </div>
+    <div class="pb bad">
+      <span class="tag">✕ Not recommended — coloring the B &amp; F</span>
+      <div class="demo wm"><span class="b"><span class="b-letter">b</span>randed</span><span class="p">+</span><span class="f"><span class="f-letter">F</span>low</span></div>
+      <p>A colored "+" <i>and</i> colored letters compete for attention — too many accent ideas at once, and single-colored letters read a little gimmicky. Pick one signature: the "+".</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- COLOR -->
+<section><div class="wrap">
+  <div class="eyebrow">03 — Color</div>
+  <h2>Palette</h2>
+  <p class="lead">Ink navy dominates (dark sections, headlines). Teal is the signature accent. Amber is the warm "energy" pop for CTAs and key numbers. Coral only for alerts. Keep one color dominant — never give them equal weight.</p>
+
+  <div class="palette-label">Core</div>
+  <div class="swatches">
+    <div class="sw"><div class="chiparea" style="background:#0E1C2E"></div><div class="meta"><div class="nm">Ink Navy</div><div class="hex">#0E1C2E</div><div class="use">Primary dark. Headlines, hero & closing sections.</div></div></div>
+    <div class="sw"><div class="chiparea" style="background:#16304A"></div><div class="meta"><div class="nm">Navy Panel</div><div class="hex">#16304A</div><div class="use">Cards & panels on dark.</div></div></div>
+    <div class="sw"><div class="chiparea" style="background:#12B5A6"></div><div class="meta"><div class="nm">Teal</div><div class="hex">#12B5A6</div><div class="use">Signature accent. The "+", links, icons.</div></div></div>
+    <div class="sw"><div class="chiparea" style="background:#F4A14A"></div><div class="meta"><div class="nm">Amber</div><div class="hex">#F4A14A</div><div class="use">Energy pop. CTAs, key stats, highlights.</div></div></div>
+  </div>
+
+  <div class="palette-label">Support &amp; neutrals</div>
+  <div class="swatches">
+    <div class="sw"><div class="chiparea" style="background:#0E8C82"></div><div class="meta"><div class="nm">Teal Deep</div><div class="hex">#0E8C82</div><div class="use">Teal text on light (contrast).</div></div></div>
+    <div class="sw"><div class="chiparea" style="background:#EF6B5E"></div><div class="meta"><div class="nm">Coral</div><div class="hex">#EF6B5E</div><div class="use">Alerts only. Use sparingly.</div></div></div>
+    <div class="sw"><div class="chiparea" style="background:#EEF4F6"></div><div class="meta"><div class="nm">Tint</div><div class="hex">#EEF4F6</div><div class="use">Soft panels on light.</div></div></div>
+    <div class="sw"><div class="chiparea" style="background:#1E2A38;"></div><div class="meta"><div class="nm">Text / Muted</div><div class="hex">#1E2A38 · #667C8C</div><div class="use">Body text · captions.</div></div></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin-top:18px"><b>Note for the rebrand:</b> your code currently runs near-black <span style="font-family:var(--mono)">#0E0E0E/#141414</span> + teal <span style="font-family:var(--mono)">#21B9B2</span> and no amber. The brand moves to <b>ink navy</b> (warmer, less harsh than pure black), aligns teal to <span style="font-family:var(--mono)">#12B5A6</span>, and <b>adds amber</b>. (Exact old→new map is in the rebrand prompt.)</p>
+</div></section>
+
+<!-- TYPE -->
+<section><div class="wrap">
+  <div class="eyebrow">04 — Typography</div>
+  <h2>Poppins + JetBrains Mono</h2>
+  <p class="lead">Poppins carries everything readable; JetBrains Mono (already in your stack) handles labels, eyebrows, and buttons — all-caps, wide tracking. Two fonts, clear jobs.</p>
+  <div class="type-row"><div class="spec">Poppins Bold 700 · −2% track</div><div class="t-h1">More booked jobs.</div></div>
+  <div class="type-row"><div class="spec">Poppins SemiBold 600</div><div class="t-h2">Never miss a lead again</div></div>
+  <div class="type-row"><div class="spec">Poppins SemiBold 600</div><div class="t-h3">Quote Engine</div></div>
+  <div class="type-row"><div class="spec">Poppins Regular 400 · body</div><div class="t-body">We build it and run it for you — so it's not another app to learn.</div></div>
+  <div class="type-row"><div class="spec">JetBrains Mono 500 · eyebrow/label</div><div class="t-eye">Done-for-you</div></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:18px">Hierarchy is carried by <b>weight + color + size</b> — light "branded" vs bold "Flow" is the brand's core move. Headlines bold, body regular, labels mono.</p>
+</div></section>
+
+<!-- BUTTONS -->
+<section><div class="wrap">
+  <div class="eyebrow">05 — Buttons &amp; accents</div>
+  <h2>UI accents</h2>
+  <p class="lead">Teal = primary action. Amber = high-intent / "money" moment (the Leak Check, pricing). Ghost = secondary. Mono, uppercase, tracked.</p>
+  <div class="btns">
+    <span class="btn btn-primary">Book my Leak Check</span>
+    <span class="btn btn-amber">Get started</span>
+    <span class="btn btn-ghost">See the menu</span>
+  </div>
+</div></section>
+
+<!-- VOICE -->
+<section style="border-bottom:none"><div class="wrap">
+  <div class="eyebrow">06 — Voice</div>
+  <h2>How we sound</h2>
+  <p class="lead">Plain-spoken, confident, on the owner's side. Sell the outcome, never the tech. (Full detail in <span style="font-family:var(--mono);font-size:13px">brand-strategy.md</span>.)</p>
+  <div class="voice">
+    <div class="vcard do"><h4>Do</h4>
+      <li>Talk like a person — "you," "we."</li>
+      <li>Sell outcomes: "you'll never miss a call."</li>
+      <li>Define any term in the same breath.</li>
+      <li>Say it the way you'd say it at a job site.</li>
+    </div>
+    <div class="vcard dont"><h4>Don't</h4>
+      <li>Jargon or buzzwords ("omnichannel intake").</li>
+      <li>Hype or guarantees you can't keep.</li>
+      <li>Promise a number of leads — promise the system.</li>
+      <li>Sound like a SaaS vendor.</li>
+    </div>
+  </div>
+</div></section>
+
+<footer>branded+Flow — Brand Guidelines v1 · the + is the signature</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "agent": "finance",
+  "updatedAt": "2026-06-08T00:00:00.000Z",
+  "ok": true,
+  "summary": {
+    "stripeConnected": false,
+    "recurringMonthly": 1619.24,
+    "workMonthly": 1388.66,
+    "personalMonthly": 230.58,
+    "aiToolsMonthly": 450.58,
+    "instantKillSavingsMonthly": 188.68,
+    "subscriptionsTracked": 42,
+    "subscriptionsFailing": 12,
+    "oneTimeFoundMarToJun": 3378.71,
+    "feesAndWasteMarToJun": 692.36
+  },
+  "signal": "$1,619.24/mo recurring spend - 12 subscriptions failing, $188.68/mo in clear kills. CubeSmart $314 due 6/12, Twilio recharge failing.",
+  "severity": "action",
+  "doThisToday": [
+    {
+      "severity": "error",
+      "text": "Pay CubeSmart $314 by 6/12 \u2014 lien fee threatened",
+      "dept": "Finance"
+    },
+    {
+      "severity": "error",
+      "text": "Fix Twilio card \u2014 failed recharge can take the AI receptionist numbers offline",
+      "dept": "Finance"
+    },
+    {
+      "severity": "warn",
+      "text": "Cancel duplicate ChatGPT Business #2 + ChatGPT Plus \u2014 saves $70/mo",
+      "dept": "Finance"
+    },
+    {
+      "severity": "warn",
+      "text": "Decide Colab Space $650 (June unpaid) \u2014 biggest single line",
+      "dept": "Finance"
+    }
+  ],
+  "actions": [
+    "Spend & Costs area now live in Hub (Financials -> Spend & Costs)",
+    "42 recurring costs tracked; $188.68/mo in clear cancels identified",
+    "Stripe still not connected -- add STRIPE_SECRET_KEY for live revenue"
+  ]
+}

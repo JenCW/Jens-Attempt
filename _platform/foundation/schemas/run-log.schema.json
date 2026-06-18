@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpsRunLog Entry",
+  "description": "One row written to the OpsRunLog table (Airtable) or to a daily JSONL fallback file. Captures one executor run for debugging and the daily heartbeat.",
+  "type": "object",
+  "required": ["run_id", "timestamp", "executor", "outcome"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Unique identifier for this run. Generate with crypto.randomUUID() or timestamp-prefix.",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the executor started."
+    },
+    "executor": {
+      "type": "string",
+      "description": "Executor filename without extension. Must match a file in _platform/mcps/ or a workspace tools/ folder.",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": ["string", "object"],
+      "description": "Parameters passed to the executor. Object will be JSON-stringified before write."
+    },
+    "ai_prompt": {
+      "type": "string",
+      "description": "Prompt sent to an LLM, if applicable. Empty when the executor did not call an LLM."
+    },
+    "ai_response": {
+      "type": "string",
+      "description": "Raw LLM response, if applicable."
+    },
+    "validator_verdict": {
+      "type": "string",
+      "enum": ["pass", "fail", "skipped", "no_validator"],
+      "description": "Result from the paired validator. 'no_validator' when no validator is registered."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["success", "error", "quarantined", "timeout", "partial"],
+      "description": "Top-level result of the executor run."
+    },
+    "pipeline": {
+      "type": "string",
+      "enum": [
+        "lead-intake",
+        "client-onboarding",
+        "research",
+        "brand-build",
+        "website",
+        "crm",
+        "email",
+        "legacy-loop",
+        "reporting",
+        "client-portal",
+        "field-flow",
+        "elevate",
+        "ops-internal",
+        "other"
+      ],
+      "description": "Which pipeline this run belongs to. Drives heartbeat groupings."
+    },
+    "client_slug": {
+      "type": "string",
+      "description": "Optional. Slug for the client this run was scoped to (e.g., 'enzo-mortgages')."
+    },
+    "error": {
+      "type": "string",
+      "description": "Stack trace or error message when outcome != success."
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "version": "1.0",
+  "title": "branded+Flow Client Research Questionnaire",
+  "description": "Captures the builder's story, ideal client, differentiator inputs, and brand feel so research can start with real material. ~25–35 minutes to complete.",
+  "sections": [
+    {
+      "id": "company",
+      "title": "Your company",
+      "questions": [
+        {
+          "id": "company_name",
+          "label": "Company name (legal or DBA)",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "id": "years_in_business",
+          "label": "Years in business",
+          "type": "short_text",
+          "required": true,
+          "help": "Just a number is fine."
+        },
+        {
+          "id": "service_area",
+          "label": "Primary service area — cities or counties",
+          "type": "short_text",
+          "required": true,
+          "help": "e.g. Orange County, South Bay, Newport Beach + Corona del Mar"
+        },
+        {
+          "id": "team_structure",
+          "label": "Team size + key roles",
+          "type": "long_text",
+          "required": true,
+          "help": "Short sentence. Owner / Project manager / Superintendent / Office / etc."
+        },
+        {
+          "id": "service_types",
+          "label": "Which services do you offer?",
+          "type": "multi_select",
+          "required": true,
+          "options": [
+            "Ground-up custom builds",
+            "Whole-home remodels",
+            "Major additions / ADUs",
+            "Design-build (in-house architect)",
+            "Developer / spec builds",
+            "Other"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founder_story",
+      "title": "Your story",
+      "questions": [
+        {
+          "id": "origin_story",
+          "label": "How did the company start? What made you build it?",
+          "type": "long_text",
+          "required": true,
+          "help": "The real story, not the marketing version. This is what research pulls from."
+        },
+        {
+          "id": "personal_introduction",
+          "label": "What do you want clients to know about you and your team personally?",
+          "type": "long_text",
+          "required": true,
+          "help": "Values, craft, how you show up on a job site — whatever matters."
+        }
+      ]
+    },
+    {
+      "id": "ideal_client",
+      "title": "Your ideal client",
+      "questions": [
+        {
+          "id": "typical_project_budget",
+          "label": "Typical project budget range",
+          "type": "single_select",
+          "required": true,
+          "options": [
+            "Under $2M",
+            "$2M – $5M",
+            "$5M – $10M",
+            "$10M+",
+            "Varies widely"
+          ]
+        },
+        {
+          "id": "dream_homeowner",
+          "label": "Describe your dream homeowner",
+          "type": "long_text",
+          "required": true,
+          "help": "Age, wealth stage, profession, family, personality, what they care about."
+        },
+        {
+          "id": "favorite_project_type",
+          "label": "What kind of project excites you most to build?",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "client_you_turn_away",
+          "label": "What kind of client or project do you turn away?",
+          "type": "long_text",
+          "required": true,
+          "help": "Just as important as who you want."
+        }
+      ]
+    },
+    {
+      "id": "past_work",
+      "title": "Past work",
+      "questions": [
+        {
+          "id": "favorite_projects",
+          "label": "3–5 favorite recent projects — name, link (if any), and why you're proud of each",
+          "type": "long_text",
+          "required": true,
+          "help": "One short block per project. Photos or press links if you have them."
+        },
+        {
+          "id": "signature_details",
+          "label": "If a homeowner walked into one of your finished houses, what would make them say 'this is clearly one of yours'?",
+          "type": "long_text",
+          "required": true,
+          "help": "Craft details, material choices, process moments — anything recognizable."
+        }
+      ]
+    },
+    {
+      "id": "differentiation",
+      "title": "What makes you different",
+      "questions": [
+        {
+          "id": "how_you_differ",
+          "label": "What do you do differently from other custom home builders in SoCal?",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "process_step_others_skip",
+          "label": "What's the part of your process that most builders skip — but you don't?",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "client_promise",
+          "label": "What's your non-negotiable promise to every client?",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "industry_marketing_frustration",
+          "label": "What frustrates you about how other custom home builders market themselves?",
+          "type": "long_text",
+          "required": true,
+          "help": "Be blunt. Differentiators often hide here."
+        },
+        {
+          "id": "homeowner_misconception",
+          "label": "What do homeowners misunderstand about custom builds that you wish they knew?",
+          "type": "long_text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "title": "Competitive landscape",
+      "questions": [
+        {
+          "id": "builders_you_respect",
+          "label": "3 builders you respect — and why",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "win_loss_patterns",
+          "label": "Who do you typically lose bids to? Who do you take clients from?",
+          "type": "long_text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "brand_feel",
+      "title": "Brand feel",
+      "questions": [
+        {
+          "id": "brand_words_yes",
+          "label": "3 words that SHOULD describe your brand",
+          "type": "short_text",
+          "required": true,
+          "help": "Comma-separated. e.g. quiet, meticulous, coastal"
+        },
+        {
+          "id": "brand_words_no",
+          "label": "3 words that should NOT describe your brand",
+          "type": "short_text",
+          "required": true,
+          "help": "Comma-separated. e.g. flashy, cheap, generic"
+        },
+        {
+          "id": "admired_brands",
+          "label": "1–2 brands outside construction you admire — and why",
+          "type": "long_text",
+          "required": true,
+          "help": "Can be anything: cars, fashion, hospitality, watches, outdoors brands."
+        }
+      ]
+    },
+    {
+      "id": "client_pain",
+      "title": "Your clients' pain",
+      "questions": [
+        {
+          "id": "top_client_stresses",
+          "label": "Top 3 things your clients are stressed about when they first come to you",
+          "type": "long_text",
+          "required": true,
+          "help": "In their words, not yours."
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "Existing assets",
+      "questions": [
+        {
+          "id": "public_links",
+          "label": "Public links — current website, Instagram, Facebook, LinkedIn, Google Business Profile",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "logo_and_photos",
+          "label": "Logo + project photos — what exists, who owns them, where they live",
+          "type": "long_text",
+          "required": true,
+          "help": "e.g. 'Logo — vector in Dropbox, photos — pro shoots on iCloud owned by me, photographer X retains rights to a few.'"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Primary contact",
+      "questions": [
+        {
+          "id": "contact_name",
+          "label": "Primary contact — name and role",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "id": "contact_email",
+          "label": "Primary contact email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "contact_phone",
+          "label": "Primary contact phone",
+          "type": "phone",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

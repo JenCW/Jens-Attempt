@@ -1,0 +1,439 @@
+{
+  "name": "Client Onboarding Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "client-onboarding",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook: Client Onboarding Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "client-onboarding"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByIndex",
+        "mergeByFields": {
+          "field1": "business_name",
+          "field2": "business_name"
+        },
+        "options": {}
+      },
+      "id": "normalize-data",
+      "name": "Normalize & Validate",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate client_id from business_name\nconst businessName = $input.item.json.business_name;\nconst clientId = businessName\n  .toLowerCase()\n  .replace(/[^a-z0-9\\s-]/g, '')\n  .replace(/\\s+/g, '-')\n  .replace(/-+/g, '-')\n  .trim();\n\n// Determine industry type for converter\nconst industryMap = {\n  'mortgage': 'mortgage',\n  'real estate': 'mortgage',\n  'dental': 'dental',\n  'healthcare': 'dental',\n  'legal': 'legal',\n  'law': 'legal',\n  'remodeling': 'base',\n  'construction': 'base',\n  'restaurant': 'base',\n  'food': 'base'\n};\n\nconst industry = $input.item.json.industry?.toLowerCase() || '';\nconst converterType = industryMap[industry] || 'base';\n\n// Build draft client-profile.json\nconst draftProfile = {\n  client_name: clientId,\n  business_name: $input.item.json.business_name,\n  contact_email: $input.item.json.contact_email,\n  industry: $input.item.json.industry,\n  package_type: $input.item.json.package_type || 'brand',\n  status: 'draft',\n  pricing: {\n    setup_fee: $input.item.json.setup_fee || 0,\n    managed_monthly: $input.item.json.managed_monthly || 0\n  },\n  client_specific_ids: {\n    airtable_base_id: null,\n    airtable_table_name: 'Leads',\n    base44_portal_id: null,\n    base44_portal_url: null,\n    netlify_site_id: null\n  },\n  notification_contacts: {\n    email: 'jen@brandedandflow.com',\n    phone: '+17147884500',\n    from_email: $input.item.json.contact_email,\n    from_name: $input.item.json.business_name\n  },\n  production_contacts: {\n    email: $input.item.json.contact_email,\n    phone: $input.item.json.phone || null,\n    note: 'Switch to these when ready for production'\n  },\n  automations: {\n    active: $input.item.json.services || [],\n    custom: $input.item.json.custom_automations || []\n  },\n  lead_processing: {\n    conversions: {\n      type: converterType,\n      fields: [] // Will be filled based on industry in review step\n    },\n    qualification: {\n      enabled: false,\n      note: 'Handled by n8n workflow'\n    },\n    field_mappings: {\n      firstName: 'First Name',\n      lastName: 'Last Name',\n      email: 'Email',\n      phone: 'Phone'\n    },\n    required_fields: ['firstName', 'lastName', 'email', 'phone'],\n    defaults: {\n      'Lead Source': 'Website',\n      'Status': 'New Lead'\n    }\n  },\n  intake: {\n    last_intake_path: null\n  },\n  variations: {\n    design_style: 'modern-professional'\n  },\n  tools: {},\n  created_at: new Date().toISOString(),\n  updated_at: new Date().toISOString()\n};\n\nreturn {\n  json: {\n    client_id: clientId,\n    draft_profile: draftProfile,\n    original_submission: $input.item.json,\n    review_url: `https://portal.brandedandflow.com/review-client/${clientId}`\n  }\n};"
+      },
+      "id": "generate-draft-profile",
+      "name": "Generate Draft Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MCP_SERVER_URL }}/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "automation",
+              "value": "process-client-intake"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            },
+            {
+              "name": "intake_data",
+              "value": "={{ $json.original_submission }}"
+            },
+            {
+              "name": "draft_profile",
+              "value": "={{ $json.draft_profile }}"
+            },
+            {
+              "name": "status",
+              "value": "draft"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "save-draft-profile",
+      "name": "MCP: Save Draft Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.RESEND_API_URL }}/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.RESEND_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "from",
+              "value": "BrandedFlow <onboarding@brandedandflow.com>"
+            },
+            {
+              "name": "to",
+              "value": "jen@brandedandflow.com"
+            },
+            {
+              "name": "subject",
+              "value": "🎉 New Client Onboarding: {{ $('Generate Draft Profile').item.json.draft_profile.business_name }}"
+            },
+            {
+              "name": "html",
+              "value": "<h1>New Client Ready for Review</h1>\n<p><strong>Business:</strong> {{ $('Generate Draft Profile').item.json.draft_profile.business_name }}</p>\n<p><strong>Contact:</strong> {{ $('Generate Draft Profile').item.json.draft_profile.contact_email }}</p>\n<p><strong>Industry:</strong> {{ $('Generate Draft Profile').item.json.draft_profile.industry }}</p>\n<p><strong>Package:</strong> {{ $('Generate Draft Profile').item.json.draft_profile.package_type }}</p>\n<hr>\n<p><a href=\"{{ $('Generate Draft Profile').item.json.review_url }}\" style=\"background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 4px; display: inline-block;\">Review & Approve Config</a></p>\n<p>Once you approve, the client folder, Airtable base, and portal access will be created automatically.</p>"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "notify-review-needed",
+      "name": "Email: Notify Review Needed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Client onboarding initiated. Review required.\", \"client_id\": $('Generate Draft Profile').item.json.client_id, \"review_url\": $('Generate Draft Profile').item.json.review_url } }}"
+      },
+      "id": "response-draft-created",
+      "name": "Response: Draft Created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "client-onboarding-approve",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-approve",
+      "name": "Webhook: Approve Client Config",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 600],
+      "webhookId": "client-onboarding-approve"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MCP_SERVER_URL }}/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "automation",
+              "value": "process-client-intake"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            },
+            {
+              "name": "approved_profile",
+              "value": "={{ $json.approved_profile }}"
+            },
+            {
+              "name": "status",
+              "value": "active"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-create-folders",
+      "name": "MCP: Create Folders & Save Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MCP_SERVER_URL }}/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "automation",
+              "value": "add-client-to-airtable"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-add-to-airtable",
+      "name": "MCP: Add to Airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [650, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MCP_SERVER_URL }}/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "automation",
+              "value": "create-airtable-base"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-create-base",
+      "name": "MCP: Create Airtable Base Instructions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [850, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MCP_SERVER_URL }}/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "automation",
+              "value": "create-portal-access"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-create-portal",
+      "name": "MCP: Create Portal Access",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1050, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MCP_SERVER_URL }}/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "automation",
+              "value": "send-welcome-email"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mcp-send-welcome",
+      "name": "MCP: Send Welcome Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1250, 600]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Client onboarding complete!\", \"client_id\": $('Webhook: Approve Client Config').item.json.client_id } }}"
+      },
+      "id": "response-complete",
+      "name": "Response: Onboarding Complete",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1450, 600]
+    }
+  ],
+  "connections": {
+    "Webhook: Client Onboarding Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Validate": {
+      "main": [
+        [
+          {
+            "node": "Generate Draft Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Draft Profile": {
+      "main": [
+        [
+          {
+            "node": "MCP: Save Draft Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Save Draft Profile": {
+      "main": [
+        [
+          {
+            "node": "Email: Notify Review Needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Notify Review Needed": {
+      "main": [
+        [
+          {
+            "node": "Response: Draft Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Approve Client Config": {
+      "main": [
+        [
+          {
+            "node": "MCP: Create Folders & Save Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Create Folders & Save Profile": {
+      "main": [
+        [
+          {
+            "node": "MCP: Add to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Add to Airtable": {
+      "main": [
+        [
+          {
+            "node": "MCP: Create Airtable Base Instructions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Create Airtable Base Instructions": {
+      "main": [
+        [
+          {
+            "node": "MCP: Create Portal Access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Create Portal Access": {
+      "main": [
+        [
+          {
+            "node": "MCP: Send Welcome Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Send Welcome Email": {
+      "main": [
+        [
+          {
+            "node": "Response: Onboarding Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 2,
+  "updatedAt": "2026-01-30T00:00:00.000Z",
+  "versionId": "1"
+}

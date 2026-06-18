@@ -1,0 +1,20 @@
+{
+  "accounts": [
+    {
+      "platform": "linkedin",
+      "connected": false
+    },
+    {
+      "platform": "twitter",
+      "connected": false
+    },
+    {
+      "platform": "instagram",
+      "connected": false
+    },
+    {
+      "platform": "facebook",
+      "connected": false
+    }
+  ]
+}

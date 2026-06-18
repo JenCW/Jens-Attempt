@@ -1,0 +1,12 @@
+/* branded+Flow — Design System entry point.
+   Consumers link THIS file. It re-exports the canonical token + type
+   stylesheet shipped in the bundle (colors_and_type.css), which is a
+   verbatim mirror of foundation/brand/tokens.css from the monorepo. */
+
+@import url("colors_and_type.css");
+@import url("motion_and_space.css");
+
+/* Light theme — the complementary inverse half. Same palette/type,
+   surfaces + text inverted, accent untouched. Opt in with `.bf-light`
+   on any container; existing dark components render light inside it. */
+@import url("light_theme.css");

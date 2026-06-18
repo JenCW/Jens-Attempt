@@ -1,0 +1,26 @@
+{
+  "month": "2026-04",
+  "status": "pending",
+  "approvalRequired": true,
+  "createdAt": "2026-04-30T10:45:58.157Z",
+  "generatedDrafts": 16,
+  "plan": {
+    "linkedin": 4,
+    "instagram": 4,
+    "facebook": 4,
+    "blog": 4
+  },
+  "strategy": {
+    "month": "April 2026",
+    "status": "pending",
+    "approvalRequired": true,
+    "summary": "Hold monthly strategy unless market or competitor shifts warrant a change after Monday topics review.",
+    "recommendedFocus": "Establish Jennifer as the go-to voice for custom builder branding. Content mix: 60% educational / process, 25% results and proof, 15% direct offer-adjacent.",
+    "approvalNotes": "Approval required before this strategy replaces the active strategy."
+  },
+  "calendar": {
+    "status": "pending",
+    "approvalRequired": true,
+    "totalDrafts": 16
+  }
+}

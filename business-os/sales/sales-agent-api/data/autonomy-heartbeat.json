@@ -1,0 +1,17 @@
+{
+  "at": "2026-05-18T22:01:47.547Z",
+  "summary": {
+    "ran": {
+      "workflow": "sales-operating-cycle",
+      "overdueLeadsReviewed": 3,
+      "newInboundReviewed": 5,
+      "prospectsScanned": 12
+    },
+    "queuedForApproval": {
+      "outreachDraftsQueued": 12,
+      "linkedInDraftsQueued": 3,
+      "followUpDraftsQueued": 3
+    },
+    "next": "Review and approve queued outreach drafts."
+  }
+}

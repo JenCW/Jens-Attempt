@@ -1,0 +1,455 @@
+<!-- @dsCard group="Brand" name="Brand Guidelines" subtitle="The complete design spec — wordmark, color, type, space, motion, components, voice" viewport="1320x2400" -->
+<!-- @startingPoint section="Brand" subtitle="branded+Flow complete brand guidelines / design spec — one document" viewport="1320x2400" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>branded+Flow — Brand Guidelines</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg-primary);color:var(--fg1);font-family:var(--font-sans);font-weight:300;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  /* shell */
+  .wrap{max-width:var(--content-wide);margin:0 auto;padding:0 var(--section-padding-x)}
+  .sec{padding:clamp(80px,9vw,140px) 0;border-top:1px solid var(--border)}
+  .sec:first-of-type{border-top:0}
+  .kick{font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:14px;margin-bottom:28px}
+  .kick::before{content:'';width:34px;height:1px;background:var(--accent)}
+  .sec h2{font-family:var(--font-display);font-size:clamp(34px,4.4vw,60px);font-weight:400;line-height:1.02;letter-spacing:var(--tracking-tight);margin-bottom:18px}
+  .sec h2 em{font-style:normal;color:var(--accent-bright)}
+  .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:var(--fg2);max-width:60ch}
+  .grid{display:grid;gap:clamp(16px,1.6vw,22px)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-4{grid-template-columns:repeat(4,1fr)}
+  .cols-5{grid-template-columns:repeat(5,1fr)}
+  @media(max-width:900px){.cols-3,.cols-4,.cols-5{grid-template-columns:repeat(2,1fr)}.cols-2{grid-template-columns:1fr}}
+  .mono{font-family:var(--font-mono)}
+  .label{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg4)}
+  .plate{position:relative;border:1px solid var(--border);background:var(--bg-elevated);padding:clamp(22px,2.4vw,32px)}
+  .plate::before{content:'';position:absolute;top:0;left:clamp(22px,2.4vw,32px);width:32px;height:2px;background:var(--accent)}
+  .rule{height:1px;background:var(--border);margin:clamp(40px,5vw,64px) 0}
+
+  /* cover */
+  .cover{min-height:88vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 38%,var(--accent-subtle),transparent 60%);pointer-events:none}
+  .cover .mk{font-family:var(--font-display);display:inline-flex;align-items:baseline;line-height:.9;letter-spacing:-.052em;font-size:clamp(56px,11vw,150px);font-weight:300}
+  .cover .mk .b{font-weight:300;font-size:.965em;letter-spacing:-.056em;margin-right:-.058em}
+  .cover .mk .p{font-weight:500;font-size:.9em;margin:0 -.05em;background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .cover .mk .f{font-weight:600;font-size:1.06em;letter-spacing:-.064em}
+  .cover .tag{margin-top:30px;font-family:var(--font-display);font-size:clamp(22px,2.6vw,40px);font-weight:300;color:var(--fg2);display:flex;gap:18px;flex-wrap:wrap}
+  .cover .tag span{color:var(--fg1)}
+  .cover .pos{margin-top:36px;max-width:54ch;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--fg3)}
+  .cover .meta{position:absolute;bottom:40px;left:0;display:flex;gap:40px;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--fg4);text-transform:uppercase}
+
+  /* color */
+  .sw{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+  .sw .chip{height:96px}
+  .sw .meta{padding:12px 14px}
+  .sw .nm{font-size:14px;font-weight:500;color:var(--fg1)}
+  .sw .hx{font-family:var(--font-mono);font-size:11px;color:var(--fg4);letter-spacing:.04em;margin-top:3px}
+  .gradband{height:120px;border-radius:var(--radius-md);background:var(--accent-gradient);position:relative;border:1px solid var(--border)}
+  .gradstops{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+  .gradstops .s{font-family:var(--font-mono);font-size:11px;color:var(--fg3);display:flex;align-items:center;gap:8px}
+  .gradstops .s i{width:14px;height:14px;border-radius:3px;display:inline-block}
+
+  /* type */
+  .typerow{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--border)}
+  .typerow .spec{font-family:var(--font-mono);font-size:12px;color:var(--fg4);letter-spacing:.06em;white-space:nowrap;flex-shrink:0}
+  .disp{font-family:var(--font-display);font-weight:400;letter-spacing:var(--tracking-display);line-height:1;color:var(--fg1)}
+
+  /* spacing */
+  .sbar{display:flex;align-items:flex-end;gap:10px;height:170px}
+  .sbar .b{background:var(--accent);width:30px;border-radius:2px 2px 0 0;position:relative}
+  .sbar .b span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;color:var(--fg4)}
+  .radii{display:flex;gap:18px;flex-wrap:wrap}
+  .radii .r{width:96px;height:96px;background:var(--bg-soft);border:1px solid var(--border-strong);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-family:var(--font-mono);font-size:11px;color:var(--fg3)}
+
+  /* buttons — the REAL design-system liquid-gradient .btn system */
+  .btnrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  :root{
+    --btn-ink:#052229;--btn-ink-2:#094856;--btn-teal:#21B9B2;--btn-teal-deep:#1CA19E;
+    --btn-cyan:#2BE9D9;--btn-cyan-light:#80F2E8;--btn-cyan-hot:#B9FFF8;--btn-text-light:#E8FFFC;
+    --btn-shadow-teal:rgba(20,125,129,.58);--btn-shadow-cyan:rgba(43,233,217,.42);--btn-shadow-dark:rgba(0,0,0,.38);
+    --btn-top-glint:rgba(255,255,255,.48);--btn-bottom-shade:rgba(5,34,41,.72);
+  }
+  .btn{
+    --btn-y:0px;--btn-x:8px;--btn-drop:9px;--btn-pos:0% 50%;
+    position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+    font-family:var(--font-sans);font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1;
+    padding:16px 32px;border-radius:999px;text-decoration:none;cursor:pointer;white-space:nowrap;border:0;
+    transform:translateY(var(--btn-y));
+    transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s cubic-bezier(.16,1,.3,1),background-position .58s cubic-bezier(.16,1,.3,1),filter .24s ease,color .2s ease,border-color .2s ease;
+    -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+  }
+  .btn:hover{--btn-y:-4px;--btn-x:12px;--btn-drop:13px;--btn-pos:100% 50%}
+  .btn:active{--btn-y:-1px;--btn-x:5px;--btn-drop:6px;filter:brightness(.97)}
+  .btn svg{width:14px;height:14px;transition:transform .28s cubic-bezier(.16,1,.3,1)}
+  .btn:hover svg{transform:translateX(4px)}
+  .btn.primary{
+    color:var(--btn-text-light);
+    background:linear-gradient(112deg,var(--btn-ink) 0%,var(--btn-ink-2) 14%,var(--btn-teal) 31%,var(--btn-cyan) 52%,var(--btn-cyan-light) 62%,var(--btn-teal-deep) 78%,var(--btn-ink) 100%);
+    background-size:240% 100%;background-position:var(--btn-pos);
+    box-shadow:inset 0 1px 0 var(--btn-top-glint),inset 1px 0 0 rgba(128,242,232,.28),inset -1px 0 0 rgba(9,72,86,.44),inset 0 -1px 0 var(--btn-bottom-shade),var(--btn-x) var(--btn-drop) 0 var(--btn-shadow-teal),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px var(--btn-shadow-dark);
+  }
+  .btn.bright{
+    color:var(--btn-ink);
+    background:linear-gradient(112deg,#18BFB6 0%,var(--btn-cyan) 28%,var(--btn-cyan-light) 48%,var(--btn-cyan-hot) 62%,var(--btn-cyan) 100%);
+    background-size:230% 100%;background-position:var(--btn-pos);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 1px 0 0 rgba(255,255,255,.34),inset -1px 0 0 rgba(28,161,158,.36),inset 0 -1px 0 rgba(9,72,86,.34),var(--btn-x) var(--btn-drop) 0 var(--btn-shadow-cyan),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.32);
+  }
+  .btn.mint{
+    color:var(--btn-ink);border:1.25px solid rgba(128,242,232,.68);
+    background:linear-gradient(180deg,rgba(232,255,252,.98),rgba(128,242,232,.86) 44%,rgba(43,233,217,.78));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.76),inset 0 -1px 0 rgba(9,72,86,.28),var(--btn-x) var(--btn-drop) 0 rgba(43,233,217,.35),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.30);
+  }
+  .btn.ghost{
+    color:var(--fg1);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.065));border:1.25px solid rgba(255,255,255,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.24),var(--btn-x) var(--btn-drop) 0 rgba(255,255,255,.08),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px var(--btn-shadow-dark);
+  }
+  .btn.ghost:hover{color:var(--btn-text-light);border-color:rgba(43,233,217,.66);background:linear-gradient(112deg,var(--btn-ink-2) 0%,#116B6F 35%,var(--btn-teal) 64%,var(--btn-teal-deep) 100%);background-size:190% 100%}
+  .btn.outline{
+    color:var(--btn-cyan);background:linear-gradient(180deg,rgba(43,233,217,.20),rgba(43,233,217,.07));border:1.25px solid rgba(43,233,217,.68);
+    box-shadow:inset 0 1px 0 rgba(128,242,232,.32),inset 0 -1px 0 rgba(5,34,41,.30),var(--btn-x) var(--btn-drop) 0 rgba(43,233,217,.22),calc(var(--btn-x) + 8px) calc(var(--btn-drop) + 8px) 28px rgba(0,0,0,.30);
+  }
+  .btn.outline:hover{color:var(--btn-text-light);border-color:rgba(128,242,232,.82);background:linear-gradient(112deg,var(--btn-ink) 0%,var(--btn-ink-2) 28%,var(--btn-teal) 60%,var(--btn-teal-deep) 100%);background-size:190% 100%}
+  .btn.quiet{color:var(--fg2);background:transparent;border:0;box-shadow:none;padding:12px 4px;font-weight:400;letter-spacing:.01em;position:relative}
+  .btn.quiet .u{position:absolute;left:4px;right:4px;bottom:6px;height:1px;background:var(--accent-bright);transform:scaleX(.2);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+  .btn.quiet:hover{color:var(--fg1)}
+  .btn.quiet:hover .u{transform:scaleX(1)}
+  .btn.sm{font-size:14px;padding:11px 22px}
+
+  /* motion */
+  .motiongrid .plate{overflow:hidden}
+  .ring{width:120px;height:120px;margin:6px auto 16px;position:relative}
+  .ring svg{width:100%;height:100%}
+  .dashspin{transform-origin:center;animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pulse{position:relative;width:14px;height:14px;margin:40px auto}
+  .pulse::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--accent-bright);animation:ping 1.8s var(--ease-brand) infinite}
+  .pulse::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--accent-bright)}
+  @keyframes ping{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(2.6);opacity:0}}
+  .draw{stroke:var(--accent-bright);stroke-width:2;fill:none;stroke-dasharray:1;stroke-dashoffset:1;pathLength:1;animation:draw 3s var(--ease-brand) infinite}
+  @keyframes draw{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+
+  /* do/dont + voice */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.dd{grid-template-columns:1fr}}
+  .dd .col h4{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .dd .do h4{color:var(--accent-bright)}
+  .dd .dont h4{color:var(--fg3)}
+  .dd ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .dd li{font-size:15px;line-height:1.5;color:var(--fg2);padding-left:20px;position:relative}
+  .dd li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:1px;background:var(--accent)}
+
+  /* index */
+  .ix{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+  @media(max-width:760px){.ix{grid-template-columns:1fr}}
+  .ix a{background:var(--bg-primary);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;transition:background .25s var(--ease-brand)}
+  .ix a:hover{background:var(--bg-soft)}
+  .ix a .t{font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-.02em}
+  .ix a .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+
+  em.accent{font-style:normal;color:var(--accent-bright);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ════ COVER ════ -->
+<header class="cover" data-screen-label="Cover">
+  <div class="wrap">
+    <p class="kick">Brand Guidelines · The Design Spec</p>
+    <span class="mk"><span class="b">branded</span><span class="p">+</span><span class="f">Flow</span></span>
+    <div class="tag"><span>Brand.</span><span>Automate.</span><span>Nurture.</span></div>
+    <p class="pos">An AI-powered front office and operating layer for small &amp; mid-sized businesses — <em class="accent">built first for the trades</em>. This document is the single source of truth for how the brand looks, moves, and speaks.</p>
+    <div class="meta"><span>v3 · Dark editorial</span><span>Poppins · JetBrains Mono</span><span>Teal accent</span></div>
+  </div>
+</header>
+
+<!-- ════ ESSENCE ════ -->
+<section class="sec" data-screen-label="Essence">
+  <div class="wrap">
+    <p class="kick">01 — Essence</p>
+    <h2>Editorial, architectural, <em>anti-AI-slop</em>.</h2>
+    <p class="lead">Dark-first. Black and charcoal surfaces, one sky-teal accent. Reads like a broadsheet or a set of plans — not a SaaS dashboard. Typography carries 90% of the design; photography and chrome stay minimal. Calm authority over hype.</p>
+    <div class="grid cols-3" style="margin-top:48px">
+      <div class="plate"><p class="label">Audience</p><p style="margin-top:12px;font-size:18px;line-height:1.5;color:var(--fg2)">Small &amp; mid-sized businesses — remodelers, contractors, and trade-based service companies first.</p></div>
+      <div class="plate"><p class="label">Promise</p><p style="margin-top:12px;font-size:18px;line-height:1.5;color:var(--fg2)">The work you&rsquo;re already doing becomes <em class="accent">the system that moves you forward</em>.</p></div>
+      <div class="plate"><p class="label">Five pillars</p><p style="margin-top:12px;font-size:18px;line-height:1.5;color:var(--fg2)">Answer · Triage · Follow-up · Visibility · <em class="accent">the Hub</em>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ WORDMARK ════ -->
+<section class="sec" data-screen-label="Wordmark">
+  <div class="wrap">
+    <p class="kick">02 — Wordmark</p>
+    <h2>One lockup. <em>branded+Flow</em>.</h2>
+    <div class="plate" style="margin-top:40px;text-align:center;padding:clamp(48px,7vw,96px) 0">
+      <span class="mk" style="font-size:clamp(48px,8vw,104px);font-family:var(--font-display);display:inline-flex;align-items:baseline;line-height:.9;letter-spacing:-.052em;font-weight:300">
+        <span style="font-weight:300;font-size:.965em;letter-spacing:-.056em;margin-right:-.058em">branded</span>
+        <span style="font-weight:500;font-size:.9em;margin:0 -.05em;background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent">+</span>
+        <span style="font-weight:600;font-size:1.06em;letter-spacing:-.064em">Flow</span>
+      </span>
+    </div>
+    <div class="dd" style="margin-top:40px">
+      <div class="col do"><h4>Construction</h4><ul>
+        <li>Lowercase <span class="mono">b</span>, capital <span class="mono">F</span>. One word, no spaces around the <span class="mono">+</span>.</li>
+        <li><strong style="color:var(--fg1);font-weight:500">branded</strong> — thin (300), tight tracking.</li>
+        <li><strong style="color:var(--fg1);font-weight:500">+</strong> — the only place the brand gradient clips to text.</li>
+        <li><strong style="color:var(--fg1);font-weight:500">Flow</strong> — heavy (600), optically raised to match the <span class="mono">l</span>.</li>
+      </ul></div>
+      <div class="col dont"><h4>Never</h4><ul>
+        <li>&ldquo;Branded Flow&rdquo;, &ldquo;Branded+Flow&rdquo;, or &ldquo;branded + flow&rdquo;.</li>
+        <li>The gradient on any glyph other than the <span class="mono">+</span>.</li>
+        <li>Recolor, outline, or add effects to the lockup.</li>
+        <li>All-caps except where set as <span class="mono">BRANDED+FLOW</span>.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ COLOR ════ -->
+<section class="sec" data-screen-label="Color">
+  <div class="wrap">
+    <p class="kick">03 — Color</p>
+    <h2>One neutral scale. <em>One teal accent</em>.</h2>
+    <p class="lead">Never red, purple, green, or orange. Accent is punctuation — italic phrases, ticks, hairlines — never wallpaper.</p>
+
+    <p class="label" style="margin:48px 0 16px">Surfaces — dark editorial</p>
+    <div class="grid cols-5">
+      <div class="sw"><div class="chip" style="background:#141414"></div><div class="meta"><div class="nm">Primary</div><div class="hx">#141414</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1C1C1A"></div><div class="meta"><div class="nm">Elevated</div><div class="hx">#1C1C1A</div></div></div>
+      <div class="sw"><div class="chip" style="background:#242422"></div><div class="meta"><div class="nm">Soft</div><div class="hx">#242422</div></div></div>
+      <div class="sw"><div class="chip" style="background:#0E0E0E"></div><div class="meta"><div class="nm">Deep</div><div class="hx">#0E0E0E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#0A0A0A"></div><div class="meta"><div class="nm">Footer</div><div class="hx">#0A0A0A</div></div></div>
+    </div>
+
+    <p class="label" style="margin:40px 0 16px">Accent — teal family</p>
+    <div class="grid cols-5">
+      <div class="sw"><div class="chip" style="background:#21B9B2"></div><div class="meta"><div class="nm">Flat</div><div class="hx">#21B9B2</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1CA19E"></div><div class="meta"><div class="nm">Hover</div><div class="hx">#1CA19E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#2BE9D9"></div><div class="meta"><div class="nm">Bright</div><div class="hx">#2BE9D9</div></div></div>
+      <div class="sw"><div class="chip" style="background:#80F2E8"></div><div class="meta"><div class="nm">Light</div><div class="hx">#80F2E8</div></div></div>
+      <div class="sw"><div class="chip" style="background:#094856"></div><div class="meta"><div class="nm">Deep</div><div class="hx">#094856</div></div></div>
+    </div>
+
+    <p class="label" style="margin:40px 0 16px">The signature gradient — 315°, dark-light-dark</p>
+    <div class="gradband"></div>
+    <div class="gradstops">
+      <div class="s"><i style="background:#094856"></i>#094856 · 0%</div>
+      <div class="s"><i style="background:#147D81"></i>#147D81 · 22%</div>
+      <div class="s"><i style="background:#2BE9D9"></i>#2BE9D9 · 50%</div>
+      <div class="s"><i style="background:#20B4AE"></i>#20B4AE · 78%</div>
+      <div class="s"><i style="background:#094856"></i>#094856 · 100%</div>
+    </div>
+
+    <p class="label" style="margin:40px 0 16px">Text on dark · Borders</p>
+    <div class="grid cols-4">
+      <div class="sw"><div class="chip" style="background:rgba(255,255,255,.98)"></div><div class="meta"><div class="nm" style="color:#141414;background:#fff;margin:-12px -14px 0;padding:12px 14px">Primary</div><div class="hx">white .98</div></div></div>
+      <div class="sw"><div class="chip" style="background:rgba(255,255,255,.60)"></div><div class="meta"><div class="nm">Muted</div><div class="hx">white .60</div></div></div>
+      <div class="sw"><div class="chip" style="background:rgba(255,255,255,.18)"></div><div class="meta"><div class="nm">Border strong</div><div class="hx">white .18</div></div></div>
+      <div class="sw"><div class="chip" style="background:rgba(255,255,255,.10)"></div><div class="meta"><div class="nm">Border</div><div class="hx">white .10</div></div></div>
+    </div>
+
+    <div class="plate" style="margin-top:40px">
+      <p class="label">The light complement — <span class="mono">.bf-light</span></p>
+      <p style="margin-top:12px;font-size:17px;line-height:1.6;color:var(--fg2);max-width:64ch">The brand is dark-first. A light inverse exists for <em class="accent">complementary balance</em> — same palette and type, surfaces flipped to warm paper (<span class="mono">#F6F4EF</span> / white) with ink text; teal accent unchanged (deep <span class="mono">#147D81</span> for text on light). Use it as accent bands, never a wholesale flip of the core brand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TYPE ════ -->
+<section class="sec" data-screen-label="Type">
+  <div class="wrap">
+    <p class="kick">04 — Typography</p>
+    <h2>Poppins does <em>everything</em>.</h2>
+    <p class="lead">Weight and size carry hierarchy — never a second sans. JetBrains Mono for eyebrows, labels, counters. No serif. Emphasis = flat bright teal, never italic.</p>
+
+    <div style="margin-top:48px">
+      <div class="typerow"><span class="disp" style="font-size:clamp(40px,6vw,84px);font-weight:800">Display 800</span><span class="spec">Poppins · 72–132px · -0.06em</span></div>
+      <div class="typerow"><span class="disp" style="font-size:clamp(34px,5vw,64px);font-weight:700">Heading 700</span><span class="spec">H1 · 56–104px</span></div>
+      <div class="typerow"><span class="disp" style="font-size:clamp(26px,3.4vw,44px);font-weight:600">Subhead 600</span><span class="spec">H2 / H3 · 30–70px</span></div>
+      <div class="typerow"><span style="font-size:21px;font-weight:300;color:var(--fg2)">Body copy sits at weight 300 for an editorial, broadsheet read. <em class="accent">Emphasis is flat teal.</em></span><span class="spec">Body · 18–21px</span></div>
+      <div class="typerow"><span class="mono" style="font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)">— Eyebrow · mono · all caps</span><span class="spec">JetBrains Mono · .14–.32em</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SPACE ════ -->
+<section class="sec" data-screen-label="Space">
+  <div class="wrap">
+    <p class="kick">05 — Space, radius &amp; shadow</p>
+    <h2>4px base. <em>Small radii</em>. Hairlines.</h2>
+    <div class="grid cols-2" style="margin-top:48px;align-items:start">
+      <div>
+        <p class="label" style="margin-bottom:28px">Spacing scale (4 → 160px)</p>
+        <div class="sbar">
+          <div class="b" style="height:8px"><span>2</span></div>
+          <div class="b" style="height:16px"><span>4</span></div>
+          <div class="b" style="height:32px"><span>8</span></div>
+          <div class="b" style="height:48px"><span>12</span></div>
+          <div class="b" style="height:64px"><span>16</span></div>
+          <div class="b" style="height:96px"><span>24</span></div>
+          <div class="b" style="height:130px"><span>32</span></div>
+          <div class="b" style="height:160px"><span>40</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:28px">Radius — nothing rounder than 12px</p>
+        <div class="radii">
+          <div class="r" style="border-radius:2px">2 · sm</div>
+          <div class="r" style="border-radius:6px">6 · md</div>
+          <div class="r" style="border-radius:12px">12 · lg</div>
+          <div class="r" style="border-radius:999px">999 · pill</div>
+        </div>
+        <p class="label" style="margin:40px 0 16px">Shadow — only on hovered cards</p>
+        <div class="plate" style="box-shadow:var(--shadow-card)"><p style="font-size:15px;color:var(--fg2)">Card hover · 0 20px 48px rgba(0,0,0,.40)</p></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:40px">Section rhythm runs large — <span class="mono" style="color:var(--fg1)">clamp(96px, 12vw, 180px)</span> vertical. Hairline dividers at 10–18% opacity separate everything; break the symmetric grid at least once per page.</p>
+  </div>
+</section>
+
+<!-- ════ MOTION ════ -->
+<section class="sec" data-screen-label="Motion">
+  <div class="wrap">
+    <p class="kick">06 — Motion</p>
+    <h2>One curve. <em>cubic-bezier(0.22, 1, 0.36, 1)</em>.</h2>
+    <p class="lead">The brand ease, everywhere. Entries fade up 16–24px over 0.7–0.9s, staggered 0.1–0.15s. Signature gestures: the hero merge, the dashed-ring flywheel (140s/rev), leader-line draws, the flow-ring that guides the reader, gradient flow. <span class="mono" style="color:var(--fg1)">prefers-reduced-motion</span> strictly honored.</p>
+    <div class="grid cols-3 motiongrid" style="margin-top:48px">
+      <div class="plate"><div class="ring"><svg viewBox="0 0 120 120"><circle class="dashspin" cx="60" cy="60" r="52" fill="none" stroke="var(--accent-bright)" stroke-width="1.2" stroke-dasharray="2 8"/><circle cx="60" cy="60" r="34" fill="none" stroke="var(--accent-border)" stroke-width="1"/><line x1="60" y1="2" x2="60" y2="14" stroke="var(--accent-bright)" stroke-width="1.5"/></svg></div><p class="label" style="text-align:center">Dashed-ring flywheel</p></div>
+      <div class="plate"><div class="ring"><svg viewBox="0 0 120 120"><path class="draw" d="M12 80 C 40 40, 80 100, 108 50"/></svg></div><p class="label" style="text-align:center">Leader-line draw</p></div>
+      <div class="plate"><div class="pulse"></div><p class="label" style="text-align:center">Pulse / live dot</p></div>
+    </div>
+    <div class="grid cols-4" style="margin-top:22px">
+      <div class="plate"><p class="mono" style="font-size:13px;color:var(--accent)">--dur-micro</p><p class="label" style="margin-top:6px">200ms</p></div>
+      <div class="plate"><p class="mono" style="font-size:13px;color:var(--accent)">--dur-short</p><p class="label" style="margin-top:6px">350ms</p></div>
+      <div class="plate"><p class="mono" style="font-size:13px;color:var(--accent)">--dur-medium</p><p class="label" style="margin-top:6px">700ms</p></div>
+      <div class="plate"><p class="mono" style="font-size:13px;color:var(--accent)">--dur-long</p><p class="label" style="margin-top:6px">1200ms</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ COMPONENTS ════ -->
+<section class="sec" data-screen-label="Components">
+  <div class="wrap">
+    <p class="kick">07 — Components</p>
+    <h2>Rectangular. <em>Plated</em>. Hairline.</h2>
+    <p class="label" style="margin:40px 0 18px">Buttons — liquid-gradient system (hover to watch the gradient shift + lift)</p>
+    <div class="btnrow">
+      <a class="btn primary">Book a call <svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn bright">Bright cyan</a>
+      <a class="btn mint">Mint</a>
+    </div>
+    <div class="btnrow" style="margin-top:18px">
+      <a class="btn ghost">See how it works <svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn outline">Book a Zoom</a>
+      <a class="btn quiet">Read the guide<span class="u"></span></a>
+    </div>
+    <div class="grid cols-2" style="margin-top:40px;align-items:start">
+      <div class="plate">
+        <p class="label" style="margin-bottom:6px">Numbered list — the workhorse</p>
+        <div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)"><span class="mono" style="color:var(--accent);font-size:12px;letter-spacing:.1em;padding-top:4px">01</span><div><div style="font-family:var(--font-display);font-size:22px;font-weight:600">Every call answered.</div><p style="font-size:14px;color:var(--fg3);margin-top:4px">Around the clock, in your voice.</p></div></div>
+        <div style="display:flex;gap:16px;padding:16px 0"><span class="mono" style="color:var(--accent);font-size:12px;letter-spacing:.1em;padding-top:4px">02</span><div><div style="font-family:var(--font-display);font-size:22px;font-weight:600">Posted to the Hub.</div><p style="font-size:14px;color:var(--fg3);margin-top:4px">Logged with the next step.</p></div></div>
+      </div>
+      <div class="plate" style="display:flex;flex-direction:column">
+        <p class="label">Pricing plate</p>
+        <div style="font-family:var(--font-display);font-size:32px;font-weight:600;margin:14px 0 4px">Standard</div>
+        <p style="font-size:15px;color:var(--fg3)">Managed retainer · priced on a call</p>
+        <div class="rule" style="margin:20px 0"></div>
+        <p style="font-size:15px;color:var(--fg2)">Eyebrows, ticks, 2px×32px teal plate marks. Square corners. No shadow until hovered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ICON + IMAGERY ════ -->
+<section class="sec" data-screen-label="Icon & imagery">
+  <div class="wrap">
+    <p class="kick">08 — Iconography &amp; imagery</p>
+    <h2>Drafting studio, <em>not app store</em>.</h2>
+    <div class="grid cols-2" style="margin-top:40px;align-items:start">
+      <div class="plate">
+        <p class="label" style="margin-bottom:20px">Visual vocabulary</p>
+        <svg viewBox="0 0 320 120" style="width:100%;height:120px">
+          <line x1="14" y1="60" x2="46" y2="60" stroke="var(--accent-bright)" stroke-width="2"/>
+          <path d="M70 44 h-14 v14 M86 44 h14 v14 M70 92 h-14 v-14 M86 92 h14 v-14" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+          <line x1="130" y1="68" x2="190" y2="40" stroke="var(--fg3)" stroke-width="1"/><circle cx="190" cy="40" r="3" fill="var(--accent-bright)"/>
+          <circle cx="250" cy="60" r="26" fill="none" stroke="var(--accent-bright)" stroke-width="1" stroke-dasharray="2 6"/>
+          <line x1="244" y1="60" x2="256" y2="60" stroke="var(--fg4)"/><line x1="250" y1="54" x2="250" y2="66" stroke="var(--fg4)"/>
+        </svg>
+        <p style="font-size:14px;color:var(--fg3);margin-top:8px">Tick marks · registration brackets · leader lines · crosshairs · dashed rings. Minimal inline SVG, <span class="mono">2.25px</span> stroke, no fill. <strong style="color:var(--fg1);font-weight:500">No emoji, ever.</strong></p>
+      </div>
+      <div class="plate">
+        <p class="label" style="margin-bottom:20px">Imagery treatment</p>
+        <div style="height:120px;border-radius:var(--radius-md);background:linear-gradient(145deg,#2a2a28,#1a1a19);border:1px solid var(--image-border);position:relative;overflow:hidden">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(20,20,20,.58))"></div>
+          <span class="label" style="position:absolute;left:14px;bottom:12px">Architectural · 4:5 · desaturated</span>
+        </div>
+        <p style="font-size:14px;color:var(--fg3);margin-top:12px">Custom-home exteriors, interiors, pools — never lifestyle stock. <span class="mono">saturate(.82) contrast(1.08) brightness(.88)</span>, optional teal tint at 10–18%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ VOICE ════ -->
+<section class="sec" data-screen-label="Voice">
+  <div class="wrap">
+    <p class="kick">09 — Voice &amp; messaging</p>
+    <h2>Direct. Plain. <em>Calm authority</em>.</h2>
+    <p class="lead">Short sentences. Specific beats abstract. Anti-hype — automation is the word, not &ldquo;AI.&rdquo; Cite every stat. &ldquo;You&rdquo; = the owner, &ldquo;we&rdquo; = branded+Flow, &ldquo;I&rdquo; = the founder.</p>
+    <div class="dd" style="margin-top:40px">
+      <div class="col do"><h4>Use</h4><ul>
+        <li>Small &amp; mid-sized businesses · built first for the trades</li>
+        <li>AI front office · operating layer · the Hub · organized action</li>
+        <li>Work that falls through the cracks</li>
+        <li>Em dash for the pause — like this</li>
+      </ul></div>
+      <div class="col dont"><h4>Avoid</h4><ul>
+        <li>&ldquo;Residential remodelers in Southern California&rdquo; as the only frame</li>
+        <li>&ldquo;Marketing agency&rdquo;, &ldquo;AI phone bot&rdquo;, hype words</li>
+        <li>Emoji. Exclamation points. Rhetorical questions.</li>
+        <li>Italics for emphasis — emphasis is flat teal</li>
+      </ul></div>
+    </div>
+    <p class="lead" style="margin-top:36px">Full copy gate: <span class="mono" style="color:var(--fg1)">BRAND_MESSAGING.md</span>. Every artifact&rsquo;s words pass through it.</p>
+  </div>
+</section>
+
+<!-- ════ INDEX ════ -->
+<section class="sec" data-screen-label="The system">
+  <div class="wrap">
+    <p class="kick">10 — The living system</p>
+    <h2>Where the spec <em>lives</em>.</h2>
+    <p class="lead" style="margin-bottom:40px">This document is the overview. Each piece below is a built, on-brand artifact in the project — the specimens render in the Design System tab; the deliverables are full pages.</p>
+    <div class="ix">
+      <a href="archive/branded+Flow - Website.html"><span class="t">Marketing website</span><span class="k">Archived</span></a>
+      <a href="archive/Brand Motion Reel.html"><span class="t">Brand Motion Reel</span><span class="k">Archived</span></a>
+      <a href="archive/How It Works - AI Receptionist.html"><span class="t">How it works — explainers ×5</span><span class="k">Archived</span></a>
+      <a href="archive/branded+Flow - Laptop Showcase.html"><span class="t">Laptop showcase</span><span class="k">Archived</span></a>
+      <a href="preview/brand-wordmark.html"><span class="t">Wordmark specimens</span><span class="k">Spec</span></a>
+      <a href="preview/color-surfaces.html"><span class="t">Color · surfaces &amp; accent</span><span class="k">Spec</span></a>
+      <a href="preview/type-scale.html"><span class="t">Type · scale &amp; families</span><span class="k">Spec</span></a>
+      <a href="preview/component-buttons.html"><span class="t">Components · buttons, lists, pricing</span><span class="k">Spec</span></a>
+      <a href="preview/spacing-scale.html"><span class="t">Spacing · scale, radius, shadow</span><span class="k">Spec</span></a>
+      <a href="preview/theme-light-inverse.html"><span class="t">Light complement (.bf-light)</span><span class="k">Spec</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="sec" style="text-align:center;padding-bottom:80px">
+  <div class="wrap">
+    <span class="mk" style="font-size:34px;font-family:var(--font-display);display:inline-flex;align-items:baseline;letter-spacing:-.052em">
+      <span style="font-weight:300;font-size:.965em">branded</span><span style="font-weight:500;background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;margin:0 -.05em">+</span><span style="font-weight:600;font-size:1.06em">Flow</span>
+    </span>
+    <p class="label" style="margin-top:18px">Brand. Automate. Nurture. · Canonical: JenCW/brandedflow-v2</p>
+  </div>
+</footer>
+
+</body>
+</html>

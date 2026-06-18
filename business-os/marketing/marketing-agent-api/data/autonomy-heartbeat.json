@@ -1,0 +1,17 @@
+{
+  "at": "2026-05-18T22:03:20.199Z",
+  "summary": {
+    "ran": {
+      "workflow": "monthly-operating-flow",
+      "generatedDrafts": 3,
+      "signalsScanned": 31,
+      "mondayTopicCheckInCreated": true
+    },
+    "queuedForApproval": {
+      "pendingApprovals": 118,
+      "approvedWaitingToPublish": 0,
+      "blockedPublishes": 12
+    },
+    "next": "Review and approve strategy, calendar, topics, and content drafts."
+  }
+}

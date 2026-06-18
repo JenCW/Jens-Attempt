@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "description": "Schema for the client-facing presentation of narrowed direction cards.",
+  "constraints": {
+    "max_directions_default": 3,
+    "max_directions_hard_cap": 4,
+    "min_directions": 2,
+    "requires_exactly_one_jen_recommendation": true,
+    "every_direction_requires_non_empty_point_of_view": true
+  },
+  "output_shape": {
+    "version": 1,
+    "client_id": "string",
+    "built_at": "iso8601",
+    "source_inputs": {
+      "direction_cards_path": "string",
+      "jen_review_path": "string"
+    },
+    "max_directions": "integer (2–4, default 3)",
+    "narrowing_trace": {
+      "started_with": "integer — card count in direction-cards.json",
+      "killed": "string[] — card ids dropped",
+      "merged": "array — [{ from: [id1, id2], into: merged_id }]",
+      "ranked": "string[] — ordered card/merged ids",
+      "capped_at": "integer"
+    },
+    "directions": [
+      {
+        "id": "string — card or merged id",
+        "concept_name": "string",
+        "point_of_view": "string — one-sentence distinct bet this direction makes",
+        "jen_recommendation": "boolean — exactly one true",
+        "jen_recommendation_reasoning": "string | null — required when jen_recommendation=true",
+        "source_card_ids": "string[] — one id for unmerged, two for merged",
+        "who_this_wins": "string",
+        "who_this_loses": "string"
+      }
+    ]
+  }
+}

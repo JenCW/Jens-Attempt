@@ -1,0 +1,32 @@
+{
+  "runs": [
+    {
+      "ranAt": "2026-04-27T09:48:50.223Z",
+      "prospectsConsidered": 49,
+      "candidates": 5,
+      "skipped": false,
+      "reason": null
+    },
+    {
+      "ranAt": "2026-04-27T01:37:31.736Z",
+      "prospectsConsidered": 32,
+      "candidates": 5,
+      "skipped": false,
+      "reason": null
+    },
+    {
+      "ranAt": "2026-04-27T00:28:17.513Z",
+      "prospectsConsidered": 15,
+      "candidates": 5,
+      "skipped": false,
+      "reason": null
+    },
+    {
+      "ranAt": "2026-04-27T00:27:18.452Z",
+      "prospectsConsidered": 15,
+      "candidates": 5,
+      "skipped": false,
+      "reason": null
+    }
+  ]
+}

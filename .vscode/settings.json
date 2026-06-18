@@ -1,0 +1,256 @@
+{
+  "containers.containerClient": "com.microsoft.visualstudio.containers.podman",
+  "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.podmancompose",
+
+  "workbench.startupEditor": "none",
+  "window.newWindowProfile": "Default",
+  "window.zoomLevel": 0,
+  "window.autoDetectColorScheme": false,
+
+  "workbench.experimental.share.enabled": true,
+  "workbench.statusBar.visible": true,
+  "workbench.tips.enabled": false,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "Cursor Dark Midnight",
+  "workbench.editor.enablePreview": true,
+  "workbench.list.smoothScrolling": false,
+  "workbench.preferredHighContrastColorTheme": "Cursor Dark Midnight",
+  "workbench.preferredHighContrastLightColorTheme": "Solarized Dark",
+
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "on",
+  "editor.scrollBeyondLastLine": false,
+  "editor.smoothScrolling": false,
+  "editor.stickyScroll.enabled": true,
+  "editor.foldingStrategy": "indentation",
+  "editor.showFoldingControls": "always",
+
+  "editor.fontFamily": "'JetBrains Mono', Menlo, Monaco, monospace",
+  "editor.fontSize": 16,
+  "editor.lineHeight": 24,
+  "editor.letterSpacing": 0.4,
+  "editor.fontWeight": "350",
+
+  "editor.renderWhitespace": "selection",
+  "editor.guides.bracketPairs": true,
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": true,
+
+  "editor.rulers": [100],
+
+  "editor.codeLensFontSize": 12,
+  "editor.suggestFontSize": 14,
+
+  "editor.accessibilitySupport": "off",
+  "editor.codeActions.triggerOnFocusChange": false,
+
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  "files.autoSave": "onFocusChange",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  "breadcrumbs.enabled": true,
+
+  "explorer.confirmDelete": true,
+  "explorer.confirmDragAndDrop": true,
+  "explorer.autoReveal": false,
+  "explorer.compactFolders": false,
+
+  "git.confirmSync": true,
+  "git.autofetch": true,
+
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.defaultLocation": "panel",
+
+  "terminal.integrated.fontFamily": "Monaco, Menlo, monospace",
+  "terminal.integrated.fontSize": 13,
+  "terminal.integrated.lineHeight": 1.35,
+  "terminal.integrated.letterSpacing": 0.9,
+
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.cursorStyleInactive": "line",
+
+  "terminal.integrated.copyOnSelection": true,
+  "terminal.integrated.enableImages": true,
+  "terminal.integrated.confirmOnExit": "always",
+  "terminal.integrated.suggest.enabled": true,
+
+  "terminal.integrated.smoothScrolling": false,
+  "terminal.integrated.gpuAcceleration": "off",
+
+  "terminal.integrated.fontWeight": "400",
+  "terminal.integrated.fontWeightBold": "normal",
+  "terminal.integrated.minimumContrastRatio": 1,
+
+  "terminal.integrated.initialHint": false,
+
+  "accessibility.verbosity.terminal": false,
+
+  "cursor.composer.conversationDensity": "compact-ungrouped",
+  "cursor.composer.textSizeScale": 0.95,
+  "cursor.composer.shouldChimeAfterChatFinishes": false,
+  "cursor.composer.suggestNextPrompt": false,
+
+  "cursor.general.reduceTransparency": true,
+  "cursor.general.fontSmoothingAntialiased": true,
+  "cursor.general.glassShowWarningNotifications": true,
+
+  "cursor.cpp.enablePartialAccepts": true,
+
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.allowDangerouslySkipPermissions": true,
+
+  "chat.viewSessions.orientation": "stacked",
+  "chat.mcp.gallery.enabled": true,
+
+  "github.copilot.enable": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "gitlens.currentLine.enabled": false,
+  "gitlens.codeLens.enabled": false,
+  "gitlens.hovers.enabled": false,
+  "gitlens.statusBar.enabled": false,
+
+  "notebook.defaultFormatter": "esbenp.prettier-vscode",
+
+  "redhat.telemetry.enabled": true,
+
+  "material-icon-theme.folders.theme": "specific",
+
+  "workbench.colorCustomizations": {
+    "foreground": "#bac1cc",
+    "descriptionForeground": "#a9b0bc",
+    "disabledForeground": "#757d8b",
+
+    "editor.foreground": "#bac1cc",
+    "editor.background": "#111318",
+    "editor.selectionBackground": "#2a3140",
+    "editor.inactiveSelectionBackground": "#202633",
+    "editor.lineHighlightBackground": "#171a21",
+
+    "editorLineNumber.foreground": "#6f7787",
+    "editorLineNumber.activeForeground": "#b6bfcc",
+
+    "editorCursor.foreground": "#c8ced8",
+
+    "terminal.foreground": "#aeb6c3",
+    "terminal.background": "#101216",
+    "terminal.selectionBackground": "#2a3140",
+    "terminalCursor.foreground": "#c8ced8",
+
+    "panel.background": "#101216",
+
+    "sideBar.background": "#111318",
+    "sideBar.foreground": "#b8c0cc",
+    "sideBarTitle.foreground": "#bac1cc",
+
+    "activityBar.background": "#101216",
+
+    "tab.activeBackground": "#151922",
+    "tab.inactiveBackground": "#101216",
+    "tab.activeForeground": "#c8ced8",
+    "tab.inactiveForeground": "#8f98a8",
+
+    "statusBar.background": "#101216",
+    "statusBar.foreground": "#bac1cc",
+
+    "terminal.ansiRed": "#c97a7a",
+    "terminal.ansiBrightRed": "#d99696",
+
+    "editorGroup.border": "#c8c2b0",
+    "panel.border": "#c8c2b0",
+    "sideBar.border": "#c8c2b0",
+    "sideBarSectionHeader.border": "#c8c2b0",
+    "titleBar.border": "#c8c2b0",
+    "tab.border": "#c8c2b0",
+    "activityBar.border": "#c8c2b0",
+    "statusBar.border": "#c8c2b0"
+  },
+
+  "//": "Hides gitignored cruft from the file explorer. Mirror of .gitignore — keep in sync if you add new ignores.",
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/*.swp": true,
+    "**/*~": true,
+
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/out": true,
+    "**/.turbo": true,
+    "**/.cache": true,
+
+    "**/.env": true,
+    "**/.env.local": true,
+    "**/.env.*.local": true,
+    "**/.env.bak.*": true,
+
+    "**/.idea": true,
+    "**/.vscode": false,
+
+    ".bf-hooks-off": true,
+    ".session-topic.txt": true,
+    ".session-pivots.json": true,
+    ".session-path.json": true,
+    ".session-approval.json": true,
+    ".session": true,
+    "triage-log.md": true,
+
+    ".claude/scheduled_tasks.lock": true,
+    ".claude/worktrees": true,
+    ".claude/agents": true,
+    ".snapshots": true,
+    ".playwright-mcp": true,
+
+    "**/*.log": true,
+    "**/logs": true,
+    "**/tmp": true,
+    "**/.tmp": true,
+    "**/*.bak": true,
+    "docs/Untitled": true,
+    "**/.netlify": true,
+
+    "docs/Reference Files from Video Transcripts/ruflo-main.zip": true,
+    "docs/Reference Files from Video Transcripts/**/*.zip": true,
+    "docs/Reference Files from Video Transcripts/**/*.vsix": true,
+
+    "skills-lock.json": true,
+    "package-lock.json": true,
+    "**/package-lock.json": true
+  },
+
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/dist/**": true,
+    "**/.claude/worktrees/**": true,
+    "**/.playwright-mcp/**": true,
+    "**/.snapshots/**": true
+  },
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.next": true,
+    "**/build": true,
+    "**/.claude/worktrees": true,
+    "**/.playwright-mcp": true,
+    "**/.snapshots": true,
+    "**/package-lock.json": true,
+    "**/*.log": true
+  },
+  "material-icon-theme.hidesExplorerArrows": false,
+  "material-icon-theme.activeIconPack": "bashly"
+}

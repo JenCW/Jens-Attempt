@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "table": "Stages",
+  "airtable_base": "appYXzdeB0MUlwqFN",
+  "version": "1.0.0",
+  "last_updated": "2026-03-13",
+  "description": "One record per stage per service track per client. Stages are Prime, Create Plan, Implement, Wrap. A stage can only transition to complete after validated = true.",
+  "required_fields": ["service_track", "stage_name", "status"],
+  "fields": [
+    {
+      "name": "service_track",
+      "type": "link",
+      "linked_table": "ServiceTracks",
+      "required": true,
+      "description": "Link to the ServiceTracks table record this stage belongs to"
+    },
+    {
+      "name": "stage_name",
+      "type": "single_select",
+      "required": true,
+      "options": ["Prime", "Create Plan", "Implement", "Wrap"],
+      "description": "Name of the stage. All tracks follow the same 4-stage pattern."
+    },
+    {
+      "name": "status",
+      "type": "single_select",
+      "required": true,
+      "options": ["pending", "active", "complete", "blocked"],
+      "default": "pending",
+      "description": "Current state of this stage. Can only move to complete after validated = true."
+    },
+    {
+      "name": "entry_criteria",
+      "type": "long_text",
+      "required": false,
+      "description": "What must be true before this stage can begin. Copied from track directive."
+    },
+    {
+      "name": "exit_criteria",
+      "type": "long_text",
+      "required": false,
+      "description": "What must be true before this stage can close. Copied from track directive."
+    },
+    {
+      "name": "validated",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "description": "Whether the Validation Engine has confirmed all exit criteria met. Required before status → complete."
+    },
+    {
+      "name": "validated_at",
+      "type": "date_time",
+      "required": false,
+      "description": "Timestamp of when validation passed. Required for wrap.close command."
+    },
+    {
+      "name": "output_summary",
+      "type": "long_text",
+      "required": false,
+      "description": "Summary of what was produced in this stage. Written during wrap.close."
+    }
+  ]
+}

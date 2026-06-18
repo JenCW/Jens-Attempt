@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Client Website (Static Template)</title>
+    <meta name="description" content="Branded+Flow static client website template." />
+  </head>
+  <body>
+    <main style="max-width: 860px; margin: 0 auto; padding: 24px;">
+      <h1>Static Client Website Template</h1>
+      <p>Replace with client-specific content. Form below submits to unified lead intake.</p>
+
+      <section style="border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-top: 24px;">
+        <h2>Contact</h2>
+        <form id="lead-form">
+          <p><input name="name" placeholder="Name" required /></p>
+          <p><input name="email" placeholder="Email" type="email" required /></p>
+          <p><input name="phone" placeholder="Phone" /></p>
+          <p><textarea name="message" placeholder="Message"></textarea></p>
+          <button type="submit">Submit</button>
+        </form>
+        <div id="form-status" style="margin-top: 12px;"></div>
+      </section>
+    </main>
+
+    <script>
+      // Configuration - set this per client deployment
+      const CLIENT_ID = 'client-slug-here';
+
+      document.getElementById('lead-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const status = document.getElementById('form-status');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        
+        // Disable button during submission
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        status.textContent = '';
+        
+        const formData = new FormData(form);
+        const payload = {
+          source: 'contact_form',
+          lead_type: 'inquiry',
+          payload: {
+            name: formData.get('name'),
+            email: formData.get('email'),
+            phone: formData.get('phone'),
+            message: formData.get('message'),
+            client_id: CLIENT_ID
+          }
+        };
+
+        try {
+          const response = await fetch('/api/lead/intake', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            status.innerHTML = '<span style="color: green;">Thank you! We\'ll be in touch soon.</span>';
+            form.reset();
+          } else {
+            status.innerHTML = '<span style="color: red;">Something went wrong. Please try again.</span>';
+          }
+        } catch (error) {
+          console.error('Form submission error:', error);
+          status.innerHTML = '<span style="color: red;">Network error. Please try again.</span>';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+        }
+      });
+    </script>
+  </body>
+</html>

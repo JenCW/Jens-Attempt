@@ -1,0 +1,50 @@
+{
+  "lastRunAt": "2026-04-30T10:45:58.295Z",
+  "lastRunType": "publish",
+  "approvalGateActive": true,
+  "queue": {
+    "pendingApprovals": 63,
+    "approvedWaitingToPublish": 0,
+    "blockedPublishes": 12,
+    "publishedItems": 4,
+    "totalItems": 79
+  },
+  "channels": {
+    "blog": {
+      "pending": 16,
+      "approved": 0,
+      "published": 4,
+      "blocked": 0,
+      "total": 20
+    },
+    "linkedin": {
+      "pending": 16,
+      "approved": 0,
+      "published": 0,
+      "blocked": 4,
+      "total": 20
+    },
+    "twitter": {
+      "pending": 1,
+      "approved": 0,
+      "published": 0,
+      "blocked": 0,
+      "total": 1
+    },
+    "instagram": {
+      "pending": 15,
+      "approved": 0,
+      "published": 0,
+      "blocked": 4,
+      "total": 19
+    },
+    "facebook": {
+      "pending": 15,
+      "approved": 0,
+      "published": 0,
+      "blocked": 4,
+      "total": 19
+    }
+  },
+  "lastAction": "published-blog-hoxjyptx"
+}

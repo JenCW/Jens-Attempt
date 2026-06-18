@@ -1,0 +1,20 @@
+{
+  "name": "bf-marketing-agent-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch --env-file-if-exists=.env index.js",
+    "verify:e2e": "node scripts/verify-weekly-e2e.mjs",
+    "verify:live-social": "node scripts/verify-live-social-readiness.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.96.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "node-fetch": "^3.3.2",
+    "rss-parser": "^3.13.0",
+    "youtube-transcript": "^1.2.1"
+  }
+}

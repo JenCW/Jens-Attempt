@@ -1,0 +1,1126 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("../../../_platform/foundation/brand/tokens.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Operator-mode tokens (light cockpit variant) ─────────────────────
+   Applied via .operator-mode wrapper. Coexists with the dark-glass theme.
+   Source of truth: docs/superpowers/specs/2026-05-21-hub-daily-dashboard-aesthetic-drop-in-spec.md
+*/
+:root {
+  --op-bg: #ffffff;
+  --op-bg-tint: rgba(248, 250, 252, 0.4);
+  --op-card: #ffffff;
+  --op-border: #e2e8f0;
+  --op-border-strong: #cbd5e1;
+  --op-ink: #0f172a;
+  --op-ink-soft: #334155;
+  --op-ink-muted: #64748b;
+  --op-ink-faint: #94a3b8;
+  --op-sev-ok: #10b981;
+  --op-sev-warn: #f59e0b;
+  --op-sev-error: #f43f5e;
+  --op-card-hover-shadow: 0 4px 18px -12px rgba(33, 185, 178, 0.25);
+}
+
+.operator-mode {
+  background: var(--op-bg);
+  color: var(--op-ink);
+  font-family: var(--font-poppins);
+}
+
+.op-eyebrow {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--op-ink-muted);
+  line-height: 1;
+}
+
+.op-card {
+  background: var(--op-card);
+  border: 1px solid var(--op-border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.op-card:hover {
+  border-color: rgba(33, 185, 178, 0.4);
+  box-shadow: var(--op-card-hover-shadow);
+}
+
+.op-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: #ffffff;
+  line-height: 1;
+}
+
+.op-pill-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.op-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+.op-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(33, 185, 178, 0.6);
+}
+
+/* ─── Hub working tokens — mapped to v3 canonical (_platform/foundation/brand/tokens.css) ─── */
+:root {
+  /* Make tokens.css's var(--font-poppins) resolve in this Vite app */
+  --font-poppins: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Hub working tokens — point at v3 accents */
+  --accent-dim:   var(--accent-subtle);
+  --accent-hover: var(--accent-bright);
+
+  /* Legacy aliases so existing class rules keep working — all resolve to v3 teal */
+  --gold:         var(--accent-bright);
+  --gold-dim:     var(--accent-subtle);
+  --gold-glow:    var(--accent-glow);
+  --gold-hover:   var(--accent-bright);
+
+  /* Dark glass theme surfaces — mapped to v3 */
+  --bg:         var(--bg-primary);
+  --bg-2:       var(--bg-soft);
+  --dark-soft:  var(--bg-soft);
+  --ink:        var(--fg1);
+  --turquoise:  var(--accent-bright);
+  --glass:      rgba(255, 255, 255, 0.04);
+  --glass-2:    rgba(255, 255, 255, 0.07);
+  --glass-border: var(--border);
+  --glass-hi:   rgba(255, 255, 255, 0.025);
+
+  --ink-soft:   var(--fg2);
+  --muted:      var(--fg3);
+  --line:       var(--border);
+  --ink-soft:   #17323d;
+  --muted:      #3d5662;
+
+  font-family: "Poppins", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: #f3f6f8;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 10% 0%, rgba(32, 180, 174, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(9, 72, 86, 0.09) 0%, transparent 60%);
+  color: #10222a;
+  font-family: "Poppins", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+::selection {
+  background: var(--turquoise);
+  color: var(--dark);
+}
+
+/* ─── Layout ────────────────────────────────────────── */
+.hub-page { min-height: 100vh; }
+
+.hub-portal-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 212px 1fr;
+}
+
+/* ─── Sidebar ────────────────────────────────────────── */
+.hub-portal-sidebar {
+  background: rgba(17, 34, 43, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid var(--glass-border);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.hub-portal-brand {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 23px;
+  line-height: 1;
+  color: #f7fcff;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+.hub-portal-brand span { color: var(--gold); }
+
+.hub-portal-brand-sub {
+  margin-top: 8px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(225, 243, 255, 0.74);
+}
+
+.hub-portal-chip {
+  background: #1b1b1b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(239, 248, 255, 0.78);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.hub-portal-nav {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hub-portal-nav-title {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0 8px 8px;
+  opacity: 0.7;
+}
+
+.hub-portal-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(239, 248, 255, 0.95);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  letter-spacing: 0.2px;
+}
+.hub-portal-nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.44);
+}
+.hub-portal-nav-link.active {
+  color: #2BE9D9;
+  background: rgba(255, 255, 255, 0.03);
+  border-color: transparent;
+  border-left: 2px solid #21B9B2;
+  border-radius: 0 6px 6px 0;
+}
+
+.hub-portal-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hub-portal-nav-group-label {
+  padding: 0 8px 4px;
+  color: rgba(225, 243, 255, 0.68);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Main area ──────────────────────────────────────── */
+.hub-portal-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hub-portal-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hub-portal-header-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sign-in banner — loud, recoverable auth surface (replaces silent-empty Hub) */
+.bf-signin-banner {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #fef3c7;
+  border-bottom: 1px solid #f59e0b;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #7c2d12;
+  font-size: 13px;
+}
+.bf-signin-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bf-signin-banner-msg {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+.bf-signin-banner-dismiss {
+  background: transparent;
+  border: none;
+  color: #7c2d12;
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  opacity: 0.7;
+}
+.bf-signin-banner-dismiss:hover {
+  opacity: 1;
+}
+.bf-signin-banner-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.bf-signin-banner-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.bf-signin-banner-fields input {
+  font-size: 13px;
+  padding: 5px 8px;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  background: #fff;
+  color: #10222a;
+  min-width: 220px;
+  font-family: "JetBrains Mono", monospace;
+}
+.bf-signin-banner-save {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: #10222a;
+  color: #fff;
+  cursor: pointer;
+}
+.bf-signin-banner-save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hub-portal-kicker {
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #127d81;
+  opacity: 1;
+}
+
+.hub-portal-title {
+  margin-top: 1px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #10222a;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  flex-wrap: wrap;
+}
+
+/* Animated flip word */
+.hub-title-flip-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.05em;
+  line-height: 1.05;
+}
+.hub-title-flip-word {
+  display: block;
+  color: var(--gold);
+}
+
+.hub-portal-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 7px 12px;
+  color: #23404a;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ─── Content area ───────────────────────────────────── */
+.hub-portal-content {
+  display: block;
+  padding: 16px 20px 80px;
+  width: min(1380px, 100%);
+  margin: 0 auto;
+}
+
+/* ─── Glass panel ────────────────────────────────────── */
+.hub-panel {
+  background: #ffffff;
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(16, 34, 42, 0.14);
+  border-top: 2px solid rgba(43, 233, 217, 0.84);
+  box-shadow:
+    0 8px 24px rgba(10, 26, 34, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  padding: 28px 28px 32px;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+.hub-panel:hover {
+  border-color: rgba(16, 34, 42, 0.24);
+  box-shadow:
+    0 12px 28px rgba(10, 26, 34, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.96) inset;
+}
+
+.hub-label {
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 10px;
+  opacity: 1;
+}
+
+.hub-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #10222a;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.hub-section-subtitle {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(16, 34, 42, 0.78);
+  margin-bottom: 12px;
+}
+
+.hub-subsection-label {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 8px;
+}
+
+.hub-card-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.hub-card-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hub-section-card {
+  border-radius: 12px;
+  border: 1px solid rgba(16, 34, 42, 0.18);
+  padding: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbfd 100%);
+  box-shadow: 0 8px 24px rgba(10, 26, 34, 0.1);
+  min-height: 280px;
+  transition: transform 140ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.hub-section-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(17, 125, 129, 0.48);
+  box-shadow: 0 12px 28px rgba(10, 26, 34, 0.18);
+}
+
+.hub-interactive-card {
+  transition: transform 140ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.hub-interactive-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(17, 125, 129, 0.42) !important;
+  box-shadow: 0 10px 24px rgba(10, 26, 34, 0.16);
+}
+
+.hub-interactive-card:focus-visible {
+  outline: 2px solid rgba(43, 233, 217, 0.7);
+  outline-offset: 2px;
+}
+
+/* ─── Glass overrides for Tailwind in panels ─────────── */
+.hub-panel [class*="bg-white"] {
+  background-color: rgba(255, 255, 255, 0.24) !important;
+}
+.hub-panel [class*="bg-[#f"] {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+.hub-panel .bg-amber-50 {
+  background-color: rgba(43, 233, 217, 0.08) !important;
+}
+.hub-panel .text-amber-700 {
+  color: var(--gold) !important;
+}
+.hub-panel [class*="border-[color"] {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+.hub-panel .rounded-md,
+.hub-panel .rounded {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+}
+
+.hub-panel .rounded-md,
+.hub-panel .rounded-lg,
+.hub-panel .rounded-xl {
+  min-height: clamp(128px, 16vh, 220px);
+}
+
+/* Force readability for legacy inline styles still using tiny/faint values */
+.hub-panel [style*="font-size: 9px"] { font-size: 13px !important; }
+.hub-panel [style*="font-size: 10px"] { font-size: 14px !important; }
+.hub-panel [style*="font-size: 11px"] { font-size: 15px !important; }
+.hub-panel [style*="color: var(--muted)"] { color: #3d5662 !important; }
+.hub-panel [style*="color: var(--ink-soft)"] { color: #17323d !important; }
+.hub-panel [style*="font-weight: 300"] { font-weight: 500 !important; }
+.hub-panel [style*="font-size: 12px"] { font-size: 15px !important; }
+.hub-panel [style*="font-size: 13px"] { font-size: 16px !important; }
+
+/* Kill legacy typewriter font from inline component styles */
+.hub-panel [style*='font-family: "Courier New", monospace'],
+.hub-portal-sidebar [style*='font-family: "Courier New", monospace'],
+.hub-portal-header [style*='font-family: "Courier New", monospace'] {
+  font-family: "Poppins", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+
+
+.hub-panel,
+.hub-panel p,
+.hub-panel span,
+.hub-panel div {
+  color: #10222a;
+}
+
+/* ─── Task list ──────────────────────────────────────── */
+.hub-task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 6px 10px 8px;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+  transition: border-color 0.15s, background 0.15s;
+  border-radius: 0 4px 4px 0;
+}
+.hub-task-item:hover {
+  border-left-color: var(--gold);
+  background: rgba(43, 233, 217, 0.04);
+}
+.hub-task-item.completed { opacity: 0.38; }
+
+.hub-task-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  flex: 1;
+}
+.hub-task-title.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.hub-task-meta {
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+  opacity: 0.6;
+}
+
+.hub-task-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.hub-task-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.18s, background 0.18s;
+  border-radius: 4px;
+}
+.hub-task-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+.hub-task-input:focus {
+  border-color: rgba(43, 233, 217, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(43, 233, 217, 0.08);
+}
+
+/* ─── Glow buttons ───────────────────────────────────── */
+.hub-task-add-btn {
+  padding: 10px 18px;
+  background: rgba(43, 233, 217, 0.07);
+  border: 1px solid rgba(43, 233, 217, 0.28);
+  color: var(--gold);
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+.hub-task-add-btn:hover {
+  background: rgba(43, 233, 217, 0.14);
+  border-color: var(--gold);
+  box-shadow: 0 0 18px var(--gold-glow), 0 0 40px rgba(43, 233, 217, 0.08);
+  color: #e0c06a;
+}
+
+/* ─── Priority dots ──────────────────────────────────── */
+.hub-priority {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.hub-priority.high   { background: var(--gold); box-shadow: 0 0 6px var(--gold-glow); }
+.hub-priority.medium { background: rgba(43, 233, 217, 0.4); }
+.hub-priority.low    { background: rgba(255, 255, 255, 0.15); border: 1px solid var(--muted); }
+
+/* ─── Systems status ─────────────────────────────────── */
+.hub-system-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hub-system-row:last-child { border-bottom: none; }
+
+.hub-system-name {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.1px;
+}
+.hub-system-detail {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ─── Animated status indicator ─────────────────────── */
+.hub-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+.hub-status-indicator.live {
+  background: rgba(43, 233, 217, 0.1);
+  color: var(--gold);
+  border: 1px solid rgba(43, 233, 217, 0.28);
+  box-shadow: 0 0 12px rgba(43, 233, 217, 0.12);
+}
+.hub-status-indicator.offline {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.hub-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.hub-status-indicator.live .hub-status-dot {
+  animation: status-pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 6px currentColor;
+}
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.6); }
+}
+
+/* ─── Skeleton shimmer ───────────────────────────────── */
+.hub-skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.09) 50%,
+    rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  border-radius: 3px;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Empty / loading states ─────────────────────────── */
+.hub-empty,
+.hub-loading {
+  padding: 24px 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #eef8f8;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+/* ─── Second Brain ───────────────────────────────────── */
+.sb-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sb-loading { padding: 4px 0; }
+
+.sb-capture-wrap {
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.sb-capture-wrap:focus-within {
+  border-color: rgba(43, 233, 217, 0.35);
+  box-shadow: 0 0 0 3px rgba(43, 233, 217, 0.07);
+}
+.sb-capture-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+}
+.sb-capture-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+.sb-capture-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sb-capture-hint {
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sb-capture-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(43, 233, 217, 0.07);
+  border: 1px solid rgba(43, 233, 217, 0.28);
+  color: var(--gold);
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+.sb-capture-btn:hover:not(:disabled) {
+  background: rgba(43, 233, 217, 0.14);
+  border-color: var(--gold);
+  box-shadow: 0 0 18px var(--gold-glow), 0 0 40px rgba(43, 233, 217, 0.08);
+  color: #e0c06a;
+}
+.sb-capture-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.sb-capture-btn.sent {
+  background: rgba(43, 233, 217, 0.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+.sb-capture-btn.error {
+  background: rgba(180, 50, 50, 0.15);
+  border-color: rgba(180, 50, 50, 0.4);
+  color: #e07070;
+}
+@keyframes sb-spin { to { transform: rotate(360deg); } }
+.sb-spin { animation: sb-spin 0.75s linear infinite; }
+
+.sb-review-block {
+  border: 1px solid rgba(43, 233, 217, 0.2);
+  background: rgba(43, 233, 217, 0.03);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sb-review-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(43, 233, 217, 0.15);
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(43, 233, 217, 0.04);
+}
+.sb-review-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sb-review-item:last-child { border-bottom: none; }
+
+.sb-processed-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sb-category-group {
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sb-category-label {
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.sb-category-count {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+.sb-processed-item {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sb-processed-item:last-child { border-bottom: none; }
+
+.sb-idea-text {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.sb-idea-notes {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-style: italic;
+}
+.sb-idea-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.sb-category-tag {
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  background: rgba(43, 233, 217, 0.08);
+  border: 1px solid rgba(43, 233, 217, 0.18);
+  color: var(--gold);
+  border-radius: 2px;
+}
+.sb-tag {
+  font-size: 10px;
+  color: var(--muted);
+}
+.sb-confidence {
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  color: var(--muted);
+}
+.sb-age {
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  color: var(--muted);
+  opacity: 0.55;
+  margin-left: auto;
+}
+
+/* ─── Hamburger / close buttons ──────────────────────── */
+.hub-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--ink-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 6px;
+  transition: all 0.18s ease;
+}
+.hub-mobile-menu-btn:hover {
+  background: var(--glass-2);
+  border-color: rgba(43, 233, 217, 0.3);
+  color: var(--gold);
+}
+
+.hub-portal-sidebar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hub-sidebar-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.hub-sidebar-close-btn:hover {
+  background: var(--glass);
+  color: var(--ink);
+}
+
+/* ─── Mobile bottom nav ──────────────────────────────── */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(8, 7, 6, 0.92);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-top: 1px solid var(--glass-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px 8px;
+  min-height: 62px;
+  color: rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-nav-item.active {
+  color: var(--gold);
+}
+.mobile-nav-item.active svg {
+  filter: drop-shadow(0 0 6px rgba(43, 233, 217, 0.5));
+}
+.mobile-nav-item:active { background: rgba(255, 255, 255, 0.03); }
+
+/* ─── Mobile layout (< 768px) ───────────────────────── */
+@media (max-width: 767px) {
+  .mobile-bottom-nav  { display: flex; }
+  .hub-mobile-menu-btn { display: flex; }
+  .hub-sidebar-close-btn { display: flex; }
+
+  .hub-portal-sidebar {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 60;
+    width: 280px;
+    overflow-y: auto;
+    border-right: 0;
+    border-bottom: 0;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px 18px;
+    height: 100dvh;
+  }
+  .hub-portal-layout.sidebar-open .hub-portal-sidebar { display: flex; }
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+  }
+  .hub-portal-layout  { grid-template-columns: 1fr; }
+  .hub-portal-nav {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 12px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  .hub-portal-content {
+    padding: 16px 14px calc(80px + env(safe-area-inset-bottom, 8px));
+  }
+
+  .hub-portal-header { padding: 14px 16px; }
+  .hub-portal-title  { font-size: 26px; }
+  .hub-portal-date   { display: none; }
+  .hub-task-input-row { flex-direction: column; }
+  .hub-task-add-btn   { justify-content: center; }
+
+  .hub-card-grid.two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-section-card {
+    min-height: 220px;
+  }
+}
+
+/* ─── Tablet (768px – 1100px) ─────────────────────────── */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hub-portal-layout  { grid-template-columns: 240px 1fr; }
+  .hub-portal-content { padding: 16px 18px 80px; }
+
+  .hub-card-grid.two-col {
+    grid-template-columns: 1fr;
+  }
+}

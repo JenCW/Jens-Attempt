@@ -1,0 +1,198 @@
+[
+  {
+    "id": "2d29d8fe-5088-4d02-8525-2e45e1970d85",
+    "title": "LinkedIn Positioning Agent: Rebuild Jennifer's LinkedIn profile headline and About section around the Growth Operating System category.",
+    "dueDate": "2026-02-27",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_linkedin_positioning",
+    "priority": "high",
+    "cadence": "one-time",
+    "phase": "Month 1 Weeks 1-2",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "e2092192-df4d-4c56-bddc-6d0a51d7d630",
+    "title": "Content Engine Agent: Run the 4-post weekly LinkedIn cadence across pain, system, proof, and market content pillars.",
+    "dueDate": "2026-02-28",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_content_engine",
+    "priority": "high",
+    "cadence": "weekly",
+    "phase": "Weekly",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "070a21d5-6ec5-4350-af81-ba965d189f4a",
+    "title": "System Audit Funnel Agent: Keep the Free System Audit landing page, lead form routing, and booking flow live and tested.",
+    "dueDate": "2026-03-01",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_system_audit_funnel",
+    "priority": "high",
+    "cadence": "daily",
+    "phase": "Always On",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "6f6457cc-099c-4a74-94c0-9f58a141875a",
+    "title": "Permit Signal Outreach Agent: Run permit-signal detection and send personalized outreach to flagged builders within 48 hours.",
+    "dueDate": "2026-03-02",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_permit_signal_outreach",
+    "priority": "high",
+    "cadence": "weekly",
+    "phase": "Weekly",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "00a5f518-f3b5-45e8-82b5-20068c426853",
+    "title": "Referral Partner Agent: Activate architects, designers, realtors, and permit contacts with warm introductions and follow-up.",
+    "dueDate": "2026-03-03",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_referral_partner_activation",
+    "priority": "medium",
+    "cadence": "weekly",
+    "phase": "Month 1-2",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "58b9133e-8130-4ee1-9c4e-c60e20f2670b",
+    "title": "Builder's Brief Agent: Publish and send the Builder's Brief newsletter every two weeks with one insight and one action.",
+    "dueDate": "2026-03-04",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_builders_brief_newsletter",
+    "priority": "medium",
+    "cadence": "bi-weekly",
+    "phase": "Bi-weekly",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "7c4a1775-a7ef-43e3-8c21-869394c60c7b",
+    "title": "OC Authority Agent: Execute one local authority move weekly: NAHB/HBA events, roundtable planning, or OC market thought leadership.",
+    "dueDate": "2026-03-05",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_local_authority",
+    "priority": "medium",
+    "cadence": "weekly",
+    "phase": "Monthly",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "a721abc8-847a-410a-ad1d-104197f9fd2a",
+    "title": "Marketing KPI Agent: Review weekly KPIs: followers, inbound leads, booked system audits, and referral introductions.",
+    "dueDate": "2026-03-05",
+    "completed": false,
+    "source": "marketing_todo_agent",
+    "seedKey": "mkt_kpi_review",
+    "priority": "high",
+    "cadence": "weekly",
+    "phase": "Weekly",
+    "createdAt": "2026-02-27T02:27:24.330Z"
+  },
+  {
+    "id": "92818a51-d86e-4cda-a420-6e4ab8ee30e3",
+    "title": "Test task from LLM",
+    "dueDate": "2026-02-27",
+    "completed": true,
+    "source": "qa_test",
+    "priority": "medium",
+    "createdAt": "2026-02-27T02:48:45.600Z",
+    "updatedAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "e9c6811d-5779-4347-b1b0-1ae41bb6686d",
+    "title": "Task A",
+    "dueDate": "2026-02-27",
+    "completed": true,
+    "source": "qa_batch",
+    "priority": "medium",
+    "createdAt": "2026-02-27T02:48:45.616Z",
+    "updatedAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "8976dd4d-3b63-4fb5-bf77-31bd1df6cda8",
+    "title": "Task B",
+    "dueDate": "2026-02-27",
+    "completed": true,
+    "source": "qa_batch",
+    "priority": "high",
+    "tags": [
+      "sales",
+      "urgent"
+    ],
+    "createdAt": "2026-02-27T02:48:45.616Z",
+    "updatedAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "c2b76309-efab-4f15-a600-c2b1a83209bc",
+    "title": "allowed",
+    "dueDate": "2026-02-27",
+    "completed": true,
+    "source": "llm_inbox",
+    "priority": "medium",
+    "createdAt": "2026-02-27T02:48:59.681Z",
+    "updatedAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "841ca8bd-93af-4ee6-b535-b5be01aa0e38",
+    "title": "🚨 Pay CubeSmart $314 — lien fee threatened (HARD DUE 6/12)",
+    "dueDate": "2026-06-12",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "1d016105-4519-4472-bfc3-cdc07d25576b",
+    "title": "Rotate Firebase + Google secrets, empty _TRASH_REVIEW (15 min)",
+    "dueDate": "2026-06-10",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "96ff3ca6-dda2-4ca5-953e-bb27c05c5be8",
+    "title": "💸 Subscription kill session — cancel duplicates + ONE card update (saves $165+/mo)",
+    "dueDate": "2026-06-10",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "3b5f9c14-24ef-4a60-b261-197482f7d205",
+    "title": "Paste Product/ICP block into ChatGPT + decide on uncommitted Claude Code work",
+    "dueDate": "2026-06-10",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "07db09f5-88e9-41c0-b32e-0d4a1c785e76",
+    "title": "Session Hub review + send the 3 Roy names (Osowski email is ready)",
+    "dueDate": "2026-06-10",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "7bbd69bf-09eb-4fa8-a81c-3a98d663877c",
+    "title": "Review AI Comms Agent first run + recover business email",
+    "dueDate": "2026-06-10",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  },
+  {
+    "id": "7f7d27c9-6ad3-402c-a74f-19a77675c02c",
+    "title": "Review Hub Wiring tracker + give deploy go",
+    "dueDate": "2026-06-10",
+    "completed": false,
+    "source": "calendar_migration",
+    "createdAt": "2026-06-11T03:31:23.053441+00:00"
+  }
+]

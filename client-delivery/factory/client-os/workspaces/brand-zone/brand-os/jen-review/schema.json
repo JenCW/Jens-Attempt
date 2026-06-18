@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "description": "Schema for Jen's internal review of the direction card batch.",
+  "review_actions": ["hits", "push", "kill", "combine_with", "notes"],
+  "constraints": {
+    "combine_with_must_reference_existing_card_id": true,
+    "every_card_must_have_at_least_one_action": true,
+    "regeneration_requires_regeneration_requested_true": true
+  },
+  "output_shape": {
+    "version": 1,
+    "client_id": "string",
+    "reviewed_at": "iso8601",
+    "reviewer": "string (default: 'jen')",
+    "direction_cards_path": "string — path the review refers to",
+    "regeneration_requested": "boolean",
+    "regeneration_reason": "string | null",
+    "cards": [
+      {
+        "id": "string — must match a card id in direction-cards.json",
+        "actions": [
+          "one or more of: hits | push | kill | combine_with | notes"
+        ],
+        "combine_with": "string (card id) | null",
+        "notes": "string | null"
+      }
+    ]
+  }
+}

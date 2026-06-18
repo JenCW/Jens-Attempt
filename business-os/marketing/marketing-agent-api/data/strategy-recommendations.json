@@ -1,0 +1,19 @@
+{
+  "recommendations": [
+    {
+      "title": "Fix the zero connected accounts problem before all else",
+      "rationale": "With 0 connected accounts, 118 pending items, and 12 blocked publishes, the entire content engine is stalled at the infrastructure level — not the strategy level. LinkedIn has 4 blocked posts and 18 pending with zero published, meaning Jennifer's highest-priority platform has seen no output despite content being ready. Connect all platform accounts immediately and clear the blocked queue before any other strategy work matters.",
+      "priority": "high"
+    },
+    {
+      "title": "Collapse the approval backlog with a same-week batch review session",
+      "rationale": "118 items sitting in pending approval is a pipeline failure, not a content problem — content is being created but never reaching the audience. Jennifer needs a single focused 2-hour session to approve or kill everything in queue, then set a rule: no more than 2 weeks of content sits in pending at any time. Stale content about $5M+ builder branding loses relevance fast in a relationship-driven niche.",
+      "priority": "high"
+    },
+    {
+      "title": "Audit and cut Instagram and Facebook volume until LinkedIn is actually publishing",
+      "rationale": "Instagram has 38 items pending and Facebook has 37, yet LinkedIn — the stated top-priority platform for reaching founder-led builder teams — has zero published posts. Resources and approval bandwidth are being diluted across low-priority channels while the one platform most likely to generate $5M+ builder inquiries sits idle. Reduce Instagram to 1 post per week and pause Facebook entirely until LinkedIn is consistently publishing at the 3-posts-per-week cadence the strategy calls for.",
+      "priority": "medium"
+    }
+  ]
+}

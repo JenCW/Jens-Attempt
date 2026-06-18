@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback — every path that doesn't match a real file falls through to
+# index.html so React Router handles the route client-side.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

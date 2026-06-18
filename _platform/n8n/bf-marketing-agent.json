@@ -1,0 +1,191 @@
+{
+  "name": "BF Marketing Agent",
+  "nodes": [
+    {
+      "id": "d8f105b6-0c30-4f7c-aaad-9c2066ecb90b",
+      "name": "Monday 6am PT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 14,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "798042cb-c094-4199-af49-f83226a99034",
+      "name": "Check Content Calendar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tblwQPWn5JUM3XqW1?filterByFormula=' + encodeURIComponent('AND(IS_AFTER({Week Of}, TODAY()), IS_BEFORE({Week Of}, DATEADD(TODAY(), 28, \"days\")))') + '&maxRecords=50' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "c5d7ff4d-aa4a-411a-865b-54a6c899b04d",
+      "name": "Check Pending Drafts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tblwQPWn5JUM3XqW1?filterByFormula=' + encodeURIComponent('{Status}=\"Draft\"') + '&maxRecords=20' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "7b914b23-1472-47a9-8328-a6ca3c8746c5",
+      "name": "Summarize Marketing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nconst data = items[0].json;\nconst records = data.records || [];\nconst drafts = records.filter(r => r.fields && r.fields.Status === 'Draft').length;\nconst scheduled = records.filter(r => r.fields && (r.fields.Status === 'Approved' || r.fields.Status === 'Scheduled')).length;\nreturn [{ json: { drafts, scheduled, total: records.length, timestamp: new Date().toISOString(), needsContent: records.length < 12 } }];"
+      }
+    },
+    {
+      "id": "f4dc8f04-37db-4f16-9991-a3a9593fe5bf",
+      "name": "Log to Airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.airtable.com/v0/appYXzdeB0MUlwqFN/tbl6XXOV3EStsgE8P",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRTABLE_BROAD_PERSONAL_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ fields: { Timestamp: $json.timestamp, Agent: 'Marketing', 'Action Type': 'Weekly Audit', Details: $json.drafts + ' drafts pending, ' + $json.scheduled + ' scheduled, needs content: ' + $json.needsContent, Status: 'Success' } }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Monday 6am PT": {
+      "main": [
+        [
+          {
+            "node": "Check Content Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Content Calendar": {
+      "main": [
+        [
+          {
+            "node": "Check Pending Drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Pending Drafts": {
+      "main": [
+        [
+          {
+            "node": "Summarize Marketing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Marketing": {
+      "main": [
+        [
+          {
+            "node": "Log to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Monday 6am PT": {
+      "recurrenceRules": []
+    }
+  },
+  "meta": {
+    "aiBuilderAssisted": true
+  },
+  "pinData": null
+}

@@ -1,0 +1,500 @@
+{
+  "slug": "steve-7k2m",
+  "createdAt": "2026-05-11T00:00:00.000Z",
+  "recipient": {
+    "name": "Steve Criger",
+    "email": "steve@stevecriger.com",
+    "role": "Mortgage Broker / Loan Officer",
+    "industry": "Mortgage"
+  },
+  "intro": {
+    "eyebrow": "Onboarding questionnaire",
+    "title": "The work that makes everything",
+    "titleHighlight": "else possible.",
+    "lede": [
+      "This is the work. Take your time. Pour bourbon.",
+      "We use these answers as raw material. The research, the brand strategy, the website voice, the automations — all of it comes from here. Be honest, not polished. The real version always beats the marketing version.",
+      "About 45 to 60 minutes. Save and come back if you need to."
+    ],
+    "estimatedMinutes": "45–60"
+  },
+  "sections": [
+    {
+      "id": "who-you-are",
+      "eyebrow": "01 / Eight",
+      "title": "Who you are",
+      "subtitle": "— the person, not the company",
+      "opener": "These are about you, not the business. Don't overthink them.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "textarea",
+          "text": "What did you do before mortgages?",
+          "help": "A job, a trade, training, military, a family business. Whatever shaped you."
+        },
+        {
+          "id": "q2",
+          "type": "textarea",
+          "text": "What in your life shaped how you do this work today?",
+          "help": "A mentor. A failure. A boss who taught you the wrong way to do things. A deal that broke you. The real answer.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q3",
+          "type": "checkbox",
+          "text": "Five words that describe you — the person, not the brand.",
+          "help": "Pick five. Or write your own at the bottom.",
+          "minSelect": 1,
+          "maxSelect": 5,
+          "allowOther": true,
+          "otherLabel": "Other (write your own)",
+          "options": [
+            { "value": "meticulous", "label": "meticulous" },
+            { "value": "patient", "label": "patient" },
+            { "value": "stubborn", "label": "stubborn" },
+            { "value": "curious", "label": "curious" },
+            { "value": "loyal", "label": "loyal" },
+            { "value": "direct", "label": "direct" },
+            { "value": "quiet", "label": "quiet" },
+            { "value": "warm", "label": "warm" },
+            { "value": "skeptical", "label": "skeptical" },
+            { "value": "generous", "label": "generous" },
+            { "value": "disciplined", "label": "disciplined" },
+            { "value": "gritty", "label": "gritty" },
+            { "value": "exacting", "label": "exacting" },
+            { "value": "creative", "label": "creative" },
+            { "value": "pragmatic", "label": "pragmatic" },
+            { "value": "principled", "label": "principled" },
+            { "value": "competitive", "label": "competitive" },
+            { "value": "calm", "label": "calm" },
+            { "value": "traditional", "label": "traditional" },
+            { "value": "forward-looking", "label": "forward-looking" },
+            { "value": "advisor", "label": "advisor" },
+            { "value": "operator", "label": "operator" },
+            { "value": "steward", "label": "steward" },
+            { "value": "provider", "label": "provider" },
+            { "value": "protector", "label": "protector" },
+            { "value": "connector", "label": "connector" },
+            { "value": "thinker", "label": "thinker" },
+            { "value": "doer", "label": "doer" },
+            { "value": "listener", "label": "listener" },
+            { "value": "teacher", "label": "teacher" }
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "radio",
+          "text": "What do you protect at all costs?",
+          "help": "Pick one.",
+          "allowOther": true,
+          "otherLabel": "Or something else — tell us",
+          "options": [
+            { "value": "family-time", "label": "Family time" },
+            { "value": "reputation", "label": "Reputation" },
+            { "value": "financial-stability", "label": "Financial stability" },
+            { "value": "referral-relationships", "label": "My referral relationships" },
+            { "value": "team", "label": "My team" },
+            { "value": "quiet-life", "label": "A quiet life" }
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "textarea",
+          "text": "What would make you walk away from a deal mid-process?",
+          "help": "The line nobody crosses."
+        }
+      ]
+    },
+    {
+      "id": "why-this-company-exists",
+      "eyebrow": "02 / Eight",
+      "title": "Why this company exists",
+      "opener": "Pretend the marketing brochure version doesn't exist. Tell us the real one.",
+      "questions": [
+        {
+          "id": "q6",
+          "type": "textarea",
+          "text": "Origin story.",
+          "help": "How did this actually start? What were you running from, what were you running toward? Write as much as you want.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q7",
+          "type": "textarea",
+          "text": "If you sold the business tomorrow, what would the buyer have to keep doing — or you'd be ashamed of selling?",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q8",
+          "type": "radio",
+          "text": "Ten years from now, what is this business to you?",
+          "help": "Pick one.",
+          "options": [
+            { "value": "legacy", "label": "A legacy I pass to family" },
+            { "value": "vehicle", "label": "A vehicle that funds my life" },
+            { "value": "craft", "label": "A craft I want to be the best at" },
+            { "value": "to-sell", "label": "A business I'll sell" },
+            { "value": "not-sure", "label": "Not sure yet — and that's okay" }
+          ]
+        },
+        {
+          "id": "q9",
+          "type": "text",
+          "text": "The mission, in one sentence.",
+          "help": "No words that show up on a competitor's About page."
+        }
+      ]
+    },
+    {
+      "id": "the-work-itself",
+      "eyebrow": "03 / Eight",
+      "title": "The work itself",
+      "opener": "Where you go quiet at the desk. Where your attention goes first.",
+      "questions": [
+        {
+          "id": "q10",
+          "type": "checkbox",
+          "text": "What part of a deal do you personally obsess over?",
+          "help": "Pick up to three.",
+          "maxSelect": 3,
+          "options": [
+            { "value": "pre-qual", "label": "Pre-qual conversation" },
+            { "value": "structuring", "label": "Structuring the loan" },
+            { "value": "pricing-lock", "label": "Pricing and lock timing" },
+            { "value": "documenting", "label": "Documenting the file cleanly" },
+            { "value": "communication-uw", "label": "Communication during underwriting" },
+            { "value": "closing-day", "label": "Closing-day experience" },
+            { "value": "post-close", "label": "Post-close follow-through" },
+            { "value": "referral-relationships", "label": "Realtor / referral relationships" },
+            { "value": "borrower-trust", "label": "Borrower education and trust" },
+            { "value": "the-math", "label": "The math (DTI, LTV, restructuring)" }
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "textarea",
+          "text": "What's the part of your process most LOs and brokers skip — but you don't?",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q12",
+          "type": "textarea",
+          "text": "If a borrower closed with you and walked into a different LO's office for their next loan, what would tell them they should walk back out and call you?",
+          "help": "The quiet things. The standards. The way you make them feel during a stressful month. Anything.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q13",
+          "type": "checkbox",
+          "text": "Three loan products or scenarios you genuinely love working.",
+          "help": "Pick three.",
+          "minSelect": 1,
+          "maxSelect": 3,
+          "allowOther": true,
+          "otherLabel": "Or something else",
+          "options": [
+            { "value": "first-time", "label": "First-time buyers" },
+            { "value": "move-up", "label": "Move-up buyers" },
+            { "value": "jumbo", "label": "Jumbo purchase" },
+            { "value": "rate-term-refi", "label": "Refinances (rate/term)" },
+            { "value": "cash-out", "label": "Cash-out refis" },
+            { "value": "investment", "label": "Investment property" },
+            { "value": "va", "label": "VA loans" },
+            { "value": "fha", "label": "FHA" },
+            { "value": "self-employed", "label": "Self-employed borrowers" },
+            { "value": "non-qm", "label": "Non-QM / bank statement" },
+            { "value": "construction-perm", "label": "Construction-to-perm" },
+            { "value": "heloc", "label": "HELOCs" },
+            { "value": "professional", "label": "Doctor / professional loans" },
+            { "value": "reverse", "label": "Reverse mortgages" },
+            { "value": "private-money", "label": "Hard / private money" }
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "textarea",
+          "text": "What kind of deal do you refuse, even when comp would be good?",
+          "help": "Even with a fat check on the table."
+        }
+      ]
+    },
+    {
+      "id": "the-clients-you-build-for",
+      "eyebrow": "04 / Eight",
+      "title": "The clients you build for",
+      "opener": "Both kinds. Dream and nightmare. We learn from both.",
+      "questions": [
+        {
+          "id": "q15",
+          "type": "textarea",
+          "text": "Describe your dream borrower.",
+          "help": "Age, profession, income source, life stage, how they make decisions, what they care about, what they're like at 7 a.m. when underwriting hits with a condition. Write as much as you want.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q16",
+          "type": "textarea",
+          "text": "The borrower you'd never take again — what was it about them?",
+          "help": "No names. Just patterns.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q17",
+          "type": "checkbox",
+          "text": "What do your best borrowers have in common BEFORE the loan starts?",
+          "help": "Pick anything that fits.",
+          "options": [
+            { "value": "clear-vision", "label": "Clear on what they want" },
+            { "value": "realistic-budget", "label": "Realistic about budget" },
+            { "value": "pre-qualified", "label": "Pre-qualified financially" },
+            { "value": "organized-docs", "label": "Their docs are organized" },
+            { "value": "trust-guidance", "label": "They trust your guidance" },
+            { "value": "great-realtor", "label": "They have a great realtor" },
+            { "value": "no-ghosting", "label": "They don't ghost during processing" },
+            { "value": "no-sundays", "label": "They don't text you on Sundays" },
+            { "value": "done-before", "label": "They've done this before" },
+            { "value": "first-timers-prepared", "label": "First-timers willing to learn" },
+            { "value": "repeat-clients", "label": "Repeat clients from past closings" },
+            { "value": "referral-not-rateshop", "label": "Came in via referral, not a rate-shop" }
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "radio",
+          "text": "Who usually makes the final call on the loan?",
+          "help": "Pick one.",
+          "options": [
+            { "value": "wife", "label": "The wife / female partner" },
+            { "value": "husband", "label": "The husband / male partner" },
+            { "value": "both", "label": "Both, equally" },
+            { "value": "realtor", "label": "Their realtor drives it" },
+            { "value": "advisor-cpa", "label": "Their financial advisor / CPA drives it" },
+            { "value": "varies", "label": "It varies deal to deal" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-market",
+      "eyebrow": "05 / Eight",
+      "title": "The market you compete in",
+      "opener": "The other LOs and brokers. Honest takes only.",
+      "questions": [
+        {
+          "id": "q19",
+          "type": "textarea",
+          "text": "Three LOs or brokers you respect — and why.",
+          "help": "Doesn't have to be local. Could be someone you've never met but follow.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q20",
+          "type": "textarea",
+          "text": "Who do you typically lose deals to? Who do you take borrowers from?",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q21",
+          "type": "textarea",
+          "text": "What frustrates you about how other LOs and brokers market themselves?",
+          "help": "Be blunt. We've heard worse.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q22",
+          "type": "textarea",
+          "text": "What do borrowers get wrong about mortgages that you wish they understood?"
+        }
+      ]
+    },
+    {
+      "id": "the-promise",
+      "eyebrow": "06 / Eight",
+      "title": "The promise you keep",
+      "opener": "What you'd never break, even quietly.",
+      "questions": [
+        {
+          "id": "q23",
+          "type": "text",
+          "text": "Your non-negotiable promise to every borrower.",
+          "help": "One sentence."
+        },
+        {
+          "id": "q24",
+          "type": "textarea",
+          "text": "What do you want a borrower to say about you one year after closing?",
+          "help": "Picture them telling a friend at a dinner party. What's the line?",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q25",
+          "type": "textarea",
+          "text": "What's the thing you'd never let a borrower see go wrong, even if it cost you money to handle it quietly?",
+          "help": "The standard above the standard.",
+          "textareaSize": "tall"
+        }
+      ]
+    },
+    {
+      "id": "look-and-feel",
+      "eyebrow": "07 / Eight",
+      "title": "How it should look and feel",
+      "opener": "The surface stuff, last on purpose. By now we know who you are.",
+      "questions": [
+        {
+          "id": "q26",
+          "type": "checkbox",
+          "text": "Three words that SHOULD describe your brand.",
+          "minSelect": 1,
+          "maxSelect": 3,
+          "options": [
+            { "value": "trusted", "label": "trusted" },
+            { "value": "meticulous", "label": "meticulous" },
+            { "value": "human", "label": "human" },
+            { "value": "direct", "label": "direct" },
+            { "value": "calm", "label": "calm" },
+            { "value": "refined", "label": "refined" },
+            { "value": "warm", "label": "warm" },
+            { "value": "grounded", "label": "grounded" },
+            { "value": "modern", "label": "modern" },
+            { "value": "timeless", "label": "timeless" },
+            { "value": "bold", "label": "bold" },
+            { "value": "understated", "label": "understated" },
+            { "value": "luxe", "label": "luxe" },
+            { "value": "honest", "label": "honest" },
+            { "value": "technical", "label": "technical" },
+            { "value": "approachable", "label": "approachable" },
+            { "value": "premium", "label": "premium" },
+            { "value": "boutique", "label": "boutique" },
+            { "value": "institutional", "label": "institutional" },
+            { "value": "independent", "label": "independent" },
+            { "value": "sharp", "label": "sharp" },
+            { "value": "friendly", "label": "friendly" },
+            { "value": "serious", "label": "serious" },
+            { "value": "generous", "label": "generous" },
+            { "value": "exacting", "label": "exacting" },
+            { "value": "local", "label": "local" },
+            { "value": "national", "label": "national" },
+            { "value": "editorial", "label": "editorial" },
+            { "value": "classic", "label": "classic" },
+            { "value": "innovative", "label": "innovative" }
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "text",
+          "text": "Three words that should NEVER describe your brand.",
+          "help": "Same list — just write them in here."
+        },
+        {
+          "id": "q28",
+          "type": "radio",
+          "text": "The mood that fits your work best.",
+          "help": "Pick one.",
+          "allowOther": true,
+          "otherLabel": "Or something else — tell us",
+          "options": [
+            { "value": "trusted-institution", "label": "Trusted institution — navy, marble, brass, deep blue, restraint" },
+            { "value": "modern-advisor", "label": "Modern advisor — clean monochrome, generous whitespace, sharp typography" },
+            { "value": "warm-human", "label": "Warm and human — earth tones, real-people photography, approachable" },
+            { "value": "premium-boutique", "label": "Premium boutique — charcoal, gold accents, editorial layout" },
+            { "value": "local-friendly", "label": "Local and friendly — natural light, photographic, neighborhood feel" },
+            { "value": "tech-forward", "label": "Tech-forward — bright, clean, fintech aesthetic" },
+            { "value": "independent-operator", "label": "Independent operator — confident, plain, unbranded-looking" }
+          ]
+        },
+        {
+          "id": "q29-picks",
+          "type": "checkbox",
+          "text": "Three brands outside finance you admire.",
+          "help": "Pick three from below.",
+          "minSelect": 1,
+          "maxSelect": 3,
+          "options": [
+            { "value": "patagonia", "label": "Patagonia" },
+            { "value": "aesop", "label": "Aesop" },
+            { "value": "le-labo", "label": "Le Labo" },
+            { "value": "range-rover", "label": "Range Rover" },
+            { "value": "land-cruiser", "label": "Toyota Land Cruiser" },
+            { "value": "filson", "label": "Filson" },
+            { "value": "hermes", "label": "Hermès" },
+            { "value": "apple", "label": "Apple" },
+            { "value": "tesla", "label": "Tesla" },
+            { "value": "in-n-out", "label": "In-N-Out" },
+            { "value": "steinway", "label": "Steinway" },
+            { "value": "leica", "label": "Leica" },
+            { "value": "rolex", "label": "Rolex" },
+            { "value": "porsche", "label": "Porsche" },
+            { "value": "snow-peak", "label": "Snow Peak" },
+            { "value": "rh", "label": "Restoration Hardware" }
+          ]
+        },
+        {
+          "id": "q29-why",
+          "type": "textarea",
+          "text": "Why those three?",
+          "help": "A sentence on each.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q30",
+          "type": "radio",
+          "text": "The voice closest to yours.",
+          "help": "Pick one.",
+          "options": [
+            { "value": "quiet-expert", "label": "Quiet expert — speaks rarely, every word lands" },
+            { "value": "generous-mentor", "label": "Generous mentor — teaches as they go" },
+            { "value": "sharp-operator", "label": "Sharp operator — direct, no fluff, knows their stuff" },
+            { "value": "calm-host", "label": "Calm host — makes you feel taken care of" },
+            { "value": "trusted-advisor", "label": "Trusted advisor — older brother or wise neighbor" },
+            { "value": "no-nonsense-closer", "label": "No-nonsense closer — straight talk, fast moves" }
+          ]
+        },
+        {
+          "id": "q31",
+          "type": "radio",
+          "text": "Visual leaning.",
+          "help": "Pick one.",
+          "options": [
+            { "value": "warm-earthy", "label": "Warm and earthy" },
+            { "value": "cool-corporate", "label": "Cool and corporate" },
+            { "value": "monochrome", "label": "Monochrome and high-contrast" },
+            { "value": "editorial", "label": "Editorial and refined" },
+            { "value": "modern-minimal", "label": "Modern and minimal" },
+            { "value": "traditional", "label": "Traditional and timeless" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical",
+      "eyebrow": "08 / Eight",
+      "title": "The boring-but-necessary part",
+      "questions": [
+        {
+          "id": "q32",
+          "type": "textarea",
+          "text": "Public links.",
+          "help": "Current website, Instagram, Facebook, LinkedIn, Google Business Profile, NMLS page. Paste them all.",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q33",
+          "type": "textarea",
+          "text": "Logo and existing brand assets — what exists, who owns them, where they live.",
+          "help": "Like: \"Logo — vector file in Dropbox. Headshots — photographer X took them, I have rights. NMLS branding required by my license.\"",
+          "textareaSize": "tall"
+        },
+        {
+          "id": "q34",
+          "type": "text",
+          "text": "Primary contact — name, role, email, phone, NMLS #."
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "title": "That's it.",
+    "message": "Thanks for the time. I'll come back to our next conversation with how I'd brand, build, and automate for you specifically. That's the real start."
+  }
+}

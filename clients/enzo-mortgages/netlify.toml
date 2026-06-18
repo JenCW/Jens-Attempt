@@ -1,0 +1,39 @@
+[build]
+  base = "client-delivery/enzo-mortgages"
+  command = "npx next build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Force fresh builds - disable aggressive caching
+  NETLIFY_NEXT_PLUGIN_SKIP_CACHE = "false"
+  # Client ID for unified lead intake
+  CLIENT_ID = "enzo-mortgages"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+  # Plugin automatically caches .next/cache and node_modules for faster rebuilds
+
+[functions]
+  # Disable legacy prerendering (deprecated)
+  node_bundler = "esbuild"
+
+# Use default Node.js runtime for full API compatibility
+# Edge runtime disabled due to process.cwd() usage in API routes
+
+# Cache control headers - prevent HTML caching
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Allow long caching for static assets only
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

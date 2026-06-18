@@ -1,0 +1,50 @@
+{
+  "agent": "sales",
+  "updatedAt": "2026-06-11T10:21:29Z",
+  "last_run": "2026-06-11T10:21:29Z",
+  "ok": true,
+  "summary": {
+    "activeClients": 0,
+    "pipelineCount": 27,
+    "pipelineByStage": {
+      "drafted": 6,
+      "closed-lost": 21
+    },
+    "hotLeads": [],
+    "repliesAwaitingClassification": 0,
+    "draftsInQueue": 6,
+    "followUpDraftsQueued": 3,
+    "outreachDraftsQueued": 12,
+    "newProspectsFound": 12,
+    "googleProspectsFound": 12,
+    "linkedInProspectsFound": 0,
+    "dashboardSyncs": 18,
+    "linkedInDraftsQueued": 3,
+    "emailReadyProspects": 7,
+    "linkedInOnlyProspects": 5,
+    "prospectsStored": 10,
+    "missedSlaEscalations": 4,
+    "errors": 0,
+    "errorSamples": [],
+    "heartbeatAt": "2026-05-18T22:01:47.547Z"
+  },
+  "signal": "Outreach queue rebuilt + validated: 5 drafts awaiting Jen's approve/send at the Hub (hub.brandedandflow.com, Sales > Approval Queue); 1 borderline (Element Homes) awaiting ICP ruling.",
+  "severity": "ok",
+  "doThisToday": [
+    {
+      "severity": "warn",
+      "text": "Approve/reject the 5 validated drafts at the Hub (hub.brandedandflow.com, Sales > Approval Queue) (confirm Century Bay's service area first)",
+      "dept": "Sales"
+    },
+    {
+      "severity": "warn",
+      "text": "Rule Element Homes in or out of ICP — do NOT approve its current stale draft",
+      "dept": "Sales"
+    }
+  ],
+  "actions": [
+    "Approve/send decision → 5 validated drafts (Stallion, Century Bay, Sanctuary, Superior ADUs, West Coast ADUs)",
+    "Confirm Century Bay service area (Bay Area vs San Diego) before approving",
+    "Element Homes: ICP ruling — if in, rewrite to attempt-3 voice before approval"
+  ]
+}

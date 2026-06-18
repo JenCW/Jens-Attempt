@@ -1,0 +1,139 @@
+{
+  "name": "Twilio Inbound \u2014 Notify Jen + Log to Airtable",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio-inbound-jen",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Twilio Event Stream",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "twilio-inbound-jen"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const data = item.json.body || item.json;\n  const isCall = (data.type || '').includes('voice');\n  let alertText, actionType, logDetails;\n  if (isCall) {\n    const from = (data.data && data.data.from) || 'Unknown';\n    const status = (data.data && data.data.call_status) || 'completed';\n    const dur = (data.data && data.data.duration) ? Math.round(data.data.duration) + 's' : 'unknown';\n    alertText = '[BF] CALL from ' + from + ' \u2014 ' + status + ', ' + dur + '. Callback needed?';\n    actionType = 'Inbound Call';\n    logDetails = 'Call from ' + from + ', status: ' + status + ', duration: ' + dur;\n  } else {\n    const from = (data.data && data.data.from) || data.From || 'Unknown';\n    const body = (data.data && data.data.body) || data.Body || '(no body)';\n    alertText = '[BF] TEXT from ' + from + ': ' + body.substring(0, 140);\n    actionType = 'Inbound SMS';\n    logDetails = 'SMS from ' + from + ': ' + body.substring(0, 200);\n  }\n  const f = (data.data && data.data.from) || data.From || '';\n  return { json: { alertText, actionType, logDetails, from: f, timestamp: new Date().toISOString() } };\n});"
+      },
+      "id": "code-build-alert",
+      "name": "Build Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sms",
+        "operation": "send",
+        "from": "+19495065900",
+        "to": "+17147884500",
+        "message": "={{ $json.alertText }}"
+      },
+      "credentials": {
+        "twilioApi": {
+          "id": "9K5VZzsZLFRE9Hrb",
+          "name": "Twilio"
+        }
+      },
+      "id": "twilio-sms-jen",
+      "name": "SMS Alert to Jen",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        750,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "record",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "appYXzdeB0MUlwqFN"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tbl6XXOV3EStsgE8P"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $json.timestamp }}",
+            "Agent": "Communication",
+            "Action Type": "={{ $json.actionType }}",
+            "Related Record": "={{ $json.from }}",
+            "Details": "={{ $json.logDetails }}",
+            "Status": "Success"
+          }
+        }
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "SVVGIOptRzbhKaLj",
+          "name": "Airtable \u2014 Master"
+        }
+      },
+      "id": "airtable-log",
+      "name": "Log to Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        750,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Twilio Event Stream": {
+      "main": [
+        [
+          {
+            "node": "Build Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Alert": {
+      "main": [
+        [
+          {
+            "node": "SMS Alert to Jen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "meta": {
+    "aiBuilderAssisted": true
+  },
+  "pinData": null
+}

@@ -1,0 +1,6 @@
+[mcp_servers.brandedflow-memory]
+command = "/usr/local/bin/node"
+args = ["_platform/mcp-server/memory-mcp-stdio.js"]
+
+[mcp_servers.brandedflow-memory.env]
+BF_MEMORY_API_URL = "https://bf-context-stream.onrender.com"

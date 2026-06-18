@@ -1,0 +1,31 @@
+{
+  "client_id": "enzo-mortgages",
+  "business_name": "Enzo Mortgages",
+  "niche": "mortgage",
+  "notification_phone": "+19495220606",
+  "contact": {
+    "name": "",
+    "email": "",
+    "phone": "+19495220606"
+  },
+  "airtable_base_id": "",
+  "qualification": {
+    "hot_criteria": [
+      "Pre-approved or ready to apply",
+      "Actively house hunting with defined budget",
+      "Timeline within 90 days",
+      "Decision maker confirmed"
+    ],
+    "cold_criteria": [
+      "Just researching rates",
+      "No defined timeline",
+      "Credit issues unresolved",
+      "Missing contact information"
+    ]
+  },
+  "purchased_tracks": [1, 2],
+  "track_order": [1, 2],
+  "twilio_phone": "",
+  "retell_agent_id": "",
+  "smtp_from": ""
+}

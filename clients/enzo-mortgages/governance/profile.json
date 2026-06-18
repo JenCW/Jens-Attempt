@@ -1,0 +1,135 @@
+{
+  "client_name": "enzo-mortgages",
+  "business_name": "Enzo Mortgages",
+  "package_type": "nurture",
+  "pricing": {
+    "setup_fee": 12500,
+    "managed_monthly": 1297
+  },
+  "client_specific_ids": {
+    "airtable_base_id": "app69H9X932jgsdoJ",
+    "airtable_table_name": "Leads"
+  },
+  "notification_contacts": {
+    "email": "jen@brandedandflow.com",
+    "phone": "+17147884500",
+    "from_email": "sam@enzomortgages.com",
+    "from_name": "Enzo Mortgages"
+  },
+  "production_contacts": {
+    "email": "sam@enzomortgages.com",
+    "phone": "+19495220606",
+    "note": "Switch to these when ready for production"
+  },
+  "automations": {
+    "active": [
+      "website_cleanup",
+      "lead_capture_forms",
+      "first_contact_ai",
+      "lead_qualification",
+      "lead_enrichment",
+      "lead_confirmation",
+      "backend_routing",
+      "client_portal",
+      "multi_channel_followup",
+      "ai_call_handling",
+      "forms_crm_followup",
+      "ongoing_optimization",
+      "brand_cleanup",
+      "content_creation",
+      "content_calendar",
+      "performance_analytics",
+      "marketing_automations",
+      "monthly_strategy"
+    ],
+    "custom": []
+  },
+  "lead_processing": {
+    "conversions": {
+      "type": "base",
+      "fields": [
+        {"field": "phone", "convert": "formatPhone", "output": "phone"},
+        {"field": "purchasePrice", "convert": "amountToEnzoPriceLoanRange", "output": "Price/Loan Range"},
+        {"field": "loanAmount", "convert": "amountToEnzoPriceLoanRange", "output": "Price/Loan Range"}
+      ]
+    },
+    "qualification": {
+      "enabled": false,
+      "note": "Handled by n8n workflow enzo-mortgage-lead-intake.json"
+    },
+    "field_mappings": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "state": "State",
+      "leadType": "Lead Type",
+      "loanType": "Loan Type",
+      "source": "Source",
+      "timeline": "Timeline",
+      "downPayment": "Down Payment",
+      "loanBalance": "Loan Balance",
+      "currentRate": "Current Rate",
+      "propertyAddress": "Address",
+      "propertyType": "Property Type",
+      "loanPurpose": "Loan Purpose",
+      "employmentStatus": "Employment Status",
+      "timeframe": "Timeframe",
+      "bestTimeToContact": "Best Time to Contact",
+      "utm_source": "UTM Source",
+      "utm_medium": "UTM Medium",
+      "utm_campaign": "UTM Campaign",
+      "utm_content": "UTM Content",
+      "utm_term": "UTM Term",
+      "timestamp": "Created Date",
+      "user_agent": "User Agent",
+      "ip": "IP Address"
+    },
+    "required_fields": [
+      "firstName",
+      "lastName",
+      "email",
+      "phone"
+    ],
+    "defaults": {
+      "Status": "New Lead",
+      "Source": "Apply Now",
+      "Lead Type": "Other",
+      "Needs CRM Processing": true
+    },
+    "keep_fields_for_client_write": ["Needs CRM Processing"],
+    "value_mappings": {
+      "Lead Type": {
+        "Cash-Out Refinance": "Cash Out Refi"
+      },
+      "Loan Type": {
+        "Cash-Out": "Refinance",
+        "DSCR": "Other",
+        "Bank Statement": "Other",
+        "Foreign National": "Other"
+      }
+    },
+    "valid_select_options": {
+      "Status": ["New Lead", "Processing", "Qualified", "Not Qualified", "Nurture", "Error", "Closed"],
+      "Source": ["Paid Ads", "Organic Search", "Landing Page", "Contact Form", "Apply Now", "Referral", "Social ", "Other", "Unknown", "Calculator Refinance", "Website"],
+      "Lead Type": ["Purchase", "Quick Lead", "Refinance", "Cash Out Refi", "Pre-Approval", "Other", "Rate Quote", "Contact", "Rate Update"],
+      "Timeline": ["0–30 days", "31-60 days", "61-90 days", "90+days", "Just researching", "exploring"],
+      "Urgency": ["Medium", "Hot", "Low", "Nurture"],
+      "Loan Type": ["Conventional", "FHA", "VA", "Jumbo", "USDA", "HELOC", "Other", "Refinance"],
+      "Price/Loan Range": ["300–500k"]
+    }
+  },
+  "intake": {
+    "last_intake_path": null
+  },
+  "variations": {
+    "design_style": "modern-professional-mortgage"
+  },
+  "tools": {},
+  "contact_email": "sam@enzomortgages.com",
+  "industry": "mortgage",
+  "status": "active",
+  "created_at": "2025-01-15T00:00:00.000Z",
+  "updated_at": "2026-01-30T00:00:00.000Z"
+}

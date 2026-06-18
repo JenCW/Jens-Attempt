@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "description": "Archetype catalog for the Creative Direction Engine. Each direction in a batch must anchor on a distinct archetype. Draft defaults — edit to taste.",
+  "notes": "Archetypes are pre-built emotional/aesthetic frames. They force divergence by making each direction commit to a different worldview — not a different color palette of the same worldview.",
+  "archetypes": [
+    {
+      "id": "monastic_minimalist",
+      "name": "The Monastic Minimalist",
+      "essence": "Restraint as luxury. Silence, shadow, material honesty.",
+      "emotional_register": ["still", "deliberate", "quiet", "grave"],
+      "adjacent_figures": ["Tadao Ando", "Kengo Kuma", "John Pawson"],
+      "material_language": ["bush-hammered concrete", "oiled oak", "washi paper", "patinated bronze"],
+      "anti_patterns": ["ornament", "color saturation", "warmth for its own sake", "cozy copy"]
+    },
+    {
+      "id": "old_world_auteur",
+      "name": "The Old-World Auteur",
+      "essence": "Craft as heritage. Patina, time, hand-work.",
+      "emotional_register": ["reverent", "worn-in", "substantive", "storied"],
+      "adjacent_figures": ["Renzo Piano", "Rick Joy", "Peter Zumthor"],
+      "material_language": ["rammed earth", "raw linen", "aged brass", "reclaimed timber"],
+      "anti_patterns": ["newness", "high-gloss", "digital-first aesthetics", "startup copy"]
+    },
+    {
+      "id": "coastal_brutalist",
+      "name": "The Coastal Brutalist",
+      "essence": "Raw honesty meets ocean air. Concrete, salt, weight.",
+      "emotional_register": ["elemental", "bold", "unafraid", "exposed"],
+      "adjacent_figures": ["Oppenheim", "Marmol Radziner", "Alberto Kalach"],
+      "material_language": ["board-formed concrete", "rusted steel", "raw pine", "sea glass"],
+      "anti_patterns": ["softness", "traditional ornament", "Mediterranean cliche", "resort language"]
+    },
+    {
+      "id": "california_softcore",
+      "name": "The California Softcore",
+      "essence": "Warm modernism. Plaster, linen, afternoon light.",
+      "emotional_register": ["relaxed", "generous", "sensory", "grounded"],
+      "adjacent_figures": ["Studio MM", "Disc Interiors", "Commune Design"],
+      "material_language": ["lime plaster", "white oak", "boucle", "unlacquered brass"],
+      "anti_patterns": ["cold minimalism", "high-contrast palettes", "tech-bro copy", "fast tempo"]
+    },
+    {
+      "id": "desert_romantic",
+      "name": "The Desert Romantic",
+      "essence": "Earth and patina. Heat, shadow, hand-thrown.",
+      "emotional_register": ["sun-bleached", "intimate", "slow", "mineral"],
+      "adjacent_figures": ["Rick Joy", "House of Honey", "Studio KO"],
+      "material_language": ["adobe", "saltillo", "terracotta", "oxidized copper"],
+      "anti_patterns": ["sterile white", "coastal palette", "ocean metaphors", "corporate tone"]
+    },
+    {
+      "id": "techno_futurist",
+      "name": "The Techno-Futurist",
+      "essence": "Precision engineering as aesthetic. Exposed structure, clean geometry.",
+      "emotional_register": ["exact", "advanced", "confident", "kinetic"],
+      "adjacent_figures": ["Rogers Stirk Harbour", "SHoP", "MAD Architects"],
+      "material_language": ["anodized aluminum", "glass curtainwall", "brushed steel", "polished concrete"],
+      "anti_patterns": ["patina", "handcrafted language", "heritage metaphors", "soft romanticism"]
+    },
+    {
+      "id": "heritage_modernist",
+      "name": "The Heritage Modernist",
+      "essence": "Mid-century reverence. Natural materials, purposeful proportion.",
+      "emotional_register": ["considered", "warm", "rigorous", "quiet-confident"],
+      "adjacent_figures": ["Kaa Design", "Shigeru Ban", "Marmol Radziner (residential)"],
+      "material_language": ["walnut", "travertine", "leather", "Cor-Ten steel"],
+      "anti_patterns": ["futurist aesthetics", "maximalist color", "coastal casual", "startup metaphors"]
+    },
+    {
+      "id": "art_collectors_vault",
+      "name": "The Art Collector's Vault",
+      "essence": "Museum-quiet. Curated emptiness as the subject.",
+      "emotional_register": ["precise", "rare", "controlled", "spacious"],
+      "adjacent_figures": ["Vincent Van Duysen", "Axel Vervoordt", "John Pawson (residential)"],
+      "material_language": ["pale limestone", "bleached oak", "linen", "bronze"],
+      "anti_patterns": ["texture-heavy", "narrative-heavy copy", "bold color", "busy layouts"]
+    },
+    {
+      "id": "rancher_gone_editorial",
+      "name": "The Rancher Gone Editorial",
+      "essence": "Bunkhouse soul, gallery finish. Rural frame, editorial treatment.",
+      "emotional_register": ["grounded", "unpretentious", "quietly confident", "made-by-hand"],
+      "adjacent_figures": ["Olson Kundig", "Tom Kundig", "Studio Schicketanz"],
+      "material_language": ["cedar", "Cor-Ten", "cast iron", "wool"],
+      "anti_patterns": ["urban-sleek", "resort language", "Mediterranean ornament", "high-saturation color"]
+    },
+    {
+      "id": "mediterranean_nomad",
+      "name": "The Mediterranean Nomad",
+      "essence": "Riad, arched stone, sun-warmed plaster. Travel-patina.",
+      "emotional_register": ["sun-warmed", "generous", "tactile", "romantic"],
+      "adjacent_figures": ["Studio KO", "Humbert & Poyet", "Romanek Design Studio"],
+      "material_language": ["tadelakt", "zellige", "olive wood", "aged brass"],
+      "anti_patterns": ["Scandinavian minimalism", "futurist cleanness", "beach cliche", "corporate tone"]
+    }
+  ]
+}

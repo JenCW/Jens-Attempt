@@ -1,0 +1,65 @@
+<!-- @dsCard group="Templates" viewport="1000x900" name="Letterhead" subtitle="US Letter — header, body, footer with teal edge" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1a1a1a;font-family:var(--font-sans);font-weight:300;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .stage{padding:48px 24px;display:flex;justify-content:center}
+  /* US Letter 8.5x11 at ~96px/in -> 816 x 1056, scaled */
+  .sheet{width:816px;min-height:1056px;background:#FBFAF7;color:#141414;position:relative;
+    box-shadow:24px 28px 60px rgba(0,0,0,.5);overflow:hidden;display:flex;flex-direction:column}
+  .edge{height:8px;background:var(--accent-gradient);flex:none}
+  .head{padding:var(--space-16) var(--space-16) var(--space-10);display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(16,34,42,.12)}
+  .head .wm{font-size:clamp(28px,3vw,34px)}
+  .head .wm .branded,.head .wm .flow{color:#141414}
+  .head .wm .plus{color:#147D81}
+  .head .meta{text-align:right;font-family:var(--font-sans);font-size:var(--text-small);font-weight:500;color:#6a5f57;line-height:1.8;letter-spacing:0}
+
+  /* ONE mono label spec — used identically for every micro-label */
+  .lbl{font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-pill);text-transform:uppercase;color:#8a7f76}
+
+  .body{padding:var(--space-16) var(--space-16) var(--space-12);flex:1}
+  .date{margin-bottom:var(--space-10)}
+  .body h1{font-family:var(--font-display);font-weight:400;font-size:var(--text-h3);letter-spacing:var(--tracking-tighter);margin:0 0 var(--space-8);color:#141414;line-height:1.12}
+  .body h1 em{font-style:normal;font-weight:700;color:#127d81}
+  .body p{font-family:var(--font-sans);font-size:var(--text-body);font-weight:300;line-height:1.8;color:#2c3a3f;max-width:62ch;margin:0 0 var(--space-5)}
+  .body .sig{margin-top:var(--space-14)}
+  .body .sig .name{font-family:var(--font-sans);font-weight:500;font-size:var(--text-body);margin-bottom:var(--space-1);color:#141414}
+
+  .foot{padding:var(--space-6) var(--space-16);border-top:1px solid rgba(16,34,42,.12);display:flex;justify-content:space-between;align-items:center}
+  .foot .org{font-family:var(--font-sans);font-size:var(--text-small);font-weight:500;color:#6a5f57}
+  .foot .tag{color:#127d81}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sheet">
+    <div class="edge"></div>
+    <div class="head">
+      <span class="wm wordmark"><span class="branded">branded</span><span class="plus">+</span><span class="flow">Flow</span></span>
+      <div class="meta">brandedandflow.com<br>hello@brandedandflow.com<br>(619) 555-0148</div>
+    </div>
+    <div class="body">
+      <div class="date lbl">June 6, 2026</div>
+      <h1>Your entire front office, <em>handled.</em></h1>
+      <p>Dear [Name],</p>
+      <p>Thank you for taking the time to talk through what's pulling you off the job site. As promised, here's the plan for standing up your front office — the AI phone receptionist, daily comms triage, sales follow-up, your digital presence, and the Hub that ties it all together.</p>
+      <p>No pilots, no stripped-down trial — the full system from day one, run for you. We'll handle the build and the day-to-day so every call is answered, every lead is worked, and you can finally see all of it in one place.</p>
+      <p>When you're ready, we'll book thirty minutes and map it out.</p>
+      <div class="sig">
+        <div class="name">Jennifer Cortez-Walters</div>
+        <div class="role lbl">Founder · branded+Flow</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="org">branded+Flow · Southern California</span>
+      <span class="tag lbl">Brand · Automate · Nurture</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

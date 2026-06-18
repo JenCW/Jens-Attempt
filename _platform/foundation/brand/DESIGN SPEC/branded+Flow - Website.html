@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>branded+flow — Brand. Automate. Nurture.</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="motion_and_space.css">
+<link rel="stylesheet" href="light_theme.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-primary);color:var(--fg1);font-family:var(--font-sans);font-size:var(--text-body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ════════ MOTION SYSTEM (restored) ════════ */
+/* Lenis smooth scroll — recommended base rules */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+html.lenis-active{scroll-behavior:auto}
+
+/* The FLOW RING — one turquoise ring that springs section to section,
+   locking onto the most-centered [data-follow-target]. The line that
+   guides the buyer down the page. */
+.flow-ring{position:fixed;left:0;top:0;z-index:90;border-radius:999px;pointer-events:none;
+  border:2.5px solid rgba(43,233,217,.55);
+  box-shadow:0 0 0 1px rgba(43,233,217,.08),0 0 28px rgba(43,233,217,.18);
+  opacity:0;will-change:transform,width,height;backface-visibility:hidden;transform:translateZ(0)}
+.flow-ring.lit{opacity:1}
+.flow-ring::after{content:'';position:absolute;inset:-7px;border-radius:999px;
+  border:1px dashed rgba(43,233,217,.30);animation:ringspin 14s linear infinite}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+[data-follow-target]{position:relative}
+
+/* Scroll-reveal — content visible by default; hidden+animated only when
+   JS marks <html class="anim">. Failsafe reveals all after 1.6s. */
+.reveal{opacity:1;transform:none}
+html.anim .reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .9s var(--ease-primary,cubic-bezier(.22,1,.36,1)),transform .9s var(--ease-primary,cubic-bezier(.22,1,.36,1))}
+html.anim .reveal.in{opacity:1;transform:none}
+html.anim .reveal[data-d="1"]{transition-delay:.08s}
+html.anim .reveal[data-d="2"]{transition-delay:.16s}
+html.anim .reveal[data-d="3"]{transition-delay:.24s}
+html.anim .reveal[data-d="4"]{transition-delay:.32s}
+
+/* ──── HEADER ──── */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:background .3s var(--ease-primary)}
+.header.scrolled{background:rgba(0,0,0,.92);border-bottom-color:var(--accent-border)}
+.header-inner{max-width:var(--content-wide);margin:0 auto;padding:18px clamp(24px,4vw,48px);display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--font-display);font-size:22px;line-height:.9;letter-spacing:-.115em;display:inline-flex;align-items:baseline;text-transform:none;white-space:nowrap;font-weight:300}
+.brand .brand-small{font-weight:300;font-size:.90em;letter-spacing:-.12em;color:inherit}
+.brand .plus{color:var(--accent-bright);font-weight:500;font-size:.82em;margin:0 -.105em;transform:translateY(-.035em)}
+.brand em,.brand .flow{font-style:normal;color:inherit;font-weight:700;font-size:1.08em;letter-spacing:-.105em}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{font-size:13px;font-weight:500;color:var(--fg2);transition:color .2s}
+.nav a:hover{color:var(--fg1)}
+.nav .cta{padding:.6rem 1.2rem;border:1px solid rgba(255,255,255,.88);border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:none;color:#fff;transition:all .2s}
+.nav .cta:hover{background:#fff;color:#0a0a0a}
+@media(max-width:720px){.nav a:not(.cta){display:none}}
+
+/* ──── HERO ──── */
+.hero{padding:clamp(140px,18vw,220px) var(--section-padding-x) clamp(80px,10vw,140px);min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(162,228,235,.06),transparent 55%);pointer-events:none}
+.hero-inner{max-width:var(--content-wide);margin:0 auto;width:100%;position:relative}
+.stage-kicker{font-family:var(--font-mono);font-size:clamp(15px,1.1vw,18px);font-weight:500;letter-spacing:.28em;text-transform:none;color:var(--accent);margin-bottom:48px;display:inline-flex;align-items:center;gap:18px}
+.stage-kicker::before{content:'';width:48px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--font-display);font-size:clamp(64px,10vw,160px);font-weight:700;line-height:.94;letter-spacing:-.04em;margin-bottom:40px}
+.hero h1 .line{display:block}
+.hero h1 .word{display:inline-block;font-style:normal}
+.hero h1 .dot{color:var(--accent-bright);font-weight:500}
+.hero h1 .line:nth-child(2) .word{font-style:normal;color:var(--accent-bright);font-weight:700}
+.hero-support{font-family:var(--font-sans);font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:var(--fg2);max-width:62ch;margin-bottom:48px}
+.hero-rule{display:block;width:120px;height:1px;background:var(--accent);margin-bottom:48px}
+.hero-ctas{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.btn-primary{padding:16px 32px;background:var(--accent-gradient);color:#141414;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:none;border-radius:999px;transition:all .3s var(--ease-primary)}
+.btn-primary:hover{background:var(--accent-gradient-hover);transform:translateY(-2px);box-shadow:0 12px 40px rgba(162,228,235,.2)}
+.btn-ghost{padding:16px 32px;background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--fg1);font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:none;border-radius:999px;transition:all .2s}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+
+/* ──── MARQUEE (opposite-scrolling, two rows) ──── */
+.marquee{padding:28px 0;background:var(--bg-elevated);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.marquee-row{white-space:nowrap;overflow:hidden;display:flex}
+.marquee-track{display:inline-flex;gap:56px;font-family:var(--font-display);font-size:clamp(26px,3.6vw,50px);font-weight:700;letter-spacing:-.02em;padding-right:56px;will-change:transform}
+.marquee-row .marquee-track{animation:scroll 42s linear infinite}
+.marquee-row.rev .marquee-track{animation:scroll-rev 52s linear infinite}
+.marquee-row.dim .marquee-track{color:var(--fg3);font-weight:400}
+.marquee-track em{color:var(--accent-bright);font-style:normal;font-weight:700}
+.marquee-track .dot{color:var(--accent-bright);margin:0 8px;font-weight:400}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes scroll-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none!important}}
+
+/* ──── SHARED SECTION ──── */
+.section{padding:clamp(120px,14vw,200px) var(--section-padding-x);border-top:1px solid var(--border);position:relative}
+.section.elevated{background:var(--bg-elevated)}
+.section-inner{max-width:var(--content-max);margin:0 auto}
+.eyebrow{font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:.32em;text-transform:none;color:var(--accent);margin-bottom:var(--space-8);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--accent)}
+h2.display{font-family:var(--font-display);font-size:clamp(48px,6.5vw,96px);font-weight:700;line-height:1.02;letter-spacing:-.025em;color:var(--fg1)}
+h2.display em{font-style:normal;color:var(--accent-bright);font-weight:700}
+.body-lg{font-family:var(--font-sans);font-size:clamp(18px,1.4vw,22px);line-height:1.6;color:var(--fg2);max-width:62ch}
+
+/* ──── NAME MOMENT ──── */
+.name-section{padding:clamp(140px,18vw,240px) var(--section-padding-x);background:var(--bg-elevated);border-top:1px solid var(--border);text-align:center;position:relative;overflow:hidden}
+.name-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at center,var(--accent-subtle),transparent 65%)}
+.name-inner{max-width:1100px;margin:0 auto;position:relative}
+.name-display{font-family:var(--font-display);font-size:clamp(80px,14vw,220px);font-weight:700;line-height:.92;letter-spacing:-.055em;color:var(--fg1);margin:48px 0}
+.name-display .plus{color:var(--accent-bright);font-weight:500}
+.name-display .flow{font-style:normal;font-weight:700;color:var(--accent-bright)}
+.name-statement{font-family:var(--font-sans);font-size:clamp(22px,2.2vw,30px);font-weight:300;line-height:1.5;color:var(--fg2);max-width:740px;margin:0 auto}
+
+/* ──── BELIEF ──── */
+.belief-inner{text-align:center;max-width:1100px;margin:0 auto}
+.belief-headline{font-family:var(--font-display);font-size:clamp(56px,8vw,140px);font-weight:700;line-height:.98;letter-spacing:-.04em;margin:0 auto 56px;max-width:14ch}
+.belief-headline em{font-style:normal;color:var(--accent-bright);font-weight:700}
+.belief-body{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.belief-body p{color:var(--fg2)}
+.belief-pull{font-family:var(--font-display)!important;font-size:clamp(24px,2.6vw,36px)!important;font-style:normal!important;font-weight:700!important;color:var(--fg1)!important;line-height:1.35!important;padding-top:40px!important;border-top:1px solid var(--accent-border)}
+
+/* ──── WHAT YOU GET ──── */
+.get-header{margin-bottom:80px}
+.get-list{list-style:none}
+.get-item{display:grid;grid-template-columns:80px 1fr;gap:clamp(24px,4vw,56px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--border);align-items:baseline;transition:background .3s var(--ease-primary)}
+.get-item:last-child{border-bottom:1px solid var(--border)}
+.get-item:hover{background:var(--bg-soft);padding-left:16px}
+.get-num{font-family:var(--font-mono);font-size:14px;letter-spacing:.32em;color:var(--accent);padding-top:8px}
+.get-title{font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.get-desc{font-family:var(--font-sans);font-size:clamp(17px,1.3vw,20px);color:var(--fg2);max-width:56ch}
+@media(max-width:640px){.get-item{grid-template-columns:1fr;gap:12px}}
+
+/* ──── HORIZONTAL PILLAR RAIL (non-sticky — pans left on scroll) ──── */
+.hpin{position:relative;overflow:hidden;background:var(--bg-elevated);border-top:1px solid var(--border);padding:clamp(84px,10vw,140px) 0}
+.hpin-sticky{position:relative;display:flex;flex-direction:column;justify-content:center}
+.hpin-head{width:100%;max-width:var(--content-wide);margin:0 auto;padding:0 var(--section-padding-x);margin-bottom:clamp(24px,2.6vw,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.hpin-head h2.display{max-width:18ch;font-size:clamp(34px,4.2vw,58px)}
+.hpin-count{font-family:var(--font-mono);font-size:13px;letter-spacing:.28em;color:var(--accent);white-space:nowrap}
+.hrail{display:flex;gap:24px;padding:0 var(--section-padding-x);will-change:transform}
+.hcard{flex:0 0 clamp(300px,40vw,520px);border:1px solid var(--border);background:var(--bg-primary);padding:clamp(32px,3.2vw,52px);display:flex;flex-direction:column;min-height:clamp(300px,44vh,460px);position:relative;transition:background .4s var(--ease-primary)}
+.hcard::before{content:'';position:absolute;top:0;left:clamp(34px,3.4vw,56px);width:32px;height:2px;background:var(--accent)}
+.hcard:hover{background:var(--bg-soft)}
+.hcard .hnum{font-family:var(--font-mono);font-size:12px;letter-spacing:.32em;color:var(--accent);margin:14px 0 auto}
+.hcard h3{font-family:var(--font-display);font-size:clamp(26px,2.6vw,40px);font-weight:700;line-height:1.06;letter-spacing:-.02em;margin:clamp(28px,4vw,56px) 0 14px}
+.hcard p{font-family:var(--font-sans);font-size:clamp(16px,1.2vw,19px);line-height:1.6;color:var(--fg2)}
+.hpin-prog{width:100%;max-width:var(--content-wide);margin:clamp(28px,3vw,44px) auto 0;padding:0 var(--section-padding-x)}
+.hpin-prog .bar{height:1px;background:var(--border);position:relative}
+.hpin-prog .bar i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--accent-bright);transition:width .1s linear}
+@media(prefers-reduced-motion:reduce),(max-width:720px){
+  .hrail{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:16px;transform:none!important}
+  .hcard{scroll-snap-align:start}
+  .hpin-prog{display:none}
+}
+
+/* ──── FIELD Flow DIAGRAM ──── */
+.ff-flow{max-width:1100px;margin:0 auto;padding:80px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ff-node{border:1px solid var(--border);padding:28px 24px;position:relative;background:var(--bg-primary)}
+.ff-node::before{content:'';position:absolute;top:0;left:24px;width:32px;height:2px;background:var(--accent)}
+.ff-node .step{font-family:var(--font-mono);font-size:10px;letter-spacing:.32em;text-transform:none;color:var(--accent);margin-bottom:12px;margin-top:8px}
+.ff-node h4{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.ff-node p{font-size:14px;color:var(--fg2);line-height:1.55}
+@media(max-width:720px){.ff-flow{grid-template-columns:1fr}}
+
+.ss-detail{max-width:1100px;margin:80px auto 0;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,96px);padding-top:80px;border-top:1px solid var(--border)}
+.ss-label{font-family:var(--font-mono);font-size:13px;letter-spacing:.32em;text-transform:none;color:var(--accent);margin-bottom:24px}
+.ss-tier{padding:24px 0;border-top:1px solid var(--border)}
+.ss-tier:first-of-type{border-top:none;padding-top:0}
+.ss-tier h4{font-family:var(--font-display);font-size:28px;font-weight:700;margin-bottom:8px}
+.ss-tier p{font-size:16px;color:var(--fg2);line-height:1.6}
+@media(max-width:960px){.ss-detail{grid-template-columns:1fr}}
+
+/* ──── FLYWHEEL (the mission, made visible) ──── */
+.flywheel{background:var(--bg-deep);padding:clamp(140px,16vw,220px) var(--section-padding-x) clamp(140px,16vw,220px);border-top:1px solid var(--border);position:relative;overflow:hidden}
+.flywheel::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at center,rgba(43,233,217,.06),transparent 60%);pointer-events:none}
+.flywheel-inner{max-width:var(--content-wide);margin:0 auto;position:relative;display:grid;grid-template-columns:1fr;gap:clamp(72px,9vw,120px);text-align:center}
+.fw-header{max-width:900px;margin:0 auto}
+.fw-headline{font-family:var(--font-display);font-size:clamp(56px,8.5vw,140px);font-weight:700;line-height:.96;letter-spacing:-.035em;margin:20px 0 36px}
+.fw-headline em{font-style:normal;color:var(--accent-bright);font-weight:700}
+.fw-mission{font-family:var(--font-sans);font-size:clamp(22px,2.2vw,32px);font-weight:300;line-height:1.4;color:var(--fg1);max-width:30ch;margin:0 auto}
+.fw-mission .accent{color:var(--accent-bright);font-weight:700}
+
+.fw-stage{position:relative;width:min(880px,100%);aspect-ratio:1;margin:0 auto}
+.fw-stage svg{width:100%;height:100%;position:absolute;inset:0}
+
+/* Module labels, positioned absolutely around the ring */
+.fw-module{position:absolute;width:clamp(180px,22%,220px);text-align:center;transform:translate(-50%,-50%)}
+.fw-module-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.32em;color:var(--accent);margin-bottom:10px;display:block}
+.fw-module-name{font-family:var(--font-display);font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px;color:var(--fg1)}
+.fw-module-role{font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--fg3);max-width:24ch;margin:0 auto}
+.fw-module[data-pos="top"]{top:6%;left:50%}
+.fw-module[data-pos="right"]{top:50%;left:94%}
+.fw-module[data-pos="bottom"]{top:94%;left:50%}
+.fw-module[data-pos="left"]{top:50%;left:6%}
+
+/* Center node — the mission anchor */
+.fw-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:min(260px,40%)}
+.fw-center-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.32em;color:var(--fg3);text-transform:none;margin-bottom:12px}
+.fw-center-label{font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.2;color:var(--accent-bright);letter-spacing:-.02em}
+.fw-center-label .plus{color:var(--accent-bright);font-weight:500}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.fw-spin{animation:spin 140s linear infinite;transform-origin:center}
+.fw-spin-rev{animation:spin 220s linear infinite reverse;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.fw-spin,.fw-spin-rev{animation:none}}
+
+/* Compound stats under the wheel */
+.fw-proof{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:clamp(48px,6vw,80px)}
+.fw-proof > div{background:var(--bg-deep);padding:32px 24px;text-align:left}
+.fw-proof .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.32em;text-transform:none;color:var(--accent);margin-bottom:14px;display:block}
+.fw-proof .v{font-family:var(--font-sans);font-size:clamp(18px,1.5vw,22px);font-weight:400;line-height:1.35;letter-spacing:-.005em;color:var(--fg1)}
+@media(max-width:900px){.fw-proof{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fw-proof{grid-template-columns:1fr}}
+@media(max-width:720px){
+  .fw-module{width:140px}
+  .fw-module[data-pos="top"]{top:2%}
+  .fw-module[data-pos="bottom"]{top:98%}
+  .fw-module[data-pos="left"]{left:2%}
+  .fw-module[data-pos="right"]{left:98%}
+}
+
+/* ──── FOUNDER ──── */
+.founder-inner{max-width:var(--content-wide);margin:0 auto;display:grid;grid-template-columns:.85fr 1fr;gap:clamp(48px,6vw,96px);align-items:start}
+.founder-visual{display:flex;flex-direction:column;gap:24px}
+.founder-img{aspect-ratio:4/5;overflow:hidden;background:var(--bg-soft);border:1px solid var(--border);position:relative}
+.founder-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(20,20,20,.3) 100%)}
+.founder-img .placeholder{width:100%;height:100%;background:linear-gradient(145deg,#2a2a28 0%,#1a1a19 100%);display:flex;align-items:center;justify-content:center;color:var(--fg4);font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:none}
+.founder-name{font-family:var(--font-display);font-size:clamp(30px,3.2vw,44px);font-weight:700;font-style:normal;line-height:1.05;letter-spacing:-.02em}
+.founder-label{font-family:var(--font-mono);font-size:13px;letter-spacing:.32em;text-transform:none;color:var(--fg3)}
+.founder-headline{font-family:var(--font-display);font-size:clamp(44px,5.5vw,80px);font-weight:700;line-height:1.08;letter-spacing:-.025em;margin-bottom:48px;max-width:14ch}
+.founder-headline em{font-style:normal;color:var(--accent-bright);font-weight:700}
+.founder-para{font-size:clamp(18px,1.4vw,22px);line-height:1.65;color:var(--fg2);margin-bottom:24px;max-width:56ch}
+.founder-pull{font-family:var(--font-display);font-size:clamp(26px,2.6vw,36px);font-style:normal;font-weight:700;line-height:1.35;color:var(--fg1);padding:40px 0;margin:32px 0;border-top:1px solid var(--accent-border);border-bottom:1px solid var(--accent-border);max-width:42ch}
+@media(max-width:960px){.founder-inner{grid-template-columns:1fr}.founder-img{aspect-ratio:3/2}}
+
+/* ──── PRICING ──── */
+.pricing-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);margin-bottom:clamp(72px,9vw,120px)}
+.pricing-note{font-family:var(--font-mono);font-size:clamp(14px,1vw,16px);letter-spacing:.05em;color:var(--fg3);line-height:1.7;margin-top:24px}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.p-card{background:var(--bg-primary);padding:clamp(40px,5vw,72px);display:flex;flex-direction:column;position:relative;transition:all .3s var(--ease-primary)}
+.p-card:hover{background:var(--bg-soft);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.p-card::before{content:'';position:absolute;top:0;left:clamp(40px,5vw,72px);width:32px;height:2px;background:var(--accent)}
+.p-card.featured{background:var(--bg-soft)}
+.p-tier{font-family:var(--font-display);font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.02em;margin-bottom:24px;line-height:1}
+.p-amount{font-family:var(--font-display);font-size:clamp(60px,7.5vw,108px);font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.p-period{font-family:var(--font-mono);font-size:clamp(13px,1vw,14px);letter-spacing:.2em;text-transform:none;color:var(--fg3)}
+.p-rule{height:1px;background:var(--border);margin:clamp(32px,4vw,56px) 0}
+.p-features{list-style:none;margin-bottom:clamp(32px,4vw,48px);flex:1}
+.p-features li{font-size:clamp(16px,1.2vw,18px);color:var(--fg2);padding:16px 0;border-bottom:1px solid var(--border)}
+.p-cta{font-family:var(--font-mono);font-size:13px;letter-spacing:.24em;text-transform:none;color:var(--fg1);padding:18px 32px;background:transparent;border:1px solid var(--fg1);align-self:flex-start;transition:all .2s}
+.p-cta:hover{background:var(--accent);border-color:var(--accent);color:#141414}
+@media(max-width:1024px){.pricing-intro,.pricing-grid{grid-template-columns:1fr}}
+
+/* ──── FINAL CTA ──── */
+.final{text-align:center;padding:clamp(140px,16vw,220px) var(--section-padding-x)}
+.final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--accent-subtle),transparent 58%);pointer-events:none}
+.final-inner{max-width:900px;margin:0 auto;position:relative}
+.final-headline{font-family:var(--font-display);font-size:clamp(52px,7vw,108px);font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:32px}
+.final-headline em{font-style:normal;color:var(--accent-bright);font-weight:700}
+.final-sub{font-size:clamp(18px,1.4vw,22px);color:var(--fg2);margin:0 auto 56px;max-width:54ch}
+.final-ctas{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+/* ──── FOOTER ──── */
+.footer{background:#0A0A0A;padding:80px var(--section-padding-x) 48px;border-top:1px solid var(--border)}
+.footer-inner{max-width:var(--content-wide);margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+.footer .brand{font-size:28px;margin-bottom:16px;display:block}
+.footer-tagline{color:var(--fg3);font-size:14px;line-height:1.6;max-width:36ch}
+.footer h5{font-family:var(--font-mono);font-size:11px;letter-spacing:.32em;text-transform:none;color:var(--accent);margin-bottom:20px}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links a{color:var(--fg2);font-size:14px;transition:color .2s}
+.footer-links a:hover{color:var(--fg1)}
+.footer-legal{display:flex;justify-content:space-between;padding-top:32px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:none;color:var(--fg4)}
+@media(max-width:720px){.footer-inner{grid-template-columns:1fr 1fr}}
+
+
+/* ═══════════════════════════════════════════════════════
+   FINAL WORDMARK CORRECTION — Poppins, branded+Flow
+   Logo text is branded+Flow: lowercase b, capital F.
+   Spacing is tightened by one-third of the prior adjustment:
+   current - ((current - previous_round) / 3).
+   Plus stays off the d; Flow drops one weight step; F is optically raised to match l height.
+   ═══════════════════════════════════════════════════════ */
+.bf-wordmark,
+.wordmark,
+.logo,
+.brand {
+  font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+  display:inline-flex;
+  align-items:baseline;
+  gap:0;
+  white-space:nowrap;
+  line-height:1;
+  letter-spacing:-.043em!important;
+  text-transform:none!important;
+  font-kerning:normal;
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.bf-branded,
+.wordmark .branded,
+.logo .branded,
+.brand .brand-small {
+  font-weight:300!important;
+  font-size:.965em!important;
+  letter-spacing:-.047em!important;
+  margin-right:-.018em!important;
+  color:inherit;
+}
+.bf-plus,
+.wordmark .plus,
+.logo .plus,
+.brand .plus {
+  color:var(--accent-bright,#2BE9D9)!important;
+  font-weight:500!important;
+  font-size:.90em!important;
+  letter-spacing:-.04em!important;
+  margin-left:0!important;
+  margin-right:-.024em!important;
+  transform:translateY(-.01em)!important;
+  position:relative;
+  z-index:1;
+}
+.bf-flow,
+.wordmark .flow,
+.logo .flow,
+.brand em,
+.brand .flow {
+  font-style:normal!important;
+  font-weight:600!important;
+  font-size:1.075em!important;
+  letter-spacing:-.053em!important;
+  color:inherit;
+}
+.bf-flow::first-letter,
+.wordmark .flow::first-letter,
+.logo .flow::first-letter,
+.brand em::first-letter,
+.brand .flow::first-letter {
+  font-size:1em;
+  line-height:inherit;
+}
+
+/* Header/button correction — ghost/outline treatment matches component button surface. */
+.nav-cta,
+.nav .cta,
+.btn-ghost,
+.btn.outline,
+.btn.ghost {
+  background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.045))!important;
+  border-color:rgba(255,255,255,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.nav-cta:hover,
+.nav .cta:hover,
+.btn-ghost:hover,
+.btn.outline:hover,
+.btn.ghost:hover {
+  background:linear-gradient(180deg,rgba(43,233,217,.20),rgba(255,255,255,.07))!important;
+  border-color:var(--accent-bright,#2BE9D9)!important;
+}
+
+/* ════════ LIGHT BANDS — alternating light sections (light_theme .bf-light) ════════ */
+/* .bf-light remaps tokens + paints a paper background; these tune inner cards. */
+.bf-light .ff-node{background:var(--bg-elevated)}
+.bf-light .p-card{background:var(--bg-elevated)}
+.bf-light .p-card.featured{background:var(--bg-soft)}
+.bf-light .p-card:hover{box-shadow:var(--shadow-card)}
+.bf-light .p-cta{color:var(--ink)!important;border-color:rgba(23,22,18,.34)!important}
+.bf-light .p-cta:hover{background:var(--turquoise-deep)!important;border-color:var(--turquoise-deep)!important;color:#fff!important}
+/* founder portrait frame on light — soften the cinematic dark scrim for the empty drop-zone */
+.bf-light .founder-img{background:var(--bg-soft)}
+.bf-light .founder-img::after{background:linear-gradient(180deg,transparent 62%,rgba(23,22,18,.12) 100%)}
+/* eyebrow + emphasis already deepened to legible teal by light_theme */
+/* generous edge between a light band and its dark neighbours */
+.bf-light{border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<script src="image-slot.js"></script>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="brand"><span class="brand-small">branded</span><span class="plus">+</span><em>Flow</em></a>
+    <nav class="nav">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#founder">Story</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#cta" class="cta">Book a Zoom</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="stage-kicker">Small + Mid-Sized Businesses · Trades First</p>
+    <h1>
+      <span class="line"><span class="word">Brand</span><span class="dot">.</span></span>
+      <span class="line"><span class="word">Automate</span><span class="dot">.</span></span>
+      <span class="line"><span class="word">Nurture</span><span class="dot">.</span></span>
+    </h1>
+    <span class="hero-rule"></span>
+    <p class="hero-support">A done-for-you AI front office for small and mid-sized businesses, built first for the trades. Every call answered, every follow-up handled, <em>every next step visible in one Hub.</em></p>
+    <div class="hero-ctas">
+      <a href="#cta" class="btn-primary">Book a Zoom</a>
+      <a href="#services" class="btn-ghost">See what we handle</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE — opposite scrolling -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-row">
+    <div class="marquee-track">
+      <span>Calls<span class="dot">·</span>Communications<span class="dot">·</span>Sales<span class="dot">·</span>Presence<span class="dot">·</span>The Hub<span class="dot">·</span>Visibility<span class="dot">·</span>Referrals<span class="dot">·</span></span>
+      <span>Calls<span class="dot">·</span>Communications<span class="dot">·</span>Sales<span class="dot">·</span>Presence<span class="dot">·</span>The Hub<span class="dot">·</span>Visibility<span class="dot">·</span>Referrals<span class="dot">·</span></span>
+    </div>
+  </div>
+  <div class="marquee-row rev dim">
+    <div class="marquee-track">
+      <span>Brand<span class="dot">·</span>Automate<span class="dot">·</span>Nurture<span class="dot">·</span>Every call answered<span class="dot">·</span>Every lead worked<span class="dot">·</span>Presence kept up<span class="dot">·</span></span>
+      <span>Brand<span class="dot">·</span>Automate<span class="dot">·</span>Nurture<span class="dot">·</span>Every call answered<span class="dot">·</span>Every lead worked<span class="dot">·</span>Presence kept up<span class="dot">·</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- NAME MOMENT -->
+<section class="name-section">
+  <div class="name-inner reveal">
+    <p class="eyebrow">The company</p>
+    <h2 class="name-display brand"><span class="brand-small">branded</span><span class="plus">+</span><em class="flow" data-follow-target>Flow</em></h2>
+    <p class="name-statement">A done-for-you AI front office and operating layer for owners who are still carrying the calls, follow-up, admin, and visibility themselves.</p>
+  </div>
+</section>
+
+<!-- BELIEF -->
+<section class="section bf-light">
+  <div class="belief-inner section-inner reveal">
+    <p class="eyebrow">We believe</p>
+    <h2 class="belief-headline">The front office<br><em data-follow-target>shouldn't fall on you.</em></h2>
+    <div class="belief-body">
+      <p>You answer calls between jobs. You follow up late, or never. The inbox is full, the spreadsheet is stale, the CRM is half-used, and no one can see how much work is leaking out the bottom.</p>
+      <p>A bare AI phone bot is a commodity. The difference is a working front office: calls, comms, follow-up, sales, presence, approvals, and visibility, built around how your business actually runs.</p>
+      <p class="belief-pull">We start with the trades because the pain is obvious there. But the mission is bigger: give small businesses the operating power larger companies take for granted.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET — horizontal pinned rail -->
+<section class="hpin" id="services" data-screen-label="What we handle">
+  <div class="hpin-sticky">
+    <div class="hpin-head reveal">
+      <div>
+        <p class="eyebrow">What we handle</p>
+        <h2 class="display">Five pillars. <em data-follow-target>One front office.</em></h2>
+      </div>
+      <span class="hpin-count">SCROLL&nbsp;→&nbsp;05</span>
+    </div>
+    <div class="hrail" id="hrail">
+      <article class="hcard"><span class="hnum">01 / Answer</span><h3>Every call answered.</h3><p>An AI phone receptionist answers around the clock, qualifies new inquiries, books appointments, takes detailed messages, and posts it all to the Hub.</p></article>
+      <article class="hcard"><span class="hnum">02 / Triage</span><h3>Comms triaged daily.</h3><p>Email, voicemail, forms, and owned-lead texts turned into one prioritized list each day, with reminders and next steps alongside.</p></article>
+      <article class="hcard"><span class="hnum">03 / Follow-up</span><h3>Follow-up handled, not hoped for.</h3><p>Fast responses and multi-touch follow-up keep open opportunities from disappearing just because the owner is busy.</p></article>
+      <article class="hcard"><span class="hnum">04 / Visibility</span><h3>Presence kept up.</h3><p>Website, Google Business, reviews, social posts, and visibility tasks kept moving without turning the owner into a marketer.</p></article>
+      <article class="hcard"><span class="hnum">05 / One view</span><h3>Everything in one view.</h3><p>The Hub gives you one responsive dashboard for calls, leads, tasks, approvals, posts, and next steps.</p></article>
+    </div>
+    <div class="hpin-prog"><div class="bar"><i id="hbar"></i></div></div>
+  </div>
+</section>
+
+<!-- AI PHONE RECEPTIONIST -->
+<section class="section bf-light" id="receptionist">
+  <div class="section-inner">
+    <p class="eyebrow">AI Phone Receptionist</p>
+    <h2 class="display">Every call, <em data-follow-target>answered.</em></h2>
+    <p class="body-lg" style="margin-top:24px">Around the clock, your phone is covered. New inquiries get a real conversation, existing customers get routed cleanly, and every call lands in the Hub with context and next steps.</p>
+    <div class="ff-flow">
+      <div class="ff-node"><div class="step">01</div><h4>Call comes in</h4><p>Day or night, the receptionist picks up in your business's voice — never a missed call, never a cold voicemail.</p></div>
+      <div class="ff-node"><div class="step">02</div><h4>Qualify &amp; book</h4><p>New prospects get qualified and booked on your calendar. Existing customers, subs, and vendors get a detailed message taken.</p></div>
+      <div class="ff-node"><div class="step">03</div><h4>Posted to the Hub</h4><p>Every call is logged, transcribed, and prioritized in one view. You see who called, why, and what's next.</p></div>
+    </div>
+    <div class="ss-detail">
+      <div><p class="ss-label">What it won't do</p><p class="body-lg" style="font-size:17px">It answers, captures, routes, and organizes. It does not quote money, make sensitive decisions, delete records, or act without the right approval. Real conversations, handed to you clean.</p></div>
+      <div>
+        <div class="ss-tier"><h4>Always on</h4><p>24/7 coverage so a job-site day never costs you a lead. Calls qualified, booked, and posted to the Hub automatically.</p></div>
+        <div class="ss-tier"><h4>In your voice</h4><p>Built around how your business actually runs and talks — it sounds like you, not a generic phone bot.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLYWHEEL — the mission made visible -->
+<section class="flywheel" id="flywheel">
+  <div class="flywheel-inner">
+    <div class="fw-header">
+      <p class="eyebrow" style="justify-content:center;display:inline-flex">The whole point</p>
+      <h2 class="fw-headline">The work you are already doing <em data-follow-target>becomes the system<br>that moves you forward.</em></h2>
+      <p class="fw-mission">Four pillars, always on. One front office. <span class="accent">Brand. Automate. Nurture.</span> Every call, follow-up, task, and next step in one Hub.</p>
+    </div>
+
+    <div class="fw-stage">
+      <!-- Rings + motion arrows live in SVG -->
+      <svg viewBox="0 0 800 800" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fwArc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#094856"/>
+            <stop offset="35%" stop-color="#147D81"/>
+            <stop offset="65%" stop-color="#2BE9D9"/>
+            <stop offset="100%" stop-color="#094856"/>
+          </linearGradient>
+          <marker id="fwArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#2BE9D9"/>
+          </marker>
+        </defs>
+
+        <!-- Faint concentric anchors -->
+        <circle cx="400" cy="400" r="360" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <circle cx="400" cy="400" r="260" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <circle cx="400" cy="400" r="160" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+        <!-- Outer dashed ring, slow spin -->
+        <g class="fw-spin">
+          <circle cx="400" cy="400" r="340" stroke="rgba(43,233,217,.35)" stroke-width="1" stroke-dasharray="2 8"/>
+        </g>
+
+        <!-- Inner dashed ring, counter-spin, thicker gradient arc -->
+        <g class="fw-spin-rev">
+          <circle cx="400" cy="400" r="260" stroke="url(#fwArc)" stroke-width="1.5" stroke-dasharray="140 40" opacity=".85"/>
+        </g>
+
+        <!-- 4 directional arcs connecting the modules (clockwise) -->
+        <g stroke="#2BE9D9" stroke-width="1.25" fill="none" opacity=".7">
+          <!-- top → right -->
+          <path d="M 540 85 A 340 340 0 0 1 715 260" marker-end="url(#fwArrow)"/>
+          <!-- right → bottom -->
+          <path d="M 715 540 A 340 340 0 0 1 540 715" marker-end="url(#fwArrow)"/>
+          <!-- bottom → left -->
+          <path d="M 260 715 A 340 340 0 0 1 85 540" marker-end="url(#fwArrow)"/>
+          <!-- left → top (closes the loop — the compounding return) -->
+          <path d="M 85 260 A 340 340 0 0 1 260 85" marker-end="url(#fwArrow)"/>
+        </g>
+
+        <!-- Cardinal tick marks -->
+        <line x1="400" y1="40" x2="400" y2="72" stroke="rgba(43,233,217,.9)" stroke-width="1.5"/>
+        <line x1="760" y1="400" x2="728" y2="400" stroke="rgba(43,233,217,.9)" stroke-width="1.5"/>
+        <line x1="400" y1="760" x2="400" y2="728" stroke="rgba(43,233,217,.9)" stroke-width="1.5"/>
+        <line x1="40" y1="400" x2="72" y2="400" stroke="rgba(43,233,217,.9)" stroke-width="1.5"/>
+
+        <!-- Surveyor's crosshair at dead center -->
+        <line x1="390" y1="400" x2="410" y2="400" stroke="rgba(255,255,255,.4)"/>
+        <line x1="400" y1="390" x2="400" y2="410" stroke="rgba(255,255,255,.4)"/>
+      </svg>
+
+      <!-- Module labels at cardinal points -->
+      <div class="fw-module" data-pos="top">
+        <span class="fw-module-num">01 / Answer</span>
+        <div class="fw-module-name">AI Phone Receptionist</div>
+        <p class="fw-module-role">Answers every call, qualifies new prospects, books appointments, posts it all to the Hub.</p>
+      </div>
+      <div class="fw-module" data-pos="right">
+        <span class="fw-module-num">02 / Triage</span>
+        <div class="fw-module-name">Daily Comms Triage</div>
+        <p class="fw-module-role">Email, voicemail, and owned-lead texts in one prioritized daily list — with calendar and reminders.</p>
+      </div>
+      <div class="fw-module" data-pos="bottom">
+        <span class="fw-module-num">03 / Follow-up</span>
+        <div class="fw-module-name">Follow-up</div>
+        <p class="fw-module-role">Fast response and multi-touch follow-up so open opportunities don't disappear when the owner is busy.</p>
+      </div>
+      <div class="fw-module" data-pos="left">
+        <span class="fw-module-num">04 / Visibility</span>
+        <div class="fw-module-name">Visibility</div>
+        <p class="fw-module-role">Website, Google Business, reviews, and social posts kept moving — without turning the owner into a marketer.</p>
+      </div>
+
+      <!-- Center anchor — the fifth pillar, where it all lands -->
+      <div class="fw-center">
+        <div class="fw-center-tag">Pillar 05 · one view</div>
+        <div class="fw-center-label">The Hub</div>
+      </div>
+    </div>
+
+    <!-- The compound story, written out -->
+    <div class="fw-proof">
+      <div><span class="k">Pillar 01</span><span class="v">Every call answered — no lead lost to voicemail.</span></div>
+      <div><span class="k">Pillar 02</span><span class="v">Comms triaged into one daily list.</span></div>
+      <div><span class="k">Pillar 03</span><span class="v">Follow-up handled until it lands.</span></div>
+      <div><span class="k">Pillar 04</span><span class="v">Visibility kept up, week after week.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="section bf-light" id="founder">
+  <div class="founder-inner reveal">
+    <div class="founder-visual">
+      <div class="founder-img"><image-slot id="founder-portrait" style="width:100%;height:100%" shape="rect" fit="cover" placeholder="Drop Jen's portrait · 4:5"></image-slot></div>
+      <div class="founder-name">Jennifer<br>Cortez-Walters</div>
+      <p class="founder-label">Founder · branded+Flow</p>
+    </div>
+    <div>
+      <p class="eyebrow">The founder</p>
+      <h2 class="founder-headline">I built this because I know what it feels like to <em data-follow-target>carry the whole business.</em></h2>
+      <p class="founder-para">I have lived both sides: the enterprise side, where companies have systems, teams, and support, and the small-business side, where every month can feel like gripping the edge of the chair just to make it happen.</p>
+      <blockquote class="founder-pull">Small businesses should not have to operate on the edge just because they do not have the departments big companies take for granted.</blockquote>
+      <p class="founder-para">branded+Flow is how I fix that. We build practical AI systems around how your business actually runs, so the work gets captured, organized, followed up, and made visible — without asking you to become a tech person.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section bf-light" id="pricing">
+  <div class="section-inner">
+    <div class="pricing-intro reveal">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2 class="display">Straightforward. <em data-follow-target>No surprises.</em></h2>
+      </div>
+      <div>
+        <p class="body-lg">A managed retainer for your AI-powered front office. No SaaS seats, no setup you run yourself, no vendor relationships to juggle, and no new system you have to figure out alone.</p>
+        <p class="pricing-note">One-time setup to stand it all up.<br>Then a flat monthly retainer. Final scope priced on a call.</p>
+      </div>
+    </div>
+    <div class="pricing-grid">
+      <div class="p-card">
+        <div class="p-tier">Standard</div>
+        <div class="p-amount">$1,500<span style="font-family:var(--font-mono);font-size:.26em;font-weight:500;letter-spacing:.04em;color:var(--fg3)"> /mo</span></div>
+        <div class="p-period">+ $2,000 one-time setup · priced on a call</div>
+        <div class="p-rule"></div>
+        <ul class="p-features">
+          <li>AI phone receptionist — every call answered</li>
+          <li>Daily comms triage — one prioritized list</li>
+          <li>Follow-up — fast response &amp; multi-touch nurture</li>
+          <li>Visibility — Google, reviews, website/social presence</li>
+          <li>The Hub — one dashboard for all of it</li>
+        </ul>
+        <a href="#cta" class="p-cta">Book a Zoom Call</a>
+      </div>
+      <div class="p-card featured">
+        <div class="p-tier">Founding client</div>
+        <div class="p-amount">$1,200<span style="font-family:var(--font-mono);font-size:.26em;font-weight:500;letter-spacing:.04em;color:var(--fg3)"> /mo</span></div>
+        <div class="p-period">locked for life · first 2–3 clients · + $2,000 setup</div>
+        <div class="p-rule"></div>
+        <ul class="p-features">
+          <li>Everything in Standard</li>
+          <li>Full product from day one — not a pilot</li>
+          <li>Rate locked for life</li>
+          <li>Case-study rights + a testimonial</li>
+          <li>Founding rate retires after 3 clients</li>
+        </ul>
+        <a href="#cta" class="p-cta">Book a Zoom Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section final" id="cta">
+  <div class="final-inner reveal">
+    <p class="eyebrow" style="justify-content:center;display:inline-flex">Next step</p>
+    <h2 class="final-headline">Thirty minutes <em data-follow-target>on Zoom.</em></h2>
+    <p class="final-sub">We'll walk through what this looks like for your business, where the work is falling through the cracks, and what should be handled first. No pitch deck. No AI talk. No pressure.</p>
+    <div class="final-ctas">
+      <a href="#" class="btn-primary">Book a Zoom</a>
+      <a href="#pricing" class="btn-ghost">See Pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="brand"><span class="brand-small">branded</span><span class="plus">+</span><em>Flow</em></a>
+      <p class="footer-tagline">A done-for-you AI front office for small and mid-sized businesses, built first for remodelers, contractors, and the trades. Brand. Automate. Nurture.</p>
+    </div>
+    <div>
+      <h5>System</h5>
+      <div class="footer-links">
+        <a href="#">Phone Receptionist</a><a href="#">Comms Triage</a><a href="#">Follow-up</a><a href="#">Visibility</a><a href="#">The Hub</a>
+      </div>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <div class="footer-links">
+        <a href="#">Our Story</a><a href="#">Our Work</a><a href="#">Pricing</a><a href="#">Book a Zoom</a>
+      </div>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <div class="footer-links">
+        <a href="#">brandedandflow.com</a><a href="#">hello@brandedandflow.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© 2026 branded+Flow</span>
+    <span>Built in SoCal</span>
+  </div>
+</footer>
+<style>
+/* USER UPDATE — site was almost entirely bold. Headings drop to editorial 400;
+   only emphasized words stay bold (the spec's light-type + bold-emphasis contrast). */
+.hero h1,.marquee-track,h2.display,.name-display,.belief-headline,.belief-pull,
+.get-title,.ff-node h4,.ss-tier h4,.fw-headline,.fw-center-label{font-weight:400!important}
+.hero h1 .line:nth-child(2) .word,.hero h1 em,h2.display em,.belief-headline em,
+.fw-headline em,.marquee-track em,.fw-mission .accent,.name-display .flow,
+.brand em,.brand .flow{font-weight:700!important}
+</style>
+<style>
+/* COOL BUTTONS — website CTAs now use the approved button surfaces:
+   liquid teal gradient primary + teal outline, pill, 45° down-right cast, hover lift + sweep. */
+.btn-primary,.btn-ghost,.nav .cta{
+  font-family:var(--font-sans)!important;font-weight:500!important;letter-spacing:-.01em!important;
+  padding:16px 32px!important;border-radius:999px!important;text-transform:none!important;
+  display:inline-flex;align-items:center;gap:.6em;
+  transition:transform .28s var(--ease-brand),box-shadow .28s var(--ease-brand),background-position .58s var(--ease-brand),border-color .2s ease,color .2s ease!important;
+}
+.btn-primary,.btn-ghost{font-size:16px!important}
+.nav .cta{font-size:13px!important;padding:11px 22px!important}
+.btn-primary svg,.btn-ghost svg,.nav .cta svg{transition:transform .28s var(--ease-brand)}
+.btn-primary:hover svg,.btn-ghost:hover svg,.nav .cta:hover svg{transform:translateX(4px)}
+/* primary — liquid gradient */
+.btn-primary{
+  color:#E8FFFC!important;border:0!important;
+  background:linear-gradient(112deg,#052229 0%,#094856 14%,#21B9B2 31%,#2BE9D9 52%,#80F2E8 62%,#1CA19E 78%,#052229 100%)!important;
+  background-size:240% 100%!important;background-position:0% 50%!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 1px 0 0 rgba(128,242,232,.28),inset -1px 0 0 rgba(9,72,86,.44),inset 0 -1px 0 rgba(5,34,41,.72),12px 13px 0 rgba(20,125,129,.58),20px 21px 28px rgba(0,0,0,.38)!important;
+}
+.btn-primary:hover{transform:translate(-4px,-4px)!important;background-position:100% 50%!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 1px 0 0 rgba(128,242,232,.28),inset -1px 0 0 rgba(9,72,86,.44),inset 0 -1px 0 rgba(5,34,41,.72),16px 17px 0 rgba(20,125,129,.58),24px 25px 28px rgba(0,0,0,.38)!important;}
+/* outline — header CTA + secondary */
+.btn-ghost,.nav .cta{
+  color:#2BE9D9!important;background:linear-gradient(180deg,rgba(43,233,217,.20),rgba(43,233,217,.07))!important;border:1.25px solid rgba(43,233,217,.68)!important;
+  box-shadow:inset 0 1px 0 rgba(128,242,232,.32),inset 0 -1px 0 rgba(5,34,41,.30),12px 13px 0 rgba(43,233,217,.22),20px 21px 28px rgba(0,0,0,.30)!important;
+}
+.btn-ghost:hover,.nav .cta:hover{transform:translate(-3px,-3px)!important;color:#E8FFFC!important;border-color:rgba(128,242,232,.82)!important;
+  background:linear-gradient(112deg,#052229 0%,#094856 28%,#21B9B2 60%,#1CA19E 100%)!important;background-size:190% 100%!important;background-position:100% 50%!important;}
+@media(prefers-reduced-motion:reduce){.btn-primary,.btn-ghost,.nav .cta{transition:none!important}.btn-primary:hover,.btn-ghost:hover,.nav .cta:hover{transform:none!important}}
+</style>
+
+<!-- Lenis smooth scroll -->
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<div class="flow-ring" id="flowRing" aria-hidden="true"></div>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch  = matchMedia('(pointer: coarse)').matches;
+  var docEl  = document.documentElement;
+
+  /* ── Header scrolled state ── */
+  var h = document.getElementById('header');
+  function onScrollHeader(){ h.classList.toggle('scrolled', window.scrollY > 20); }
+
+  /* ── 1. LENIS smooth scroll ── */
+  var lenis = null;
+  if (!reduce && !touch && window.Lenis){
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1
+    });
+    docEl.classList.add('lenis-active');
+    var rafId;
+    function raf(time){ lenis.raf(time); rafId = requestAnimationFrame(raf); }
+    rafId = requestAnimationFrame(raf);
+    lenis.on('scroll', function(){ onScrollHeader(); tickRail(); tickRing(); });
+  }
+  window.addEventListener('scroll', function(){ onScrollHeader(); tickRail(); tickRing(); }, { passive:true });
+
+  /* ── 2. FLOW RING — springs onto the most-centered [data-follow-target] ── */
+  var ring = document.getElementById('flowRing');
+  var targets = [].slice.call(document.querySelectorAll('[data-follow-target]'));
+  var cur = { x: innerWidth/2, y: innerHeight/2, w: 40, h: 40 };
+  var goal = null, lit = false, ringRaf = 0;
+
+  function pickTarget(){
+    var vc = innerHeight/2, best=null, bd=Infinity;
+    for (var i=0;i<targets.length;i++){
+      var r = targets[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      var c = r.top + r.height/2, d = Math.abs(c - vc);
+      if (d < bd){ bd = d; best = r; }
+    }
+    if (!best){ goal = null; return; }
+    var size = Math.max(best.width, best.height) * 1.18 + 18;
+    goal = { x: best.left + best.width/2, y: best.top + best.height/2, w: size, h: best.height + 22 };
+  }
+  function animRing(){
+    if (goal){
+      if (!lit){ ring.classList.add('lit'); lit = true; }
+      var k = 0.14;
+      cur.x += (goal.x - cur.x) * k;
+      cur.y += (goal.y - cur.y) * k;
+      cur.w += (goal.w - cur.w) * k;
+      cur.h += (goal.h - cur.h) * k;
+      ring.style.width = cur.w + 'px';
+      ring.style.height = cur.h + 'px';
+      ring.style.transform = 'translate(' + (cur.x - cur.w/2) + 'px,' + (cur.y - cur.h/2) + 'px)';
+    } else if (lit){ ring.classList.remove('lit'); lit = false; }
+    ringRaf = requestAnimationFrame(animRing);
+  }
+  function tickRing(){ pickTarget(); }
+  if (!reduce){
+    pickTarget(); cur.x = goal ? goal.x : cur.x; cur.y = goal ? goal.y : cur.y;
+    animRing();
+  }
+
+  /* ── 3. HORIZONTAL pillar rail — pans left as the section passes through ── */
+  var pin = document.getElementById('services');
+  var rail = document.getElementById('hrail');
+  var bar = document.getElementById('hbar');
+  function tickRail(){
+    if (reduce || innerWidth <= 720 || !pin || !rail) return;
+    var rect = pin.getBoundingClientRect();
+    /* progress 0→1 as the section travels from entering (bottom) to leaving (top) */
+    var prog = (innerHeight - rect.top) / (innerHeight + rect.height);
+    prog = Math.min(1, Math.max(0, prog));
+    var dist = rail.scrollWidth - innerWidth + (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
+    rail.style.transform = 'translateX(' + (-prog * Math.max(0, dist)) + 'px)';
+    if (bar) bar.style.width = (prog * 100) + '%';
+  }
+
+  /* ── 4. SCROLL REVEAL — visible by default, animate when 'anim' is set ── */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  function revealAll(){ reveals.forEach(function(el){ el.classList.add('in'); }); }
+  if (!reduce && 'IntersectionObserver' in window){
+    docEl.classList.add('anim');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+    setTimeout(revealAll, 1600);
+  } else { revealAll(); }
+
+  /* ── Anchor links via Lenis ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href'); if (id === '#' || id.length < 2) return;
+      var el = document.querySelector(id); if (!el) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(el, { offset: -80 });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  onScrollHeader(); tickRail(); tickRing();
+  window.addEventListener('resize', function(){ tickRail(); tickRing(); });
+})();
+</script>
+</body>
+</html>

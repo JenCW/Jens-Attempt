@@ -1,0 +1,12 @@
+{
+  "outboundPaused": false,
+  "pauseReason": "",
+  "lastSummaryAt": "2026-05-18T22:01:47.547Z",
+  "lastSummaryOk": true,
+  "hardStops": {
+    "moneyMovementBlocked": true,
+    "productionDeployBlocked": true,
+    "unsanctionedOutboundBlocked": true
+  },
+  "updatedAt": "2026-05-18T22:01:47.549Z"
+}

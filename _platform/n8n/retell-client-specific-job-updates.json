@@ -1,0 +1,141 @@
+{
+  "name": "🏗️ Retell: Client-Specific Job Updates (Lookup + Log)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/client-context",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-client-context",
+      "name": "Webhook - Client Context Lookup",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 180],
+      "webhookId": "retell-client-context"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.body || $json;\n\nconst clients = [\n  {\n    client_id: 'client_harbor_custom_homes',\n    business_name: 'Harbor Custom Homes',\n    contact_name: 'Sarah Miller',\n    contact_phone: '+17145550101',\n    contact_email: 'sarah@harborcustomhomes.com',\n    active_jobs: [\n      {\n        job_id: 'JOB-1001',\n        project_name: 'Newport Coast Residence',\n        status: 'Framing Complete',\n        last_update_at: '2026-02-25T18:15:00Z',\n        next_milestone: 'MEP rough-in scheduled for March 3, 2026',\n        summary: 'Inspection passed. Framing is complete and ready for MEP crews.'\n      },\n      {\n        job_id: 'JOB-1002',\n        project_name: 'Laguna Canyon Remodel',\n        status: 'Permit In Review',\n        last_update_at: '2026-02-24T21:45:00Z',\n        next_milestone: 'City review meeting on March 1, 2026',\n        summary: 'Permit package submitted and currently under city review.'\n      }\n    ]\n  },\n  {\n    client_id: 'client_pacific_ridge_builders',\n    business_name: 'Pacific Ridge Builders',\n    contact_name: 'David Chen',\n    contact_phone: '+17145550202',\n    contact_email: 'david@pacificridgebuilders.com',\n    active_jobs: [\n      {\n        job_id: 'JOB-2001',\n        project_name: 'Irvine Hills Custom Build',\n        status: 'Foundation Pour Scheduled',\n        last_update_at: '2026-02-26T02:10:00Z',\n        next_milestone: 'Foundation pour on February 28, 2026',\n        summary: 'Rebar inspection complete. Foundation pour confirmed for Saturday.'\n      }\n    ]\n  }\n];\n\nconst normalizePhone = (v) => String(v || '').replace(/\\D/g, '');\nconst phone = normalizePhone(payload.caller_phone || payload.phone || '');\nconst email = String(payload.caller_email || payload.email || '').trim().toLowerCase();\nconst clientId = String(payload.client_id || '').trim();\n\nconst match = clients.find((c) => {\n  if (clientId && c.client_id === clientId) return true;\n  if (email && String(c.contact_email || '').toLowerCase() === email) return true;\n  if (phone && normalizePhone(c.contact_phone) === phone) return true;\n  return false;\n});\n\nif (!match) {\n  return [{ json: { ok: true, found: false, error: 'No client match found.' } }];\n}\n\nconst latest = (match.active_jobs || [])\n  .slice()\n  .sort((a, b) => new Date(b.last_update_at || 0) - new Date(a.last_update_at || 0))[0] || null;\n\nreturn [{\n  json: {\n    ok: true,\n    found: true,\n    client: {\n      client_id: match.client_id,\n      business_name: match.business_name,\n      contact_name: match.contact_name,\n      contact_phone: match.contact_phone,\n      contact_email: match.contact_email,\n      active_job_count: (match.active_jobs || []).length\n    },\n    latest_job: latest,\n    active_jobs: match.active_jobs || [],\n    suggested_reply: latest\n      ? `${match.business_name} update: ${latest.project_name} is currently ${latest.status}. Next milestone: ${latest.next_milestone}.`\n      : `${match.business_name} has no active jobs listed right now.`\n  }\n}];"
+      },
+      "id": "mcp-client-lookup",
+      "name": "Run MCP - Client Job Lookup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 180]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond-client-context",
+      "name": "Respond - Client Context",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 180]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retell/client-call-log",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-call-log",
+      "name": "Webhook - Client Call Log",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 420],
+      "webhookId": "retell-client-call-log"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.body || $json;\n\nreturn [{\n  json: {\n    ok: true,\n    saved: true,\n    result: {\n      client_id: payload.client_id || null,\n      caller_phone: payload.caller_phone || payload.phone || null,\n      caller_email: payload.caller_email || payload.email || null,\n      call_outcome: payload.call_outcome || 'unknown',\n      call_summary: payload.call_summary || '',\n      next_action: payload.next_action || '',\n      logged_at: new Date().toISOString()\n    }\n  }\n}];"
+      },
+      "id": "mcp-call-log",
+      "name": "Run MCP - Log Call Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond-call-log",
+      "name": "Respond - Call Log",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 420]
+    }
+  ],
+  "connections": {
+    "Webhook - Client Context Lookup": {
+      "main": [
+        [
+          {
+            "node": "Run MCP - Client Job Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run MCP - Client Job Lookup": {
+      "main": [
+        [
+          {
+            "node": "Respond - Client Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - Client Call Log": {
+      "main": [
+        [
+          {
+            "node": "Run MCP - Log Call Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run MCP - Log Call Outcome": {
+      "main": [
+        [
+          {
+            "node": "Respond - Call Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [
+    {
+      "name": "retell"
+    },
+    {
+      "name": "client-specific"
+    },
+    {
+      "name": "job-updates"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "brandedflow"
+  }
+}

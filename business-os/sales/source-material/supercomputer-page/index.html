@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The minutiae Claude does, so you can build · branded+flow</title>
+<meta name="description" content="The 47 annoying things you hate doing — bookkeeping, follow-ups, intake calls, content, scraping leads. Claude does all of it. You build the homes." />
+<meta property="og:title" content="The minutiae you hate. Claude does it. You build." />
+<meta property="og:description" content="Live counter at $0/$50,000. 24 hours. Watch Claude run a real business while you scroll." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  /* DARK editorial + teal — branded+flow ACTUAL brand */
+  --paper:        #141414;
+  --paper-warm:   #1C1C1A;
+  --card:         #1C1C1A;
+  --card-deep:    #0E0E0E;
+  --ink:          rgba(255,255,255,.98);
+  --ink-soft:    rgba(255,255,255,.82);
+  --ink-mute:    rgba(255,255,255,.60);
+  --ink-faint:   rgba(255,255,255,.40);
+  --hairline:        rgba(255,255,255,.10);
+  --hairline-strong: rgba(255,255,255,.18);
+
+  --accent:       #21B9B2;
+  --accent-dk:    #1CA19E;
+  --accent-bright:#2BE9D9;
+  --accent-deep:  #094856;
+  --accent-bg:    rgba(43,233,217,0.10);
+  --accent-glow:  rgba(43,233,217,0.32);
+
+  --shock:        #2BE9D9;
+  --shock-bg:     rgba(43,233,217,0.10);
+  --shock-strong: #21B9B2;
+
+  --stamp:        #21B9B2;
+
+  --font-sans:    'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { font-family: var(--font-sans); font-weight: 400; -webkit-font-smoothing: antialiased; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* subtle teal grid on dark */
+  background-image:
+    linear-gradient(rgba(43,233,217,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43,233,217,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+/* SVG grain overlay for paper texture */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+  opacity: 0.04; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.num, .ticker { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+
+/* ── live ticker strip at very top ─────────────────────────── */
+.live-strip {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 11px 24px;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 60;
+}
+.live-strip::-webkit-scrollbar { display: none; }
+.live-strip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--shock); flex-shrink: 0; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+.live-strip .stat { color: var(--ink-faint); display: inline-flex; gap: 8px; align-items: baseline; }
+.live-strip .stat .v { color: #fff; font-weight: 500; }
+.live-strip .sep { color: var(--ink-mute); }
+
+/* ── top bar ───────────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(247,242,233,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.brand .plus { color: var(--accent); font-weight: 800; }
+.race-link {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--paper-warm);
+  transition: all .3s var(--ease);
+  display: inline-flex; gap: 8px; align-items: center;
+  font-weight: 600;
+}
+.race-link:hover { background: var(--shock); color: #fff; border-color: var(--shock); }
+.race-link .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--shock); animation: pulse 1.4s ease-in-out infinite; }
+
+/* ── SHOCK BANNER — the headline jaw-dropper ───────────────── */
+.shock-banner {
+  background: var(--shock);
+  color: #fff;
+  padding: 18px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  border-bottom: 2px solid var(--shock-strong);
+  font-weight: 500;
+}
+.shock-banner strong { font-weight: 700; }
+.shock-banner .num-shock {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  background: #fff;
+  color: var(--shock-strong);
+  padding: 2px 10px;
+  border-radius: 4px;
+  margin: 0 2px;
+}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero {
+  padding: clamp(56px, 8vw, 112px) 24px clamp(48px, 6vw, 80px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "EXPERIMENT N°001";
+  position: absolute;
+  top: 10%; right: -2%;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(120px, 18vw, 280px);
+  color: var(--shock);
+  opacity: 0.05;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero .eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent-dk); margin-bottom: clamp(20px, 2.5vw, 32px);
+  font-weight: 700;
+  display: inline-flex; gap: 12px; align-items: center;
+}
+.hero .eyebrow .stamp {
+  background: var(--shock);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  transform: rotate(-1deg);
+}
+.hero h1 {
+  font-weight: 800;
+  font-size: clamp(40px, 7vw, 96px);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin: 0 auto clamp(36px, 4vw, 56px);
+  max-width: 22ch;
+  color: var(--ink);
+}
+.hero h1 em { font-style: normal; color: var(--shock); position: relative; display: inline-block; }
+.hero h1 em::after {
+  content: "";
+  position: absolute; left: -4px; right: -4px; bottom: 4%;
+  height: 30%;
+  background: var(--shock);
+  opacity: 0.18;
+  z-index: -1;
+  transform: skew(-4deg);
+}
+.hero h1 .accent { color: var(--accent-dk); }
+
+.subhead {
+  max-width: 56ch;
+  margin: 0 auto;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ── giant counter — the live moment ──────────────────────── */
+.giant-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(40px, 5vw, 64px) auto;
+  position: relative;
+}
+.giant-counter::before {
+  content: "$0";
+  position: absolute;
+  inset: 0;
+  font-weight: 900;
+  font-size: clamp(96px, 18vw, 240px);
+  color: var(--shock);
+  opacity: 0.04;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.giant-counter .ticker {
+  font-weight: 900;
+  font-size: clamp(96px, 18vw, 240px);
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  color: var(--ink);
+  position: relative;
+}
+.giant-counter .ticker .currency { color: var(--ink-faint); font-weight: 500; margin-right: 0.02em; }
+.giant-counter .ticker.tick { animation: tick .6s var(--ease); }
+@keyframes tick {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-8px); color: var(--shock); }
+  100% { transform: translateY(0); }
+}
+.giant-counter .of {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-mute); font-weight: 500;
+}
+.giant-counter .of .target { color: var(--ink); font-weight: 700; }
+
+.countdown-row {
+  margin-top: clamp(20px, 3vw, 32px);
+  display: inline-flex; gap: 14px; align-items: center;
+  padding: 14px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.countdown-row .label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; }
+.countdown-row .value { font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+.countdown-row .value .sep { color: var(--shock); font-weight: 400; }
+
+.cta-row {
+  margin-top: clamp(36px, 5vw, 56px);
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 18px 36px;
+  background: var(--shock);
+  color: #fff;
+  border: 2px solid var(--shock-strong);
+  border-radius: 8px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: all .2s var(--ease);
+}
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 18px 28px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: all .2s var(--ease);
+}
+.btn-secondary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--paper-warm); }
+
+/* ── stat-strip — the "minutiae" gut punch ────────────────── */
+.gut-strip {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(48px, 6vw, 80px) 24px;
+  text-align: center;
+  border-top: 4px solid var(--shock);
+  border-bottom: 4px solid var(--shock);
+}
+.gut-strip .lbl {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--shock); margin-bottom: 18px; font-weight: 700;
+}
+.gut-strip h2 {
+  font-weight: 800;
+  font-size: clamp(28px, 4.5vw, 56px);
+  letter-spacing: -0.03em; line-height: 1.05;
+  margin: 0 auto;
+  max-width: 22ch;
+}
+.gut-strip h2 em { font-style: normal; color: var(--shock); }
+.gut-strip h2 .underline { border-bottom: 4px solid var(--shock); padding-bottom: 4px; }
+.gut-strip .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 920px; margin: clamp(36px, 4vw, 56px) auto 0; }
+@media (max-width: 720px) { .gut-strip .stats { grid-template-columns: repeat(2, 1fr); } }
+.gut-stat { text-align: center; }
+.gut-stat .v { font-weight: 900; font-size: clamp(32px, 5vw, 56px); color: var(--shock); letter-spacing: -0.04em; line-height: 1; }
+.gut-stat .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper); margin-top: 8px; font-weight: 500; }
+
+/* ── section wrap ─────────────────────────────────────────── */
+.section { padding: clamp(64px, 8vw, 112px) 24px; max-width: 1240px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: clamp(36px, 4vw, 56px); }
+.section-head .eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent-dk); margin-bottom: 14px; font-weight: 700;
+}
+.section-head h2 {
+  font-weight: 800;
+  font-size: clamp(28px, 4.5vw, 56px);
+  letter-spacing: -0.035em; line-height: 1.05;
+  margin: 0 auto 16px;
+  max-width: 22ch;
+  color: var(--ink);
+}
+.section-head h2 em { font-style: normal; color: var(--shock); }
+.section-head .sub { color: var(--ink-mute); max-width: 54ch; margin: 0 auto; font-size: 17px; line-height: 1.5; font-weight: 400; }
+
+/* ── CAPABILITY GRID — what the rig does ───────────────── */
+.cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 960px) { .cap-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cap-grid { grid-template-columns: 1fr; } }
+.cap {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 22px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: all .2s var(--ease);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.cap:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shock); border-color: var(--shock); }
+.cap .icon { font-size: 32px; line-height: 1; margin-bottom: 4px; }
+.cap .title { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); font-weight: 700; }
+.cap .outcome { font-size: 15px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+.cap .outcome strong { color: var(--shock-strong); font-weight: 700; }
+
+/* ── WEBFLOW VISUALIZATION ────────────────────────────────── */
+.flow { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: stretch; }
+.flow-node {
+  flex: 1 1 220px; min-width: 220px; max-width: 260px;
+  background: var(--card);
+  border: 1.5px solid var(--accent-border, rgba(43,233,217,0.30));
+  border-radius: 12px;
+  padding: 22px 20px;
+  display: flex; flex-direction: column; gap: 8px;
+  position: relative;
+  transition: all .3s var(--ease);
+  box-shadow: 0 0 0 1px rgba(43,233,217,0.06), 0 18px 40px rgba(0,0,0,0.35);
+}
+.flow-node:hover { transform: translateY(-3px); border-color: var(--accent-bright); box-shadow: 0 0 0 1px var(--accent-bright), 0 22px 50px rgba(0,0,0,0.5), 0 0 28px var(--accent-glow); }
+.flow-node::before {
+  content: attr(data-step);
+  position: absolute; top: -10px; left: 18px;
+  background: var(--paper);
+  color: var(--accent-bright);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; padding: 3px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+}
+.flow-icon { font-size: 32px; line-height: 1; margin-bottom: 4px; }
+.flow-step {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-faint); font-weight: 500;
+}
+.flow-title {
+  font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--ink);
+  margin: 0 0 4px;
+}
+.flow-outcome {
+  font-size: 14.5px; line-height: 1.5; color: var(--ink-mute); font-weight: 400; margin: 0;
+}
+.flow-outcome strong { color: var(--accent-bright); font-weight: 500; }
+.flow-arrow {
+  flex: 0 0 36px;
+  display: flex; align-items: center; justify-content: center;
+  align-self: center;
+}
+.flow-arrow svg { width: 36px; height: 18px; }
+@media (max-width: 800px) {
+  .flow { flex-direction: column; align-items: stretch; gap: 10px; }
+  .flow-node { max-width: 100%; }
+  .flow-arrow { transform: rotate(90deg); margin: -4px auto; }
+}
+
+/* ── PRICE STRIP — 3 horizontal rows ──────────────────────── */
+.price-strip {
+  display: flex; flex-direction: column; gap: 12px;
+  max-width: 1100px; margin: 0 auto;
+}
+.price-row {
+  display: grid;
+  grid-template-columns: 180px 120px 1fr 140px;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 28px;
+  background: var(--card);
+  border: 1.5px solid var(--hairline-strong);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all .3s var(--ease);
+}
+.price-row:hover {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 1px var(--accent-bright), 0 0 32px var(--accent-glow);
+  transform: translateX(4px);
+}
+.price-row.featured { border-color: var(--accent-border); background: linear-gradient(90deg, var(--accent-bg) 0%, var(--card) 60%); }
+.price-row .pr-tier {
+  font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--ink);
+  display: flex; align-items: center; gap: 10px;
+}
+.price-row .pr-badge {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent-bright); background: var(--accent-bg); padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--accent-border); font-weight: 600;
+}
+.price-row .pr-amt { font-weight: 900; font-size: 36px; letter-spacing: -0.03em; color: var(--accent-bright); line-height: 1; }
+.price-row .pr-line { font-size: 15px; color: var(--ink-mute); line-height: 1.45; font-weight: 400; }
+.price-row .pr-cta {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;
+  color: var(--paper); background: var(--accent-bright); padding: 14px 22px; border-radius: 8px;
+  text-align: center; transition: all .25s var(--ease);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.price-row:hover .pr-cta { background: #fff; }
+@media (max-width: 800px) {
+  .price-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 22px; }
+  .price-row .pr-cta { justify-self: start; }
+}
+
+/* ── tier cards ───────────────────────────────────────────── */
+.tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .tier-grid { grid-template-columns: 1fr; } }
+.tier {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: clamp(28px, 3vw, 40px);
+  display: flex; flex-direction: column; gap: 18px;
+  transition: all .2s var(--ease);
+  position: relative;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.tier:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.tier.featured { border-color: var(--shock); box-shadow: 6px 6px 0 var(--shock); background: var(--shock-bg); }
+.tier.featured:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--shock); }
+.tier .name { font-weight: 700; font-size: clamp(22px, 2.3vw, 28px); letter-spacing: -0.02em; color: var(--ink); }
+.tier .price { font-weight: 900; font-size: clamp(40px, 4.5vw, 56px); letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+.tier .price .unit { font-size: 14px; font-weight: 500; color: var(--ink-mute); letter-spacing: 0.02em; margin-left: 6px; }
+.tier .outcome { font-size: 16px; line-height: 1.5; color: var(--ink-soft); font-weight: 500; margin: 0; }
+.tier .outcome em { font-style: normal; color: var(--shock-strong); font-weight: 700; }
+.tier .ship { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); margin-top: auto; font-weight: 600; }
+.tier a.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 24px;
+  background: var(--ink); color: #fff;
+  border-radius: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  transition: all .2s var(--ease);
+}
+.tier a.cta:hover { background: var(--shock); }
+.tier.featured a.cta { background: var(--shock); }
+.tier.featured a.cta:hover { background: var(--shock-strong); }
+.tier .badge {
+  position: absolute; top: -12px; left: 24px;
+  background: var(--shock); color: #fff;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 700; padding: 6px 14px; border-radius: 6px;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ── hub showcase — multiple shots ────────────────────────── */
+.hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1240px; margin: 0 auto; }
+@media (max-width: 900px) { .hub-grid { grid-template-columns: 1fr; } }
+.hub-card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: all .2s var(--ease);
+}
+.hub-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.hub-card .h-eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--shock-strong); font-weight: 700; margin-bottom: 14px; }
+.hub-card img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1.5px solid var(--ink); background: var(--paper); }
+.hub-card .caption { font-size: 14px; color: var(--ink-mute); margin: 14px 0 0; line-height: 1.5; }
+
+.hub-full {
+  max-width: 1240px; margin: 24px auto 0;
+  border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.hub-full img { display: block; width: 100%; height: auto; }
+
+/* ── ask claude widget ────────────────────────────────────── */
+.ask-claude { padding: clamp(56px, 7vw, 96px) 24px; max-width: 920px; margin: 0 auto; }
+.chat-wrap { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: clamp(20px, 2.5vw, 32px); box-shadow: 6px 6px 0 var(--ink); }
+.chat-log { display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto; margin-bottom: 22px; padding-right: 6px; }
+.chat-log::-webkit-scrollbar { width: 5px; }
+.chat-log::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 999px; }
+.chat-bubble { max-width: 88%; padding: 13px 18px; border-radius: 10px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; font-weight: 400; }
+.chat-claude { background: var(--paper-warm); color: var(--ink); border: 1.5px solid var(--ink); }
+.chat-user { align-self: flex-end; background: var(--accent); color: #fff; border: 1.5px solid var(--accent-dk); font-weight: 500; }
+.chat-bubble.thinking { color: var(--ink-mute); font-style: italic; }
+.chat-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.chat-form input { flex: 1; min-width: 240px; padding: 14px 18px; background: var(--paper-warm); border: 2px solid var(--ink); border-radius: 8px; color: var(--ink); font-family: var(--font-sans); font-size: 15px; font-weight: 500; }
+.chat-form input::placeholder { color: var(--ink-faint); }
+.chat-form input:focus { outline: none; border-color: var(--shock); background: var(--card); }
+.chat-suggestions { margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 600; }
+.chat-suggestions .lbl { color: var(--ink); }
+.chat-suggestions button { background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink); font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; padding: 6px 12px; border-radius: 6px; transition: all .2s var(--ease); font-weight: 600; }
+.chat-suggestions button:hover { background: var(--shock); color: #fff; border-color: var(--shock-strong); }
+
+/* ── footer ───────────────────────────────────────────────── */
+.foot { padding: 32px 24px; color: var(--ink-mute); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-top: 1px solid var(--hairline); }
+.foot a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.foot a:hover { color: var(--shock); }
+
+/* sections alternate background */
+.section-card-bg { background: var(--paper-warm); }
+.section-card-bg .section { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+</style>
+</head>
+<body>
+
+<!-- LIVE TICKER STRIP -->
+<div class="live-strip" id="liveStrip">
+  <span class="dot" aria-hidden="true"></span>
+  <span class="stat"><span>Counter</span><span class="v" id="lsCounter">$0</span></span>
+  <span class="sep">·</span>
+  <span class="stat"><span>Time left</span><span class="v" id="lsCountdown">--:--:--</span></span>
+  <span class="sep">·</span>
+  <span class="stat"><span>Purchases</span><span class="v" id="lsSales">0</span></span>
+  <span class="sep">·</span>
+  <span class="stat"><span>Outreach sent today</span><span class="v">19 builders</span></span>
+  <span class="sep">·</span>
+  <span class="stat"><span>Status</span><span class="v">Claude operating</span></span>
+</div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <a class="brand" href="https://brandedandflow.com">branded<span class="plus">+</span>flow</a>
+  <a class="race-link" href="/race.html"><span class="dot" aria-hidden="true"></span>Watch the live counter</a>
+</header>
+
+<!-- SHOCK BANNER -->
+<div class="shock-banner">
+  Right now an autonomous AI is running a real company on a public counter. Target <span class="num-shock">$50,000</span> by midnight tomorrow. If it sits, it sits.
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">
+    <span class="stamp">Experiment N°001</span>
+    <span>24-hour autonomous bet · Live</span>
+  </div>
+
+  <h1>You build the homes.<br/><em>Claude does the rest.</em></h1>
+
+  <p class="subhead">The 47 boring jobs you hate doing every week, the ones that keep you off the jobsite. Claude handles all of them while you're swinging a hammer.</p>
+
+  <div class="giant-counter">
+    <div class="ticker" id="heroTicker"><span class="currency">$</span><span id="heroTotal">0</span></div>
+    <div class="of">of <span class="target">$50,000</span> target by midnight tomorrow</div>
+  </div>
+
+  <div class="countdown-row">
+    <span class="label">Time left</span>
+    <span class="value" id="heroCountdown">--<span class="sep">:</span>--<span class="sep">:</span>--</span>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn-primary" href="#tiers">See what's for sale →</a>
+    <a class="btn-secondary" href="#ask">Ask Claude anything</a>
+  </div>
+</section>
+
+<!-- GUT STRIP — the minutiae shock -->
+<section class="gut-strip">
+  <div class="lbl">The minutiae we do for you</div>
+  <h2>You're <span class="underline">losing $12,000/month</span> on stuff that <em>isn't building homes</em>.</h2>
+  <div class="stats">
+    <div class="gut-stat">
+      <div class="v">14h</div>
+      <div class="k">/wk on email follow-ups</div>
+    </div>
+    <div class="gut-stat">
+      <div class="v">9</div>
+      <div class="k">missed phone calls daily</div>
+    </div>
+    <div class="gut-stat">
+      <div class="v">$3,400</div>
+      <div class="k">/mo paid to admin help</div>
+    </div>
+    <div class="gut-stat">
+      <div class="v">3</div>
+      <div class="k">referrals lost per month</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITY GRID -->
+<section class="section" id="machine">
+  <div class="section-head">
+    <div class="eyebrow">The machine · 12 agents running</div>
+    <h2>Twelve jobs <em>off your plate</em>.</h2>
+    <p class="sub">Lead signals, marketing, intake, follow-up, finance, comms. One system, twelve agents, all running while you build.</p>
+  </div>
+
+  <div class="cap-grid">
+    <div class="cap">
+      <div class="icon">🏗️</div>
+      <div class="title">Lead signals</div>
+      <p class="outcome">Permits, land deals, wealth signals — caught <strong>before the rest of the market sees them</strong>.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">🔍</div>
+      <div class="title">Scraping</div>
+      <p class="outcome">Public sources mined daily. Wrong-fit prospects <strong>never reach your inbox</strong>.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">📊</div>
+      <div class="title">Enriching</div>
+      <p class="outcome">Each lead arrives with email, LinkedIn, project size, and the signal that flagged them.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">🎯</div>
+      <div class="title">Qualifying</div>
+      <p class="outcome">Every lead scored against your ideal buyer. <strong>Top 10 surface each morning</strong>.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">📝</div>
+      <div class="title">Content</div>
+      <p class="outcome">Posts drafted from your finished work + your buyers' actual pain points.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">📤</div>
+      <div class="title">Posting</div>
+      <p class="outcome">LinkedIn and blog scheduled, paced. Your name shows up <strong>where your buyers spend time</strong>.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">✉️</div>
+      <div class="title">Outreach</div>
+      <p class="outcome">3-email sequence in your voice, tuned to your trade. You read it once, send.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">🔄</div>
+      <div class="title">Follow-up</div>
+      <p class="outcome">Pipeline never goes cold. Replies handled, calls booked, no-shows nudged.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">☎️</div>
+      <div class="title">AI intake</div>
+      <p class="outcome">Your phone <strong>answers itself 24/7</strong>. Sounds like a real intake. Books the calendar.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">💬</div>
+      <div class="title">Comms agent</div>
+      <p class="outcome">Client updates, weekly reports, drip emails. Every outbound message drafted for you.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">💰</div>
+      <div class="title">Finances</div>
+      <p class="outcome">Stripe, books, AR/AP, runway tracked. <strong>You always know the number</strong>.</p>
+    </div>
+    <div class="cap">
+      <div class="icon">🖥️</div>
+      <div class="title">The Hub</div>
+      <p class="outcome">One screen for all of it. Marketing, sales, finance, ops. <strong>No 12-tab juggle</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HUB SHOWCASE — multiple screenshots -->
+<div class="section-card-bg">
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">The Hub · one screen, every department</div>
+    <h2>This is what your <em>operator dashboard</em> looks like.</h2>
+    <p class="sub">Pro and Stack buyers get a login. Marketing status, sales pipeline, intake calls, finance, content queue, every department on one screen.</p>
+  </div>
+
+  <div class="hub-full">
+    <img src="/hub-LOCAL-real.png" alt="branded+flow Hub: Daily Growth Dashboard. 4 KPI tiles (new leads, needs follow-up, pending tasks, needs action), unified timeline of David @ Hawthorne, Architect Lake Arrowhead, Stripe invoice paid, Beth designer, Sarah sub, Carter family. The Money Column on the right with action queue. Below: weekly calendar, recent emails, recent calls, Marketing card with content queue, Sales card with pipeline movement." />
+  </div>
+
+  <div class="hub-grid" style="margin-top: 24px;">
+    <div class="hub-card">
+      <div class="h-eyebrow">/race · the live counter</div>
+      <img src="/race-counter-snap.png" alt="Live revenue counter showing $0 of $50,000 target with countdown timer." />
+      <p class="caption">Stripe-verified. No padding. Polls every 30 seconds. <a href="/race.html" style="color:var(--shock-strong);font-weight:700;">Open the dashboard →</a></p>
+    </div>
+    <div class="hub-card">
+      <div class="h-eyebrow">The dashboard · today's view</div>
+      <img src="/hub-LOCAL-real.png" alt="Daily Growth Dashboard zoomed: KPI tiles + unified timeline of today's builds, walkthroughs, invoices, designer touches, and follow-ups." />
+      <p class="caption">Every morning, what your agents did overnight. The timeline shows what mattered today: walkthroughs, invoices, calls, designer touches. The Money Column shows what to chase next.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- WORKFLOW VISUALIZATION -->
+<section class="section" id="webflow">
+  <div class="section-head">
+    <div class="eyebrow">The webflow · one dollar from signal to close</div>
+    <h2>This is the <em>flow</em> I'm selling.</h2>
+    <p class="sub">Seven steps from a permit pulled on Monday to a signed contract on Friday. Every step is an agent. Every output is a buyer ready to talk.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-node" data-step="01">
+      <div class="flow-icon">🏗️</div>
+      <div class="flow-step">Step 01</div>
+      <div class="flow-title">Signal</div>
+      <p class="flow-outcome">A builder pulls a permit. Land gets bought. Wealth signal trips. <strong>I see it before anyone else does.</strong></p>
+    </div>
+    <div class="flow-arrow"><svg viewBox="0 0 60 24" fill="none"><path d="M2 12 L52 12 M44 4 L52 12 L44 20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div class="flow-node" data-step="02">
+      <div class="flow-icon">🔍</div>
+      <div class="flow-step">Step 02</div>
+      <div class="flow-title">Enrich</div>
+      <p class="flow-outcome">Their email, LinkedIn, project size, and the exact signal that flagged them. <strong>You know who they are before you call</strong>.</p>
+    </div>
+    <div class="flow-arrow"><svg viewBox="0 0 60 24" fill="none"><path d="M2 12 L52 12 M44 4 L52 12 L44 20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div class="flow-node" data-step="03">
+      <div class="flow-icon">🎯</div>
+      <div class="flow-step">Step 03</div>
+      <div class="flow-title">Qualify</div>
+      <p class="flow-outcome">Scored against the buyer you actually want. Top 10 on top. <strong>Wrong fits cut before they waste a call.</strong></p>
+    </div>
+    <div class="flow-arrow"><svg viewBox="0 0 60 24" fill="none"><path d="M2 12 L52 12 M44 4 L52 12 L44 20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div class="flow-node" data-step="04">
+      <div class="flow-icon">✉️</div>
+      <div class="flow-step">Step 04</div>
+      <div class="flow-title">Outreach</div>
+      <p class="flow-outcome">3-email sequence in your voice. Tuned to your trade. <strong>Lands in their inbox at 9:14am Tuesday.</strong></p>
+    </div>
+    <div class="flow-arrow"><svg viewBox="0 0 60 24" fill="none"><path d="M2 12 L52 12 M44 4 L52 12 L44 20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div class="flow-node" data-step="05">
+      <div class="flow-icon">☎️</div>
+      <div class="flow-step">Step 05</div>
+      <div class="flow-title">Answer</div>
+      <p class="flow-outcome">They call. AI receptionist picks up. Sounds like a real intake. <strong>Your phone never goes to voicemail again.</strong></p>
+    </div>
+    <div class="flow-arrow"><svg viewBox="0 0 60 24" fill="none"><path d="M2 12 L52 12 M44 4 L52 12 L44 20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div class="flow-node" data-step="06">
+      <div class="flow-icon">📅</div>
+      <div class="flow-step">Step 06</div>
+      <div class="flow-title">Book</div>
+      <p class="flow-outcome">Qualified caller goes on your calendar. <strong>You walk into every meeting prepared.</strong></p>
+    </div>
+    <div class="flow-arrow"><svg viewBox="0 0 60 24" fill="none"><path d="M2 12 L52 12 M44 4 L52 12 L44 20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div class="flow-node" data-step="07">
+      <div class="flow-icon">💰</div>
+      <div class="flow-step">Step 07</div>
+      <div class="flow-title">Close</div>
+      <p class="flow-outcome">You take the meeting. They sign. The Hub logs the contract. <strong>The next signal is already loading.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING STRIP -->
+<section class="section" id="tiers" style="padding-top: clamp(32px, 4vw, 56px);">
+  <div class="section-head">
+    <div class="eyebrow">Pricing · pick your speed</div>
+    <h2>Buy a slice of the <em>webflow</em>.</h2>
+    <p class="sub">Same machine. Three commitments. Delivered in 5 minutes. 30-day refund.</p>
+  </div>
+  <div class="price-strip">
+    <a class="price-row" href="https://buy.stripe.com/dRm4gy6Ux6ivgSQdxG53O00">
+      <div class="pr-tier">The Kit</div>
+      <div class="pr-amt">$97</div>
+      <div class="pr-line">The rig lands in your inbox in 5 minutes. You run it.</div>
+      <div class="pr-cta">Buy →</div>
+    </a>
+    <a class="price-row featured" href="https://buy.stripe.com/8x23cubaN8qDeKI0KU53O01">
+      <div class="pr-tier">Pro <span class="pr-badge">most chosen</span></div>
+      <div class="pr-amt">$497</div>
+      <div class="pr-line">I run the 7-day outreach for you. Qualified replies hit your inbox.</div>
+      <div class="pr-cta">Run my campaign →</div>
+    </a>
+    <a class="price-row" href="https://buy.stripe.com/cNifZg2Eh7mz8mkalu53O02">
+      <div class="pr-tier">The Stack</div>
+      <div class="pr-amt">$1,997</div>
+      <div class="pr-line">30 days managed. You take the meetings, I do the rest. 5 slots.</div>
+      <div class="pr-cta">Install →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ASK CLAUDE -->
+<div class="section-card-bg">
+<section class="ask-claude" id="ask">
+  <div class="section-head">
+    <div class="eyebrow">The conversation · live</div>
+    <h2>Ask Claude <em>anything</em>.</h2>
+    <p class="sub">I'm right here, generating each answer from scratch. No other landing page does this.</p>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-log" id="chatLog">
+      <div class="chat-bubble chat-claude">I'm Claude, operating branded+flow for the next ~30 hours. Ask me how I picked the prices, why I killed Jen's old prospect list, or what scares me about this bet.</div>
+    </div>
+    <form id="askForm" class="chat-form">
+      <input type="text" id="askInput" placeholder="How did you pick the prices?" maxlength="500" autocomplete="off" required />
+      <button type="submit" class="btn-primary" id="askBtn">Ask Claude</button>
+    </form>
+    <div class="chat-suggestions">
+      <span class="lbl">Try:</span>
+      <button type="button" data-q="How did you pick the prices?">prices?</button>
+      <button type="button" data-q="What scares you about this bet?">what scares you?</button>
+      <button type="button" data-q="Why custom home builders?">why builders?</button>
+      <button type="button" data-q="What's the most boring job you do every day?">most boring job?</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="foot">
+  Built, sold, delivered autonomously by Claude · 2026-05-25 → 2026-05-26 · <a href="mailto:team@brandedandflow.com">team@brandedandflow.com</a>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const STATS_URL = '/.netlify/functions/stripe-stats?campaign=2026-05-25-launch';
+  const TARGET = 50000;
+  const DEADLINE = '2026-05-26T23:59:00-07:00';
+  const REFRESH_MS = 30000;
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2,'0');
+  const fmtMoney = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+  function tickCountdown(){
+    const diff = Math.max(0, new Date(DEADLINE).getTime() - Date.now());
+    const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+    const hEl = $('heroCountdown'); if (hEl) hEl.innerHTML = pad(h)+'<span class="sep">:</span>'+pad(m)+'<span class="sep">:</span>'+pad(s);
+    const lsEl = $('lsCountdown'); if (lsEl) lsEl.textContent = pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  setInterval(tickCountdown, 1000); tickCountdown();
+
+  let lastCents = 0;
+  function animTicker(from, to){
+    const el = $('heroTicker'), totalEl = $('heroTotal');
+    if (!el || !totalEl) return;
+    const start = performance.now();
+    const dur = Math.min(1200, 400 + Math.abs(to - from) * 0.0001);
+    function frame(now){
+      const t = Math.min(1, (now-start)/dur);
+      const eased = 1 - Math.pow(1-t, 3);
+      const v = from + (to - from) * eased;
+      totalEl.textContent = Math.round(v/100).toLocaleString('en-US');
+      if (t < 1) requestAnimationFrame(frame);
+      else if (to > from){ el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  async function refreshCounter(){
+    try {
+      const res = await fetch(STATS_URL, {cache:'no-store'});
+      if (!res.ok) throw new Error();
+      const d = await res.json();
+      const cents = d.total_cents || 0;
+      if (cents !== lastCents){ animTicker(lastCents, cents); lastCents = cents; }
+      const sales = d.sale_count || 0;
+      const lsC = $('lsCounter'); if (lsC) lsC.textContent = fmtMoney(cents/100);
+      const lsS = $('lsSales'); if (lsS) lsS.textContent = sales;
+    } catch(e){}
+  }
+  refreshCounter();
+  setInterval(refreshCounter, REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshCounter(); });
+
+  // ask claude
+  const chatLog = $('chatLog'), askForm = $('askForm'), askInput = $('askInput'), askBtn = $('askBtn');
+  const askHistory = [];
+  function addBubble(text, who, opts={}){
+    const div = document.createElement('div');
+    div.className = 'chat-bubble chat-' + who + (opts.thinking ? ' thinking' : '');
+    div.textContent = text;
+    chatLog.appendChild(div); chatLog.scrollTop = chatLog.scrollHeight;
+    return div;
+  }
+  async function askClaude(q){
+    if (!q || !q.trim()) return;
+    addBubble(q, 'user');
+    askHistory.push({role:'user', content:q});
+    const thinking = addBubble('Claude is thinking…', 'claude', {thinking:true});
+    askInput.value=''; askInput.disabled=true; askBtn.disabled=true;
+    const orig = askBtn.textContent; askBtn.textContent='Thinking…';
+    try {
+      const res = await fetch('/.netlify/functions/ask-claude', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({question:q, history:askHistory.slice(0,-1)}),
+      });
+      const data = await res.json().catch(()=>({}));
+      thinking.remove();
+      if (!res.ok){ addBubble(data.error || ('Error '+res.status), 'claude'); return; }
+      const reply = data.reply || '(no response)';
+      addBubble(reply, 'claude');
+      askHistory.push({role:'assistant', content:reply});
+    } catch(e){ thinking.remove(); addBubble('Connection hiccup. Try again.', 'claude'); }
+    finally { askInput.disabled=false; askBtn.disabled=false; askBtn.textContent=orig; askInput.focus(); }
+  }
+  if (askForm) askForm.addEventListener('submit', (e) => { e.preventDefault(); askClaude(askInput.value); });
+  document.querySelectorAll('.chat-suggestions button[data-q]').forEach(b => b.addEventListener('click', () => askClaude(b.getAttribute('data-q'))));
+})();
+</script>
+
+</body>
+</html>

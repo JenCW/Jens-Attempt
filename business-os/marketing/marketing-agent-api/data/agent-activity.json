@@ -1,0 +1,304 @@
+{
+  "activities": [
+    {
+      "agent": "Content Radar",
+      "action": "scanned 20 signals",
+      "timestamp": "2026-05-21T10:06:13.695Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-05-21T10:06:03.898Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Strategy Agent",
+      "action": "analyzed KPIs and updated recommendations",
+      "timestamp": "2026-05-18T22:03:19.905Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Radar",
+      "action": "synthesized 3 drafts: \"Construction materials up 6.2% since January — and your brand still can't explain why clients should trust you anyway\"",
+      "timestamp": "2026-05-18T22:03:08.086Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Writer",
+      "action": "drafted 0 posts across 4 platforms",
+      "timestamp": "2026-05-18T22:03:06.518Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Strategy Agent",
+      "action": "analyzed KPIs and updated recommendations",
+      "timestamp": "2026-05-18T22:01:58.703Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Radar",
+      "action": "scanned 31 signals",
+      "timestamp": "2026-05-18T22:01:48.552Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-05-18T21:21:11.999Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-05-18T21:20:14.123Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Writer",
+      "action": "drafted 0 posts across 4 platforms",
+      "timestamp": "2026-05-18T20:46:08.822Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Strategy Agent",
+      "action": "analyzed KPIs and updated recommendations",
+      "timestamp": "2026-05-18T20:44:19.239Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Radar",
+      "action": "synthesized 3 drafts: \"Emotional resonance is now a purchase driver — and most custom builder brands have none of it\"",
+      "timestamp": "2026-05-18T20:44:09.422Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Writer",
+      "action": "drafted 0 posts across 4 platforms",
+      "timestamp": "2026-05-18T20:44:03.384Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Strategy Agent",
+      "action": "analyzed KPIs and updated recommendations",
+      "timestamp": "2026-05-18T20:43:06.062Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Content Radar",
+      "action": "scanned 31 signals",
+      "timestamp": "2026-05-18T20:42:55.067Z",
+      "status": "completed"
+    },
+    {
+      "agent": "System",
+      "action": "API server started",
+      "timestamp": "2026-05-18T20:38:04.938Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "published blog post weekly-builder-process-note-1",
+      "timestamp": "2026-04-30T10:45:58.297Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "blocked facebook publish for e5kuvda8",
+      "timestamp": "2026-04-30T10:45:58.279Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "blocked instagram publish for ygqtu197",
+      "timestamp": "2026-04-30T10:45:58.267Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "blocked linkedin publish for 43boaij9",
+      "timestamp": "2026-04-30T10:45:58.256Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved blog post",
+      "timestamp": "2026-04-30T10:45:58.234Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved facebook post",
+      "timestamp": "2026-04-30T10:45:58.220Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved instagram post",
+      "timestamp": "2026-04-30T10:45:58.204Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved linkedin post",
+      "timestamp": "2026-04-30T10:45:58.191Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Calendar Builder",
+      "action": "generated 16 drafts via weekly endpoint bridge",
+      "timestamp": "2026-04-30T10:45:58.168Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "published blog post weekly-builder-process-note-1",
+      "timestamp": "2026-04-30T10:45:57.962Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "blocked facebook publish for dq5vxpz9",
+      "timestamp": "2026-04-30T10:45:57.946Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "blocked instagram publish for 9qfjaqqj",
+      "timestamp": "2026-04-30T10:45:57.935Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher Guard",
+      "action": "blocked linkedin publish for e651yxu1",
+      "timestamp": "2026-04-30T10:45:57.924Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved blog post",
+      "timestamp": "2026-04-30T10:45:57.899Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved facebook post",
+      "timestamp": "2026-04-30T10:45:57.882Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved instagram post",
+      "timestamp": "2026-04-30T10:45:57.868Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved linkedin post",
+      "timestamp": "2026-04-30T10:45:57.856Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Calendar Builder",
+      "action": "generated 16 drafts via weekly endpoint bridge",
+      "timestamp": "2026-04-30T10:45:57.830Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Marketing Agent Runtime",
+      "action": "API server started",
+      "timestamp": "2026-04-30T10:45:55.712Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Calendar Builder",
+      "action": "generated 16 drafts via weekly endpoint bridge",
+      "timestamp": "2026-04-30T10:44:51.468Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Calendar Builder",
+      "action": "generated 16 drafts via weekly endpoint bridge",
+      "timestamp": "2026-04-30T10:44:51.240Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Marketing Agent Runtime",
+      "action": "API server started",
+      "timestamp": "2026-04-30T10:44:49.088Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Calendar Builder",
+      "action": "weekly bridge run failed",
+      "timestamp": "2026-04-30T10:42:24.845Z",
+      "status": "failed"
+    },
+    {
+      "agent": "Calendar Builder",
+      "action": "weekly bridge run failed",
+      "timestamp": "2026-04-30T10:42:24.272Z",
+      "status": "failed"
+    },
+    {
+      "agent": "Marketing Agent Runtime",
+      "action": "API server started",
+      "timestamp": "2026-04-30T10:42:22.489Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher",
+      "action": "published blog post weekly-builder-process-note-1",
+      "timestamp": "2026-04-29T00:49:45.601Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher",
+      "action": "blocked facebook publish for 1p4f0k1k",
+      "timestamp": "2026-04-29T00:49:45.585Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher",
+      "action": "blocked instagram publish for vyjab6oz",
+      "timestamp": "2026-04-29T00:49:45.576Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Publisher",
+      "action": "blocked linkedin publish for ph92b8vy",
+      "timestamp": "2026-04-29T00:49:45.566Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved blog post",
+      "timestamp": "2026-04-29T00:49:45.546Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved facebook post",
+      "timestamp": "2026-04-29T00:49:45.536Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved instagram post",
+      "timestamp": "2026-04-29T00:49:45.513Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Review",
+      "action": "approved linkedin post",
+      "timestamp": "2026-04-29T00:49:45.471Z",
+      "status": "completed"
+    },
+    {
+      "agent": "Weekly Workflow",
+      "action": "generated 4 drafts (linkedin:1, instagram:1, facebook:1, blog:1)",
+      "timestamp": "2026-04-29T00:49:45.437Z",
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "queries": [
+    { "name": "inbox-recent", "filter": "receivedDateTime ge 2026-03-21T12:06:37Z" },
+    { "name": "sent-recent", "folder": "sentitems", "filter": "sentDateTime ge 2026-01-20T12:06:37Z" }
+  ],
+  "max_per_query": 300
+}

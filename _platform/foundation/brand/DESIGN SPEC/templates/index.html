@@ -1,0 +1,77 @@
+<!-- @dsCard group="Templates" viewport="1000x760" name="Templates index" subtitle="Hub for all branded+Flow templates & assets" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0E0E0E;color:var(--fg1);font-family:var(--font-sans);font-weight:300;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .wrap{max-width:var(--content-max);margin:0 auto;padding:var(--section-sm) var(--section-padding-x) var(--section-md)}
+  .kicker{font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-pill);text-transform:uppercase;color:var(--accent-bright);margin:0 0 var(--space-5)}
+  .title{font-family:var(--font-display);font-size:var(--text-h1);font-weight:400;letter-spacing:var(--tracking-display);margin:0;line-height:1.02}
+  .title em{font-style:normal;font-weight:700;color:var(--accent-bright)}
+  .sub{font-size:var(--text-body);color:var(--fg3);margin:var(--space-6) 0 var(--section-sm);max-width:60ch;line-height:1.7;font-weight:300}
+
+  .group{margin-bottom:var(--section-sm)}
+  .group h2{font-family:var(--font-mono);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-pill);text-transform:uppercase;color:var(--fg2);
+    margin:0 0 var(--space-8);padding-bottom:var(--space-4);border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between}
+  .group h2 .count{color:var(--fg4)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+  a.tile{display:flex;flex-direction:column;gap:var(--space-3);text-decoration:none;background:#1A1A18;border:1px solid rgba(255,255,255,.08);
+    border-radius:var(--radius-lg);padding:var(--space-8);transition:transform .18s var(--ease-brand),border-color .2s,box-shadow .2s}
+  a.tile:hover{transform:translateY(-3px);border-color:var(--accent-border);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .tile .ic{width:42px;height:42px;border-radius:10px;background:var(--accent-subtle);color:var(--accent-bright);
+    display:grid;place-items:center;font-family:var(--font-mono);font-size:18px;font-weight:600;margin-bottom:var(--space-2)}
+  .tile h3{font-size:var(--text-h4);font-weight:500;letter-spacing:-.01em;margin:0;color:var(--fg1)}
+  .tile p{font-size:var(--text-small);color:var(--fg3);margin:0;line-height:1.55;font-weight:300}
+  .tile.soon{opacity:.55;pointer-events:none}
+  .tile .badge{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fg4);
+    border:1px solid var(--border);padding:3px 9px;border-radius:99px;align-self:flex-start}
+  .tile .badge.live{color:var(--accent-bright);border-color:var(--accent-border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Templates &amp; assets</p>
+  <h1 class="title">Everything, <em>on brand.</em></h1>
+  <p class="sub">Ready-to-use branded+Flow templates. Built on the locked tokens, type, and wordmark — open one, swap the copy, ship it. Live tiles are ready now; the rest are queued.</p>
+
+  <div class="group">
+    <h2>Brand &amp; identity <span class="count">3</span></h2>
+    <div class="grid">
+      <a class="tile" href="logo-suite.html"><span class="badge live">Live</span><div class="ic">b+F</div><h3>Logo suite</h3><p>Wordmark + monogram on dark, light, teal, transparent. Clearspace &amp; rules.</p></a>
+      <a class="tile" href="../preview/brand-logo-lockup.html"><span class="badge live">Live</span><div class="ic">A</div><h3>Wordmark spec</h3><p>The locked lockup — weights, joint color, scales, grounds.</p></a>
+      <a class="tile soon" href="#"><span class="badge">Queued</span><div class="ic">★</div><h3>Brand guidelines</h3><p>Full PDF-ready guide: voice, color, type, dos &amp; don'ts.</p></a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Stationery <span class="count">3</span></h2>
+    <div class="grid">
+      <a class="tile" href="business-card.html"><span class="badge live">Live</span><div class="ic">▭</div><h3>Business card</h3><p>3.5×2in front &amp; back, gradient mark reverse.</p></a>
+      <a class="tile" href="letterhead.html"><span class="badge live">Live</span><div class="ic">▤</div><h3>Letterhead</h3><p>US Letter — header, body, signature, footer.</p></a>
+      <a class="tile" href="email-signature.html"><span class="badge live">Live</span><div class="ic">✉</div><h3>Email signature</h3><p>Text-based HTML signature, light + dark.</p></a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Marketing &amp; social <span class="count">queued</span></h2>
+    <div class="grid">
+      <a class="tile soon" href="#"><span class="badge">Queued</span><div class="ic">▦</div><h3>Social templates</h3><p>Post, story, and profile layouts for the top 4 platforms.</p></a>
+      <a class="tile soon" href="#"><span class="badge">Queued</span><div class="ic">▢</div><h3>Digital business card</h3><p>Mobile vCard page + QR code.</p></a>
+      <a class="tile soon" href="#"><span class="badge">Queued</span><div class="ic">▬</div><h3>Flyer &amp; note card</h3><p>Mailable one-sheet + thank-you note card.</p></a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Surfaces <span class="count">2</span></h2>
+    <div class="grid">
+      <a class="tile" href="../ui_kits/website/index.html"><span class="badge live">Live</span><div class="ic">▣</div><h3>Marketing site</h3><p>Full homepage — hero through footer.</p></a>
+      <a class="tile soon" href="#"><span class="badge">Queued</span><div class="ic">▥</div><h3>Landing page / ad set</h3><p>Campaign landing layouts + ad sizes.</p></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

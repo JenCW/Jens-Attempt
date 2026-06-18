@@ -1,0 +1,43 @@
+/* Flow Ring — faithful copy from the design spec
+   (DESIGN-WORK-BACKUP-2026-06-08/repo-DESIGN-SPEC/branded+Flow - Website.html).
+   One turquoise pill ring that springs section to section, locking onto the
+   most-centered [data-follow-target], with a dashed inner ring that spins. */
+
+.flow-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 2.5px solid rgba(43, 233, 217, 0.55);
+  box-shadow: 0 0 0 1px rgba(43, 233, 217, 0.08), 0 0 28px rgba(43, 233, 217, 0.18);
+  opacity: 0;
+  will-change: transform, width, height;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.flow-ring.lit {
+  opacity: 1;
+}
+.flow-ring::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 1px dashed rgba(43, 233, 217, 0.3);
+  animation: ringspin 14s linear infinite;
+}
+@keyframes ringspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+[data-follow-target] {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-ring::after {
+    animation: none;
+  }
+}

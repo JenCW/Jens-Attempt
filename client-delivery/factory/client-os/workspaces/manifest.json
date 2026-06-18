@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "description": "Repeatable deterministic workspaces for branded+flow company operations. Registry folders live under workspaces/; runners for research/ICP/target-list live under business-os/sales/. Folder client-delivery/factory/ is a historical name.",
+  "workspaces": [
+    {
+      "id": "factory.onboarding",
+      "registry": "workspaces/onboarding",
+      "implementation": "hub/outputs/company/onboarding",
+      "repeatable": true,
+      "note": "Milestone shells only; no root onboarding/ module \u2014 use phase skill_slot in milestones/manifest.json",
+      "zone": "onboarding zone"
+    },
+    {
+      "id": "factory.research.umbrella",
+      "registry": "workspaces/research/umbrella",
+      "implementation": "business-os/sales/research",
+      "repeatable": true,
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.research.marketing",
+      "registry": "workspaces/research/marketing",
+      "implementation": "business-os/sales/research/marketing-research",
+      "repeatable": true,
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.research.niche",
+      "registry": "workspaces/research/niche",
+      "implementation": "business-os/sales/research/niche-research",
+      "repeatable": true,
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.research.competitive",
+      "registry": "workspaces/research/competitive",
+      "implementation": "business-os/sales/research/competitive-analysis",
+      "repeatable": true,
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.research.initiation",
+      "registry": "workspaces/research/initiation",
+      "implementation": "business-os/sales/research/initiation",
+      "repeatable": true,
+      "note": "Orchestrates marketing \u2192 niche \u2192 competitive via run-all.js",
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.research.icp",
+      "registry": "workspaces/research/icp",
+      "implementation": "business-os/sales/research/icp",
+      "repeatable": true,
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.target-list",
+      "registry": "workspaces/research/target-list-v1",
+      "implementation": "business-os/sales/target-list",
+      "repeatable": true,
+      "note": "Registry folder target-list-v1 matches milestone cdf.research.target-list-v1",
+      "zone": "research-zone"
+    },
+    {
+      "id": "factory.brand-os",
+      "registry": "workspaces/brand-os",
+      "implementation": "client-delivery/factory/workspaces/brand-os",
+      "repeatable": true,
+      "zone": "brand-zone"
+    },
+    {
+      "id": "factory.web",
+      "registry": "workspaces/website",
+      "implementation": "client-delivery/factory/workspaces/website",
+      "repeatable": true,
+      "zone": "web-zone"
+    },
+    {
+      "id": "factory.crm",
+      "registry": "workspaces/crm",
+      "implementation": "client-delivery/factory/workspaces/crm",
+      "repeatable": true,
+      "zone": "systems-zone"
+    },
+    {
+      "id": "factory.systems",
+      "registry": "workspaces/systems",
+      "implementation": "client-delivery/factory/systems",
+      "repeatable": true,
+      "zone": "systems-zone"
+    },
+    {
+      "id": "factory.reporting",
+      "registry": "workspaces/reporting",
+      "implementation": "client-delivery/factory/workspaces/reporting",
+      "repeatable": true,
+      "zone": "status-zone"
+    },
+    {
+      "id": "factory.email-marketing",
+      "registry": "workspaces/email-marketing",
+      "implementation": "client-delivery/factory/workspaces/email-marketing",
+      "repeatable": true,
+      "zone": "systems-zone"
+    },
+    {
+      "id": "factory.fieldflow",
+      "registry": "workspaces/fieldflow",
+      "implementation": "client-delivery/factory/workspaces/fieldflow",
+      "repeatable": true,
+      "zone": "systems-zone"
+    },
+    {
+      "id": "factory.nurture",
+      "registry": "workspaces/nurture",
+      "implementation": "client-delivery/factory/workspaces/nurture",
+      "repeatable": true,
+      "zone": "systems-zone"
+    },
+    {
+      "id": "factory.portal",
+      "registry": "workspaces/portal",
+      "implementation": "client-delivery/factory/workspaces/portal",
+      "repeatable": true,
+      "zone": null
+    },
+    {
+      "id": "factory.elevate-optional",
+      "registry": "workspaces/elevate-optional",
+      "implementation": "client-delivery/factory/workspaces/elevate-optional",
+      "repeatable": true,
+      "zone": null
+    }
+  ]
+}
